@@ -17,14 +17,19 @@ requests and a size budget.
 
 ## Figures
 
-Every figure on the site was drawn by `tympan` itself. The showcase's sources and SVGs are copied
-from `gallery/showcase/` of a Tympan checkout into `website/showcase/`; the home page's smaller
-sources are in `website/examples/`, and what that checkout draws from them in
-`website/examples/out/`. One script does both, and nothing it writes is edited by hand:
+Every figure on the site was drawn by `tympan` itself. The gallery is `website/gallery.toml`, one
+entry a card; each figure's files and pictures are in `website/gallery/<id>/`. A source that lives
+in a Tympan checkout is named there and copied; the others are written here. The home page's
+smaller sources are in `website/examples/`. One script copies, checks and draws all of it, and no
+picture is edited by hand:
 
 ```console
 $ python3 scripts/showcase.py ../tympan       # needs cargo, as Tympan does
 ```
+
+To add a figure, add its entry (and, if it is new, its `<id>.toml`) and run the script.
+`gallery.html` needs no script to be read; `assets/gallery.js` adds tabs, copy buttons, Esc and
+focus. `showcase.html` sends old links on to it.
 
 `website/examples/refused.toml` is a figure the checker refuses, shown with its real report.
 `refused-drawn.toml` is the same file with both findings allowed, so that the fault can be seen.

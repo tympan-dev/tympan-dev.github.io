@@ -1,0 +1,73 @@
+[figure]
+title = "A letter through the post"
+alt = "A letter is posted, sorted and carried to the door. Sorting scans are noted, the sender keeps an address book, and a letter nobody takes in goes back."
+areas = """
+writer   box     sorting  door
+book     .       tracking .
+"""
+column_gap = 96
+row_gap = 72
+
+[box.writer]
+label = "Sender"
+color = "blue"
+
+[box.box]
+label = "Post box"
+note = "emptied at five"
+color = "red"
+
+[box.sorting]
+label = "Sorting hall"
+color = "iris"
+
+[box.door]
+label = "Front door"
+color = "jade"
+
+[box.book]
+label = "Address book"
+color = "orange"
+
+[box.tracking]
+label = "Tracking"
+note = "where it is now"
+color = "cyan"
+
+[[edge]]
+from = "writer"
+to = "box"
+label = "posts"
+
+[[edge]]
+from = "box"
+to = "sorting"
+label = "van"
+style = "thick"
+
+[[edge]]
+from = "sorting"
+to = "door"
+label = "delivery"
+style = "thick"
+
+[[edge]]
+from = "writer"
+to = "book"
+label = "looks up"
+from_head = "open"
+to_head = "open"
+
+[[edge]]
+from = "sorting"
+to = "tracking"
+label = "scans"
+style = "dotted"
+
+[[edge]]
+from = "door"
+to = "writer"
+label = "nobody home: sent back"
+style = "dashed"
+lane = "above"
+color = "red"

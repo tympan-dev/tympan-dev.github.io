@@ -5,14 +5,14 @@
     python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 Pages are website/pages/*.html: `key: value` header lines, a blank line, then the body.
-The body may use {{shot:DIR:NAME}} (the light and dark SVG of a figure), {{show:NAME:SENTENCE}}
-(a showcase figure with its source), {{toml:FILE}}, {{text:FILE}} and {{pixels:KIND}}. Every
+The body may use {{shot:DIR:NAME}} (the light and dark SVG of a figure), {{gallery}} (the cards
+and opened figures of website/gallery.toml), {{toml:FILE}}, {{text:FILE}} and {{pixels:KIND}}. Every
 figure was drawn by Tympan; scripts/showcase.py brings them up to date.
 
 Checks: internal links and anchors resolve, one h1 per page, no third-party requests,
 a size budget, and no leftover placeholders.
 """
-import html, re, shutil, sys
+import html, re, shutil, sys, tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +20,8 @@ SRC = ROOT / "website"
 PUBLIC = ROOT / "public"
 SITE = "https://tympan-dev.github.io"
 REPO = "https://github.com/tympan-dev/tympan"
-HTML_BUDGET = 100_000   # bytes
+HTML_BUDGET = 100_000   # bytes a page
+GALLERY_BUDGET = 200_000   # the gallery holds every figure's files
 
 
 def read_page(path):
@@ -31,7 +32,9 @@ def read_page(path):
 def toml_hl(text):
     out = []
     for line in html.escape(text.strip("\n"), quote=False).splitlines():
-        if re.match(r"\[\[?[^\]]+\]\]?$", line):
+        if line.startswith("#"):
+            line = f'<span class="c">{line}</span>'
+        elif re.match(r"\[\[?[^\]]+\]\]?$", line):
             line = f'<span class="k">{line}</span>'
         elif (m := re.match(r'(\w+)( = )(.*)$', line)):
             value = m.group(3)
@@ -66,31 +69,95 @@ def pixels(kind):
             f'{"".join(cells)}<g class="px-grid" fill="none" stroke-width="1">{lines}</g></svg>')
 
 
+def size(svg):
+    return tuple(map(int, re.search(r'width="(\d+)" height="(\d+)"', svg[:300]).groups()))
+
+
 def shot(directory, name):
     """A figure Tympan drew, light and dark, each a link to itself at full size."""
     images = []
     for theme in ("light", "dark"):
         file = f"{directory}/{name}.{theme}.svg"
         svg = (SRC / file).read_text()
-        width, height = map(int, re.search(r'width="(\d+)" height="(\d+)"', svg[:300]).groups())
+        width, height = size(svg)
         alt = html.escape(html.unescape(re.search(r"<desc>(.*?)</desc>", svg, re.S).group(1)), quote=True)
         # On a narrow screen a wide figure keeps a size at which it can be read, and its card scrolls.
-        least = f' style="min-width:{max(640, round(width * 0.7))}px"' if width > 640 else ""
+        least = f"min-width:{max(640, round(width * 0.7))}px;" if width > 640 else ""
         images.append(f'<a class="{theme}" href="{file}"><img src="{file}" alt="{alt}" width="{width}" '
-                      f'height="{height}"{least} loading="lazy"></a>')
+                      f'height="{height}" style="{least}--w:{width}px" loading="lazy"></a>')
     return f'<div class="shot">{"".join(images)}</div>'
 
 
-def show(name, sentence):
-    """One showcase figure with its sentence and its source."""
-    links = "".join(f'<a class="{theme}" href="showcase/{name}.{theme}.svg">Open full size</a>'
-                    for theme in ("light", "dark"))
-    source = toml_hl((SRC / "showcase" / f"{name}.toml").read_text())
-    return f"""<figure class="show" id="{name}">
-{shot("showcase", name)}
-<figcaption><p>{sentence}</p>{links}</figcaption>
-<details><summary>Source: {name}.toml</summary><div class="code"><pre>{source}</pre></div></details>
-</figure>"""
+def figures():
+    """The gallery's entries, each with the files it is made of."""
+    entries = tomllib.loads((SRC / "gallery.toml").read_text())["figure"]
+    for figure in entries:
+        figure["files"] = [f"{figure['id']}.toml", *figure.get("with", [])]
+    return entries
+
+
+def outputs(name):
+    return [f"{name}.{theme}.{kind}" for theme in ("light", "dark") for kind in ("svg", "png")]
+
+
+def commands(figure):
+    """The two commands that draw a figure; scripts/showcase.py runs exactly these."""
+    name = figure["id"]
+    start = " ".join(["tympan render", f"{name}.toml", *figure.get("args", [])])
+    return [f"{start} -o {name}.svg --themes light,dark",
+            f"{start} -o {name}.png --themes light,dark --scale 2"]
+
+
+def card(figure):
+    name = figure["id"]
+    images = []
+    for theme in ("light", "dark"):
+        file = f"gallery/{name}/{name}.{theme}.svg"
+        width, height = size((SRC / file).read_text())
+        images.append(f'<img class="{theme}" src="{file}" alt="" width="{width}" height="{height}" loading="lazy">')
+    wide = " wide" if figure.get("wide") else ""
+    return (f'<li class="card{wide}" data-kind="{figure["kind"]}" id="c-{name}"><a href="#{name}">'
+            f'<span class="pic">{"".join(images)}</span><span class="card-name">{html.escape(figure["name"])}</span> '
+            f'<span class="card-words">{html.escape(figure["words"])}</span></a></li>')
+
+
+def code(title, body):
+    return f'<div class="code"><header><span>{title}</span></header><pre tabindex="0">{body}</pre></div>'
+
+
+def view(figure):
+    """One figure opened: large, with every file it is made of and the command that draws it."""
+    name = figure["id"]
+    files = "".join(code(file, toml_hl(text) if file.endswith(".toml") else html.escape(text.rstrip("\n"), quote=False))
+                    for file in figure["files"]
+                    for text in [(SRC / "gallery" / name / file).read_text()])
+    links = "".join(f'<span class="{theme}"><a href="gallery/{name}/{name}.{theme}.svg">SVG</a>'
+                    f'<a href="gallery/{name}/{name}.{theme}.png">PNG</a></span>' for theme in ("light", "dark"))
+    return f"""<article class="view" id="{name}" aria-labelledby="{name}-name">
+<div class="inner">
+<header><div><h2 id="{name}-name" tabindex="-1">{html.escape(figure["name"])}</h2><p>{html.escape(figure["words"])}</p></div>
+<a class="close" href="#c-{name}">Close</a></header>
+{shot(f"gallery/{name}", name)}
+<p class="get">Download {links}</p>
+<div class="files">{files}</div>
+{code("Draw it", html.escape(chr(10).join(commands(figure)), quote=False))}
+</div>
+</article>"""
+
+
+def gallery():
+    entries = figures()
+    kinds = "".join(f'<label><input type="radio" name="kind" id="f-{key}"{" checked" if key == "all" else ""}>{text}</label>'
+                    for key, text in (("all", "All"), ("diagram", "Diagrams"), ("chart", "Charts")))
+    cards = "\n".join(map(card, entries))
+    views = "\n".join(map(view, entries))
+    return f"""<div class="index">
+<fieldset class="filters"><legend>Show</legend>{kinds}</fieldset>
+<ul class="cards">
+{cards}
+</ul>
+</div>
+{views}"""
 
 
 def text_hl(text):
@@ -102,8 +169,8 @@ def text_hl(text):
 def expand(body):
     def sub(m):
         kind, _, arg = m.group(1).partition(":")
-        if kind == "show":
-            return show(*arg.split(":", 1))
+        if kind == "gallery":
+            return gallery()
         if kind == "shot":
             return shot(*arg.split(":"))
         if kind == "toml":
@@ -124,6 +191,12 @@ def layout(name, meta, body):
     title, desc = html.escape(meta["title"]), html.escape(meta["description"], quote=True)
     url = f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
     base = f'<base href="{SITE}/">\n' if name == "404.html" else ""
+    script = f'<script src="{meta["script"]}" defer></script>\n' if "script" in meta else ""
+    if to := meta.get("redirect"):
+        url = f"{SITE}/{to}"
+        # The script keeps the query and the anchor; the refresh is for a browser without one.
+        script = (f'<script>location.replace("{to}" + location.search + location.hash)</script>\n'
+                  f'<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript>\n')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -138,7 +211,7 @@ def layout(name, meta, body):
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/theme.js"></script>
-<meta property="og:type" content="website">
+{script}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -150,7 +223,7 @@ def layout(name, meta, body):
 <div class="wrap">
 <header class="top">
 <a class="brand" href="index.html" aria-label="Tympan, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
-<nav aria-label="Sections"><a class="figures" href="showcase.html">Figures</a><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
+<nav aria-label="Sections"><a class="figures" href="gallery.html">Gallery</a><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark">{SUN}{MOON}</button>
 </header>
 <main>
@@ -171,7 +244,15 @@ def build(out):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(SRC / "assets", out / "assets")
-    shutil.copytree(SRC / "showcase", out / "showcase", ignore=shutil.ignore_patterns("*.toml"))
+    missing = [str(path.relative_to(ROOT)) for figure in figures()
+               for file in figure["files"] + outputs(figure["id"])
+               if not (path := SRC / "gallery" / figure["id"] / file).is_file()]
+    if missing:
+        raise SystemExit("The gallery lacks:\n" + "\n".join(missing))
+    for figure in figures():
+        (out / "gallery" / figure["id"]).mkdir(parents=True)
+        for file in outputs(figure["id"]):
+            shutil.copy(SRC / "gallery" / figure["id"] / file, out / "gallery" / figure["id"] / file)
     shutil.copytree(SRC / "examples" / "out", out / "examples" / "out", ignore=shutil.ignore_patterns("*.txt"))
     for page in sorted((SRC / "pages").glob("*.html")):
         meta, body = read_page(page)
@@ -183,8 +264,9 @@ def check(out):
     faults = []
     for page in sorted(out.glob("*.html")):
         text = page.read_text()
-        if len(text.encode()) > HTML_BUDGET:
-            faults.append(f"{page.name}: {len(text.encode())} bytes is over the {HTML_BUDGET} budget")
+        budget = GALLERY_BUDGET if page.name == "gallery.html" else HTML_BUDGET
+        if len(text.encode()) > budget:
+            faults.append(f"{page.name}: {len(text.encode())} bytes is over the {budget} budget")
         if len(re.findall(r"<h1[ >]", text)) != 1:
             faults.append(f"{page.name}: expected exactly one h1")
         if "{{" in text:

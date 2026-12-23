@@ -1,0 +1,18 @@
+[figure]
+title = "What the allotments grew"
+alt = "Kilos picked by crop in two summers. Courgettes lead; beans and tomatoes did better this year."
+
+[chart.crops]
+kind = "bar"
+horizontal = true
+subtitle = "Kilos picked"
+x = "crop"
+series = [
+    { column = "last", label = "Last summer", color = "slate" },
+    { column = "this", label = "This summer", color = "jade" },
+]
+
+[chart.crops.data]
+crop = ["Courgettes", "Potatoes", "Tomatoes", "Runner beans", "Raspberries"]
+last = [182, 140, 76, 52, 31]
+this = [168, 151, 104, 83, 28]

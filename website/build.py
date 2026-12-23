@@ -111,6 +111,11 @@ def commands(figure):
             f"{start} -o {name}.png --themes light,dark --scale 2"]
 
 
+def needs(figure):
+    """What a figure asks for that the released Tympan lacks, said where the visitor meets it."""
+    return f'<span class="needs">{html.escape(figure["needs"])}</span>' if "needs" in figure else ""
+
+
 def card(figure):
     name = figure["id"]
     images, flat = [], ""
@@ -123,7 +128,7 @@ def card(figure):
     wide = " wide" if figure.get("wide") else ""
     return (f'<li class="card{wide}" data-kind="{figure["kind"]}" id="c-{name}"><a href="#{name}">'
             f'<span class="pic{flat}">{"".join(images)}</span><span class="card-name">{html.escape(figure["name"])}</span> '
-            f'<span class="card-words">{html.escape(figure["words"])}</span></a></li>')
+            f'<span class="card-words">{html.escape(figure["words"])}</span>{needs(figure)}</a></li>')
 
 
 def code(title, body):
@@ -140,7 +145,7 @@ def view(figure):
                     f'<a href="gallery/{name}/{name}.{theme}.png">PNG</a></span>' for theme in ("light", "dark"))
     return f"""<article class="view" id="{name}" aria-labelledby="{name}-name">
 <div class="inner">
-<header><div><h2 id="{name}-name" tabindex="-1">{html.escape(figure["name"])}</h2><p>{html.escape(figure["words"])}</p></div>
+<header><div><h2 id="{name}-name" tabindex="-1">{html.escape(figure["name"])}</h2><p>{html.escape(figure["words"])}</p>{needs(figure)}</div>
 <a class="close" href="#c-{name}">Close</a></header>
 {shot(f"gallery/{name}", name)}
 <p class="get">Download {links}</p>

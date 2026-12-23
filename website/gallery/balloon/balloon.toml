@@ -1,0 +1,55 @@
+[figure]
+title = 'Following a weather balloon'
+alt = 'A Kalman filter in a loop: predict where the balloon has drifted, weigh the doubt against the radar noise, correct with the new fix, and start again.'
+math = true
+areas = """
+predict  gain    .
+.        update  radar
+"""
+column_gap = 150
+row_gap = 96
+
+[box.predict]
+label = 'Predict the drift'
+note = '''
+$\hat{x}_k^- = \hat{x}_{k-1} + v\,\Delta t$
+$P_k^- = P_{k-1} + Q$'''
+color = "blue"
+
+[box.gain]
+label = 'Weigh the doubt'
+note = '$K_k = \dfrac{P_k^-}{P_k^- + R}$'
+color = "iris"
+
+[box.update]
+label = 'Correct the guess'
+note = '''
+$\hat{x}_k = \hat{x}_k^- + K_k\,(z_k - \hat{x}_k^-)$
+$P_k = (1 - K_k)\,P_k^-$'''
+color = "jade"
+
+[box.radar]
+label = 'Radar fix'
+note = 'noise of variance $R$'
+color = "orange"
+
+[[edge]]
+from = "predict"
+to = "gain"
+label = '$P_k^-$'
+
+[[edge]]
+from = "gain"
+to = "update"
+label = '$K_k$'
+
+[[edge]]
+from = "radar"
+to = "update"
+label = '$z_k$'
+color = "orange"
+
+[[edge]]
+from = "update"
+to = "predict"
+label = 'next fix, $k \to k+1$'

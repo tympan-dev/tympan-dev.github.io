@@ -8,6 +8,7 @@
 #          is written here, in gallery/<id>/<id>.toml
 #   with   further files the figure is made of, beside its source
 #   args   further arguments to `tympan`
+#   needs  said on the card and the opened figure: what the released Tympan cannot yet draw
 #
 # Then: python3 scripts/showcase.py ../tympan
 
@@ -31,6 +32,15 @@ name = "A tide mill"
 words = "Lines over a day, with bands for when it grinds"
 kind = "chart"
 with = ["tidemill.csv"]
+wide = true
+
+[[figure]]
+id = "footbridge"
+name = "A footbridge and its walkers"
+words = "A line chart of resonance, its formula set as math"
+kind = "chart"
+with = ["bridge.csv"]
+needs = "Needs the next version of Tympan: 0.1.0 has no math."
 wide = true
 
 [[figure]]
@@ -61,6 +71,14 @@ name = "A morning at the ferry terminal"
 words = "Twenty lines through one busy place, each routed for you"
 kind = "diagram"
 from = "gallery/tympan/10-ferry-terminal.toml"
+wide = true
+
+[[figure]]
+id = "balloon"
+name = "Following a weather balloon"
+words = "A filter in a loop, each step with its equations"
+kind = "diagram"
+needs = "Needs the next version of Tympan: 0.1.0 has no math."
 wide = true
 
 [[figure]]

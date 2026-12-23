@@ -1,0 +1,18 @@
+[figure]
+title = 'A footbridge and the pace of its walkers'
+alt = 'How much a footbridge magnifies a step, by walking pace. As built, it rings at 2 hertz, in the middle of the walking pace, at 25 times a standing load; braced to ring at 3.2 hertz, it stays under 3 while people walk.'
+math = true
+
+[chart.sway]
+subtitle = 'Magnification $D = 1/\sqrt{(1-r^2)^2 + (2\zeta r)^2}$, with $r = f/f_0$ and $\zeta = 0.02$'
+x = "pace"
+data = "bridge.csv"
+y = { from = 0, to = 30 }
+series = [
+  { column = "built", label = 'As built, $f_0 = 2\,\mathrm{Hz}$', color = "red" },
+  { column = "braced", label = 'Braced, $f_0 = 3.2\,\mathrm{Hz}$', color = "jade" },
+]
+bands = [{ x = [1.6, 2.4], label = 'Walking pace, $f$ in hertz', color = "blue" }]
+lines = [{ y = 3, label = 'Felt underfoot, $D = 3$', color = "slate" }]
+marks = [{ x = "max", series = "built", label = 'Resonance', note = '$D \approx 1/2\zeta = 25$' }]
+size = [830, 480]

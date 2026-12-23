@@ -6,12 +6,15 @@
 The mark is two boxes joined by an elbow, on a plate. The wordmark is set in Space Grotesk
 Bold (SIL Open Font License) and converted to outlines.
 """
-import sys
+from io import BytesIO
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-import study  # noqa: E402
+import uharfbuzz as hb
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
+FONT = Path(__file__).resolve().parents[1] / "fonts" / "SpaceGrotesk[wght].ttf"
 OUT = Path(__file__).resolve().parents[1] / "website" / "assets" / "brand"
 IRIS, INK, PAPER = "#6D3FE8", "#151C34", "#EEF0F8"
 
@@ -25,11 +28,26 @@ def mark(x=0, y=0, s=1.0, plate=IRIS, fg="#FFFFFF"):
 
 
 def word(color):
-    study.TEXT["word"] = ("display", 700, 30, -25)
-    run = study.shape("tympan", "word")
-    s = run.size / run.face.upem
-    paths = "".join(f'<path transform="translate({gx} 0)" d="{run.face.path(g)}"/>' for g, gx in run.glyphs)
-    return run.width, f'<g transform="translate(42 25.5) scale({s:.6g} -{s:.6g})" fill="{color}">{paths}</g>'
+    """"tympan" in Space Grotesk Bold at 30 px, tracked in by 25/1000 em: its width and outlines."""
+    font = instancer.instantiateVariableFont(TTFont(FONT), {"wght": 700})
+    data = BytesIO()
+    font.save(data)
+    upem = font["head"].unitsPerEm
+    glyphs, order = font.getGlyphSet(), font.getGlyphOrder()
+    buffer = hb.Buffer()
+    buffer.add_str("tympan")
+    buffer.guess_segment_properties()
+    hb.shape(hb.Font(hb.Face(data.getvalue())), buffer, {"kern": True, "liga": True})
+    track = -25 * upem // 1000
+    x, paths = 0, []
+    for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
+        pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:g}")
+        glyphs[order[info.codepoint]].draw(pen)
+        paths.append(f'<path transform="translate({x + position.x_offset} 0)" d="{pen.getCommands()}"/>')
+        x += position.x_advance + track
+    s = 30 / upem
+    width = (x - track) * s
+    return width, f'<g transform="translate(42 25.5) scale({s:.6g} -{s:.6g})" fill="{color}">{"".join(paths)}</g>'
 
 
 def main():

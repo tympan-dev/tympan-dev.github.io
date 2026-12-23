@@ -1,0 +1,29 @@
+# refused.toml with its two findings allowed, so that the fault it was refused for can be seen.
+[figure]
+title = "Seed, from test to store"
+alt = "A germination room passes seed on to the jar store."
+areas = "room jar"
+
+[box.room]
+label = "Germination test room"
+width = 170
+color = "iris"
+
+[box.jar]
+label = "Jar store"
+color = "jade"
+
+[[edge]]
+from = "room"
+to = "jar"
+label = "sprouted"
+
+[[allow]]
+code = "G004"
+items = ["room.label"]
+reason = "drawn to show what the check caught"
+
+[[allow]]
+code = "G002"
+items = ["room", "room.label"]
+reason = "drawn to show what the check caught"

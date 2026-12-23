@@ -5,14 +5,14 @@
     python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 Pages are website/pages/*.html: `key: value` header lines, a blank line, then the body.
-The body may use {{figure:NAME}} (an SVG from website/figures, inlined so it follows the
-theme), {{code:LANG:NAME}} (a highlighted snippet) and {{pixels:KIND}}. The figures are
-committed; scripts/study.py regenerates them and is not needed to build.
+The body may use {{shot:DIR:NAME}} (the light and dark SVG of a figure), {{show:NAME:SENTENCE}}
+(a showcase figure with its source), {{toml:FILE}}, {{text:FILE}} and {{pixels:KIND}}. Every
+figure was drawn by Tympan; scripts/showcase.py brings them up to date.
 
 Checks: internal links and anchors resolve, one h1 per page, no third-party requests,
 a size budget, and no leftover placeholders.
 """
-import html, json, re, shutil, sys, tomllib
+import html, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ SRC = ROOT / "website"
 PUBLIC = ROOT / "public"
 SITE = "https://tympan-dev.github.io"
 REPO = "https://github.com/tympan-dev/tympan"
-HTML_BUDGET = 260_000   # bytes; the home page carries its figures inline
+HTML_BUDGET = 100_000   # bytes
 
 
 def read_page(path):
@@ -52,27 +52,6 @@ def json_hl(text):
     return text.replace("false", '<span class="x">false</span>')
 
 
-def report_snippet():
-    d = json.loads((SRC / "figures" / "refused.json").read_text())["diagnostics"][0]
-    m = d["measurements"]
-    source = (SRC / "studies" / "refused.toml").read_text().splitlines()
-    line = next(i for i, text in enumerate(source, 1) if text.startswith("label = \"valid"))
-    return json_hl(f'''{{
-  "ok": false,
-  "diagnostics": [{{
-    "code": "{d["code"]}",
-    "slug": "{d["slug"]}",
-    "severity": "{d["severity"]}",
-    "subjects": [{{ "path": "{d["subjects"][0]["path"]}", "line": {line} }}],
-    "measurements": {{
-      "ink_width": {m["ink_width"]},
-      "slot_width": {m["slot_width"]},
-      "overflow_x": {m["overflow_x"]}
-    }}
-  }}]
-}}''')
-
-
 def pixels(kind):
     """A magnified pixel grid: a 2-unit edge and a 1-unit border at 78%, scaled or snapped."""
     cols, rows, c = 11, 8, 26
@@ -87,17 +66,53 @@ def pixels(kind):
             f'{"".join(cells)}<g class="px-grid" fill="none" stroke-width="1">{lines}</g></svg>')
 
 
-def expand(body):
-    snippets = tomllib.loads((SRC / "snippets.toml").read_text())
+def shot(directory, name):
+    """A figure Tympan drew, light and dark, each a link to itself at full size."""
+    images = []
+    for theme in ("light", "dark"):
+        file = f"{directory}/{name}.{theme}.svg"
+        svg = (SRC / file).read_text()
+        width, height = map(int, re.search(r'width="(\d+)" height="(\d+)"', svg[:300]).groups())
+        alt = html.escape(html.unescape(re.search(r"<desc>(.*?)</desc>", svg, re.S).group(1)), quote=True)
+        # On a narrow screen a wide figure keeps a size at which it can be read, and its card scrolls.
+        least = f' style="min-width:{max(640, round(width * 0.7))}px"' if width > 640 else ""
+        images.append(f'<a class="{theme}" href="{file}"><img src="{file}" alt="{alt}" width="{width}" '
+                      f'height="{height}"{least} loading="lazy"></a>')
+    return f'<div class="shot">{"".join(images)}</div>'
 
+
+def show(name, sentence):
+    """One showcase figure with its sentence and its source."""
+    links = "".join(f'<a class="{theme}" href="showcase/{name}.{theme}.svg">Open full size</a>'
+                    for theme in ("light", "dark"))
+    source = toml_hl((SRC / "showcase" / f"{name}.toml").read_text())
+    return f"""<figure class="show" id="{name}">
+{shot("showcase", name)}
+<figcaption><p>{sentence}</p>{links}</figcaption>
+<details><summary>Source: {name}.toml</summary><div class="code"><pre>{source}</pre></div></details>
+</figure>"""
+
+
+def text_hl(text):
+    """A report as `--format text` prints it, its codes marked."""
+    text = html.escape(text.strip("\n"), quote=False)
+    return re.sub(r"^(error \S+ \S+)", r'<span class="x">\1</span>', text, flags=re.M)
+
+
+def expand(body):
     def sub(m):
         kind, _, arg = m.group(1).partition(":")
-        if kind == "figure":
-            return (SRC / "figures" / f"{arg}.svg").read_text().strip()
+        if kind == "show":
+            return show(*arg.split(":", 1))
+        if kind == "shot":
+            return shot(*arg.split(":"))
+        if kind == "toml":
+            return toml_hl((SRC / arg).read_text())
+        if kind == "text":
+            return text_hl((SRC / arg).read_text())
         if kind == "pixels":
             return pixels(arg)
-        lang, name = arg.split(":")
-        return report_snippet() if name == "report" else toml_hl(snippets[name])
+        raise SystemExit(f"unknown placeholder {m.group(1)}")
     return re.sub(r"\{\{([^}]+)\}\}", sub, body)
 
 
@@ -109,7 +124,6 @@ def layout(name, meta, body):
     title, desc = html.escape(meta["title"]), html.escape(meta["description"], quote=True)
     url = f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
     base = f'<base href="{SITE}/">\n' if name == "404.html" else ""
-    kit = (SRC / "figures" / "kit.css").read_text()
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -123,7 +137,6 @@ def layout(name, meta, body):
 <link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<style>{kit}</style>
 <script src="assets/theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
@@ -137,7 +150,7 @@ def layout(name, meta, body):
 <div class="wrap">
 <header class="top">
 <a class="brand" href="index.html" aria-label="Tympan, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
-<nav aria-label="Sections"><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
+<nav aria-label="Sections"><a class="figures" href="showcase.html">Figures</a><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark">{SUN}{MOON}</button>
 </header>
 <main>
@@ -158,8 +171,8 @@ def build(out):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(SRC / "assets", out / "assets")
-    for theme in ("light", "dark"):       # stand-alone copies, for READMEs and social cards
-        shutil.copy(SRC / "figures" / f"readings.{theme}.svg", out / "assets" / f"readings.{theme}.svg")
+    shutil.copytree(SRC / "showcase", out / "showcase", ignore=shutil.ignore_patterns("*.toml"))
+    shutil.copytree(SRC / "examples" / "out", out / "examples" / "out", ignore=shutil.ignore_patterns("*.txt"))
     for page in sorted((SRC / "pages").glob("*.html")):
         meta, body = read_page(page)
         (out / page.name).write_text(layout(page.name, meta, body))

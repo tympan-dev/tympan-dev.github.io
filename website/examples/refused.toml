@@ -1,0 +1,18 @@
+[figure]
+title = "Seed, from test to store"
+alt = "A germination room passes seed on to the jar store."
+areas = "room jar"
+
+[box.room]
+label = "Germination test room"
+width = 170
+color = "iris"
+
+[box.jar]
+label = "Jar store"
+color = "jade"
+
+[[edge]]
+from = "room"
+to = "jar"
+label = "sprouted"

@@ -1,0 +1,25 @@
+[figure]
+title = "Readings"
+alt = "Readings are validated and archived; bad ones go back."
+areas = "stations validate archive"
+
+[box]
+stations = { label = "Stations", color = "blue" }
+validate = { label = "Validate", color = "iris" }
+archive = { label = "Archive", color = "jade" }
+
+[[edge]]
+from = "stations"
+to = "validate"
+
+[[edge]]
+from = "validate"
+to = "archive"
+label = "valid"
+
+[[edge]]
+from = "validate"
+to = "stations"
+label = "rejected"
+color = "orange"
+lane = "below"

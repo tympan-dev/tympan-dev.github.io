@@ -86,10 +86,14 @@
     button.textContent = "Copy";
     button.setAttribute("aria-live", "polite");
     button.addEventListener("click", function () {
-      navigator.clipboard.writeText(code.querySelector("pre").textContent + "\n").then(function () {
-        button.textContent = "Copied";
+      var pre = code.querySelector("pre");
+      function say(word) {
+        button.textContent = word;
         setTimeout(function () { button.textContent = "Copy"; }, 1600);
-      });
+      }
+      navigator.clipboard.writeText(pre.textContent + "\n").then(
+        function () { say("Copied"); },
+        function () { getSelection().selectAllChildren(pre); say("Selected"); });
     });
     code.querySelector("header").appendChild(button);
   });

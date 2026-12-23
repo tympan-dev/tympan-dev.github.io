@@ -188,6 +188,7 @@ footer.end .grow{margin-right:auto}
 /* one figure opened, over the grid: shown by its address alone */
 .view{display:none;position:fixed;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
 .view:target{display:block}
+.view:focus{outline:0}
 html:has(.view:target){overflow:hidden}
 html:has(.cards){scroll-behavior:auto}
 .view .inner{max-width:1176px;margin:0 auto;padding:28px 32px 72px}

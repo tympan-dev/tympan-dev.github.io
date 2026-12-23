@@ -26,11 +26,11 @@ kind = "diagram"
 from = "gallery/showcase/orchard.toml"
 
 [[figure]]
-id = "bakery"
-name = "The bakery before dawn"
-words = "Five containers in a row, stores, and a long loop home"
-kind = "diagram"
-from = "gallery/showcase/bakery.toml"
+id = "tide-mill"
+name = "A tide mill"
+words = "Lines over a day, with bands for when it grinds"
+kind = "chart"
+with = ["tidemill.csv"]
 wide = true
 
 [[figure]]
@@ -46,6 +46,14 @@ name = "Two hives through a summer"
 words = "A line chart from a CSV file, with a reference line and a mark"
 kind = "chart"
 with = ["hives.csv"]
+
+[[figure]]
+id = "bakery"
+name = "The bakery before dawn"
+words = "Five containers in a row, stores, and a long loop home"
+kind = "diagram"
+from = "gallery/showcase/bakery.toml"
+wide = true
 
 [[figure]]
 id = "ferry-terminal"
@@ -77,10 +85,22 @@ from = "gallery/tympan/05-school-timetable.toml"
 wide = true
 
 [[figure]]
+id = "hens"
+name = "Eggs from the henhouse"
+words = "Bars with a named band over two months"
+kind = "chart"
+
+[[figure]]
 id = "allotment-crops"
 name = "What the allotments grew"
 words = "Horizontal bars, for long names"
 kind = "chart"
+
+[[figure]]
+id = "dye-works"
+name = "Three dyes"
+words = "Three colours stated in the file, in light and in dark"
+kind = "diagram"
 
 [[figure]]
 id = "pottery-colours"

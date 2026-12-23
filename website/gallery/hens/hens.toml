@@ -1,0 +1,14 @@
+[figure]
+title = "Eggs from the henhouse"
+alt = "Eggs gathered each month from April to December; the count falls while the hens moult in September and October, then recovers a little."
+
+[chart.eggs]
+kind = "bar"
+subtitle = "Eggs gathered each month"
+x = "month"
+series = [{ column = "eggs", label = "Eggs", color = "orange" }]
+bands = [{ x = ["Sep", "Oct"], label = "Moulting" }]
+
+[chart.eggs.data]
+month = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+eggs = [142, 156, 148, 139, 121, 64, 38, 57, 72]

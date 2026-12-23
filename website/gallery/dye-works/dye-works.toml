@@ -1,0 +1,78 @@
+[figure]
+title = "Three dyes from the garden"
+alt = "Madder roots give red, woad leaves blue and weld flowers gold; each goes through its own vat to the drying line."
+areas = """
+madder  red    .
+woad    blue   line
+weld    gold   .
+"""
+column_gap = 110
+
+[colors]
+madder = "#D4533F"
+woad = "#4B7FD6"
+weld = "#A3820F"
+
+[box.madder]
+label = "Madder"
+note = "roots"
+color = "madder"
+
+[box.woad]
+label = "Woad"
+note = "leaves"
+color = "woad"
+
+[box.weld]
+label = "Weld"
+note = "flowers"
+color = "weld"
+
+[box.red]
+label = "Red vat"
+note = "warm, an hour"
+color = "madder"
+
+[box.blue]
+label = "Blue vat"
+note = "dip and air"
+color = "woad"
+
+[box.gold]
+label = "Gold vat"
+note = "simmer gently"
+color = "weld"
+
+[box.line]
+label = "Drying line"
+note = "out of the sun"
+
+[[edge]]
+from = "madder"
+to = "red"
+color = "madder"
+
+[[edge]]
+from = "woad"
+to = "blue"
+color = "woad"
+
+[[edge]]
+from = "weld"
+to = "gold"
+color = "weld"
+
+[[edge]]
+from = "red"
+to = "line"
+color = "madder"
+
+[[edge]]
+from = "blue"
+to = "line"
+color = "woad"
+
+[[edge]]
+from = "gold"
+to = "line"
+color = "weld"

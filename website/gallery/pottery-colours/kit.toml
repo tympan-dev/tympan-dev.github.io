@@ -1,0 +1,18 @@
+# The built-in kit, with three colours of a tea house's own.
+kit = 1
+name = "teahouse"
+extends = "tympan"
+
+[theme.light.color.moss]
+base = "#4F7D2A"
+[theme.light.color.clay]
+base = "#C2522F"
+[theme.light.color.indigo]
+base = "#3347B8"
+
+[theme.dark.color.moss]
+base = "#9CCB6B"
+[theme.dark.color.clay]
+base = "#F08A66"
+[theme.dark.color.indigo]
+base = "#8FA0FF"

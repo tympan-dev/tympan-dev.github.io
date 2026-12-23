@@ -1,0 +1,17 @@
+[figure]
+title = "Books lent by the two branches"
+alt = "Books lent in each quarter. The harbour branch lends more in summer; the hill branch leads the rest of the year."
+
+[chart.loans]
+kind = "bar"
+subtitle = "Loans each quarter"
+x = "quarter"
+series = [
+    { column = "harbour", label = "Harbour branch", color = "cyan" },
+    { column = "hill", label = "Hill branch", color = "iris" },
+]
+
+[chart.loans.data]
+quarter = ["Winter", "Spring", "Summer", "Autumn"]
+harbour = [1240, 1480, 2310, 1390]
+hill = [1620, 1710, 1350, 1840]

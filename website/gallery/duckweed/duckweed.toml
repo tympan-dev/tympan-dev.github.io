@@ -1,0 +1,14 @@
+[figure]
+title = "Duckweed taking the pond"
+alt = "Duckweed leaves counted every few days, on a logarithmic scale: a steady doubling until the pond is nearly covered, then it slows."
+
+[chart.leaves]
+subtitle = "Leaves counted, on a scale of tenfold steps"
+x = "day"
+y = { scale = "log" }
+series = [{ column = "leaves", label = "Duckweed", color = "jade" }]
+lines = [{ y = 20000, label = "Pond covered", color = "slate" }]
+
+[chart.leaves.data]
+day = [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44]
+leaves = [12, 25, 49, 103, 196, 410, 790, 1650, 3200, 6100, 10400, 14000]

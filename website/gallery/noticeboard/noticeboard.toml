@@ -1,0 +1,40 @@
+[figure]
+title = "One notice, three boards"
+alt = "A notice from the village hall goes along one shared line to the boards at the shop, the school and the station."
+areas = """
+hall shop
+hall school
+hall station
+"""
+column_gap = 180
+
+[box.hall]
+label = "Village hall"
+note = "writes the notice"
+color = "iris"
+align = ["center", "center"]
+[box.shop]
+label = "Shop window"
+color = "jade"
+[box.school]
+label = "School gate"
+color = "orange"
+[box.station]
+label = "Station"
+color = "blue"
+
+[[edge]]
+from = "hall"
+to = "shop"
+trunk = "notice"
+color = "iris"
+[[edge]]
+from = "hall"
+to = "school"
+trunk = "notice"
+color = "iris"
+[[edge]]
+from = "hall"
+to = "station"
+trunk = "notice"
+color = "iris"

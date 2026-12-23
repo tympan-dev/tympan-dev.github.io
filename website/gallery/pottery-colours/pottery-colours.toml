@@ -1,0 +1,50 @@
+[figure]
+title = "A pot of tea"
+alt = "Leaves and hot water meet in the pot, which pours into cups; the spent leaves go to the garden."
+kit = "teahouse"
+areas = """
+leaves  pot  cups
+water   pot  garden
+"""
+column_gap = 110
+
+[box.leaves]
+label = "Leaves"
+note = "one spoon each"
+color = "moss"
+
+[box.water]
+label = "Water"
+note = "just off the boil"
+color = "indigo"
+
+[box.pot]
+label = "Teapot"
+note = "three minutes"
+color = "clay"
+
+[box.cups]
+label = "Cups"
+color = "clay"
+
+[box.garden]
+label = "Garden"
+note = "spent leaves"
+color = "moss"
+
+[[edge]]
+from = "leaves"
+to = "pot"
+color = "moss"
+[[edge]]
+from = "water"
+to = "pot"
+color = "indigo"
+[[edge]]
+from = "pot"
+to = "cups"
+label = "pour"
+[[edge]]
+from = "pot"
+to = "garden"
+label = "after"

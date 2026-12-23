@@ -1,0 +1,16 @@
+[figure]
+title = "Two hives through a summer"
+alt = "Weekly weight of two beehives from April to August. The orchard hive climbs first; the meadow hive peaks later and higher."
+
+[chart.weight]
+subtitle = "Weight on the hive scale, weekly"
+x = "week"
+y = { from = 0, unit = "kg" }
+series = [
+    { column = "orchard", label = "Orchard hive", color = "orange" },
+    { column = "meadow", label = "Meadow hive", color = "iris" },
+]
+lines = [{ y = 30, label = "Enough for winter, {y}", color = "red" }]
+marks = [{ x = "max", series = "meadow", label = "Fullest", note = "{y} on {x}" }]
+data = "hives.csv"
+size = [900, 500]

@@ -1,28 +1,30 @@
 #!/usr/bin/env python3
-"""Bring the site's figures up to date from a Tympan checkout.
+"""Draw the site's figures anew with a Tympan checkout.
 
     python3 scripts/showcase.py ../tympan
 
-Copies each showcase figure's source and its light and dark SVG, as committed in
-gallery/showcase/ there, into website/showcase/. Then builds that checkout's `tympan` and has it
-draw the sources in website/examples/ into website/examples/out/, with the report of the one it
+Builds that checkout's `tympan`. For each entry of website/gallery.toml, copies the source it names
+from the checkout into website/gallery/<id>/ (an entry without one keeps the source written there),
+checks it and draws its light and dark SVG and PNG with the commands the gallery shows. Then draws
+the sources in website/examples/ into website/examples/out/, with the report of the one it
 refuses. Nothing is edited: what the site shows is what `tympan` wrote.
 """
+import shlex
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-FIGURES = ("observatory", "orchard", "bakery", "sourdough")
 ROOT = Path(__file__).resolve().parents[1]
-TO = ROOT / "website" / "showcase"
+sys.path.insert(0, str(ROOT / "website"))
+from build import commands, figures  # noqa: E402
+
+GALLERY = ROOT / "website" / "gallery"
 EXAMPLES = ROOT / "website" / "examples"
 DRAWN = ("readings", "refused-drawn", "fixed")
 
 
-def examples(checkout):
-    subprocess.run(["cargo", "build", "-q", "--release", "-p", "tympan"], cwd=checkout, check=True)
-    tympan = checkout.resolve() / "target" / "release" / "tympan"
+def examples(tympan):
     out = EXAMPLES / "out"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
@@ -36,22 +38,35 @@ def examples(checkout):
     (out / "refused.txt").write_text(refused.stdout)
 
 
+def gallery(checkout, tympan):
+    entries = figures()
+    missing = [f["from"] for f in entries if "from" in f and not (checkout / f["from"]).is_file()]
+    if missing:
+        raise SystemExit("The checkout lacks:\n" + "\n".join(missing))
+    for figure in entries:
+        name = figure["id"]
+        folder = GALLERY / name
+        folder.mkdir(parents=True, exist_ok=True)
+        if "from" in figure:
+            shutil.copy(checkout / figure["from"], folder / f"{name}.toml")
+        for old in folder.iterdir():
+            if old.suffix in (".svg", ".png"):
+                old.unlink()
+        for command in [f"tympan check {name}.toml " + " ".join(figure.get("args", [])), *commands(figure)]:
+            run = subprocess.run([tympan, *shlex.split(command)[1:]], cwd=folder, capture_output=True, text=True)
+            if run.returncode:
+                raise SystemExit(f"{name}: {command}\n{run.stdout}{run.stderr}")
+    print(f"drew {len(entries)} figures into {GALLERY.relative_to(ROOT)}")
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
-    gallery = Path(sys.argv[1]) / "gallery" / "showcase"
-    wanted = [gallery / f"{name}.toml" for name in FIGURES]
-    wanted += [gallery / "renders" / f"{name}.{theme}.svg" for name in FIGURES for theme in ("light", "dark")]
-    missing = [str(path) for path in wanted if not path.is_file()]
-    if missing:
-        raise SystemExit("Missing:\n" + "\n".join(missing))
-    TO.mkdir(parents=True, exist_ok=True)
-    for old in TO.iterdir():
-        old.unlink()
-    for path in wanted:
-        shutil.copy(path, TO / path.name)
-    print(f"copied {len(wanted)} files into {TO.relative_to(ROOT)}")
-    examples(Path(sys.argv[1]))
+    checkout = Path(sys.argv[1]).resolve()
+    subprocess.run(["cargo", "build", "-q", "--release", "-p", "tympan"], cwd=checkout, check=True)
+    tympan = checkout / "target" / "release" / "tympan"
+    gallery(checkout, tympan)
+    examples(tympan)
 
 
 if __name__ == "__main__":

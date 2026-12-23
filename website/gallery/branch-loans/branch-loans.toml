@@ -7,8 +7,8 @@ kind = "bar"
 subtitle = "Loans each quarter"
 x = "quarter"
 series = [
-    { column = "harbour", label = "Harbour branch", color = "cyan" },
-    { column = "hill", label = "Hill branch", color = "iris" },
+    { column = "harbour", label = "Harbour", color = "cyan" },
+    { column = "hill", label = "Hill", color = "iris" },
 ]
 
 [chart.loans.data]

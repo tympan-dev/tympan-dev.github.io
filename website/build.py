@@ -263,6 +263,8 @@ def build(out):
         meta, body = read_page(page)
         (out / page.name).write_text(layout(page.name, meta, body))
     (out / ".nojekyll").touch()
+    # The installer of the latest release, served from the root; byte for byte the release's own.
+    shutil.copy(SRC / "install.sh", out / "install.sh")
 
 
 def check(out):

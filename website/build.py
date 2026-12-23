@@ -29,22 +29,25 @@ def read_page(path):
     return dict(line.split(": ", 1) for line in head.splitlines()), body
 
 
+TOML = re.compile(r'''
+    (?P<c>\#[^\n]*)
+  | (?P<s>"""(?s:.*?)""" | '''+"'''"+r'''(?s:.*?)'''+"'''"+r''' | "(?:\\.|[^"\\\n])*" | '[^'\n]*')
+  | (?P<k>^\[\[?[^\]\n]+\]\]?$)
+  | (?P<n>(?<![\w.+-])(?:true|false|[+-]?(?:nan|inf|\d[\w.:+-]*))(?![\w-])(?!\s*=))
+''', re.M | re.X)
+
+
 def toml_hl(text):
-    out = []
-    for line in html.escape(text.strip("\n"), quote=False).splitlines():
-        if line.startswith("#"):
-            line = f'<span class="c">{line}</span>'
-        elif re.match(r"\[\[?[^\]]+\]\]?$", line):
-            line = f'<span class="k">{line}</span>'
-        elif (m := re.match(r'(\w+)( = )(.*)$', line)):
-            value = m.group(3)
-            if value.startswith('"'):
-                value = f'<span class="s">{value}</span>'
-            line = f'{m.group(1)}{m.group(2)}{value}'
-        elif line == '"""':
-            line = f'<span class="s">{line}</span>'
-        out.append(line)
-    return "\n".join(out)
+    """A TOML file with its comments, strings, table names, numbers and booleans marked."""
+    def esc(part):
+        return html.escape(part, quote=False)
+    text, out, done = text.strip("\n"), [], 0
+    for m in TOML.finditer(text):
+        out += [esc(text[done:m.start()]), f'<span class="{m.lastgroup}">{esc(m.group())}</span>']
+        done = m.end()
+    out.append(esc(text[done:]))
+    # A long description wraps under itself; the text, and so what is copied, stays as it is.
+    return re.sub(r"^(alt = .{40,})$", r'<span class="long">\1</span>', "".join(out), flags=re.M)
 
 
 def json_hl(text):
@@ -110,14 +113,16 @@ def commands(figure):
 
 def card(figure):
     name = figure["id"]
-    images = []
+    images, flat = [], ""
     for theme in ("light", "dark"):
         file = f"gallery/{name}/{name}.{theme}.svg"
         width, height = size((SRC / file).read_text())
+        # Where cards are one to a row, a picture wider than 4:3 gets a card of its own height.
+        flat = " flat" if width * 3 > height * 4 else ""
         images.append(f'<img class="{theme}" src="{file}" alt="" width="{width}" height="{height}" loading="lazy">')
     wide = " wide" if figure.get("wide") else ""
     return (f'<li class="card{wide}" data-kind="{figure["kind"]}" id="c-{name}"><a href="#{name}">'
-            f'<span class="pic">{"".join(images)}</span><span class="card-name">{html.escape(figure["name"])}</span> '
+            f'<span class="pic{flat}">{"".join(images)}</span><span class="card-name">{html.escape(figure["name"])}</span> '
             f'<span class="card-words">{html.escape(figure["words"])}</span></a></li>')
 
 

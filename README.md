@@ -35,6 +35,11 @@ focus. `showcase.html` sends old links on to it.
 `refused-drawn.toml` is the same file with both findings allowed, so that the fault can be seen.
 The results are committed, so building the site needs none of this.
 
+## The installer
+
+`website/install.sh` is the `install.sh` of the latest Tympan release, byte for byte; the build
+copies it to the root of the site. Replace it when a release changes it.
+
 ## Publish
 
 Run `python3 website/build.py` and then `python3 website/publish.py`. The publisher pushes only

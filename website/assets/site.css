@@ -49,7 +49,9 @@ h1 em{font-style:normal;color:var(--accent);display:block}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
 .button{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px;padding:13px 20px;border-radius:11px}
 .button:hover{background:var(--accent);color:#fff}
-.early{font-size:14.5px;color:var(--muted);margin:0}
+.early{font-size:14.5px;color:var(--muted);margin:0;flex-basis:100%}
+.install{margin:0;max-width:100%;overflow-x:auto;background:var(--code);border:1px solid var(--line);border-radius:11px;padding:13px 18px;font-size:14px;line-height:1.6;color:var(--ink)}
+.install::before{content:"$ ";color:var(--muted)}
 
 /* the plate: a figure on paper, with crop marks */
 .plate{--m:var(--mark);padding:14px;margin:0 -14px;background:
@@ -127,6 +129,7 @@ footer.end .grow{margin-right:auto}
   body{font-size:16px}
   .wrap{padding:0 20px}
   .hero{padding:40px 0 34px}
+  .install{font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}
   section{padding-top:68px}
   .steps{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}

@@ -121,7 +121,7 @@ footer.end .grow{margin-right:auto}
   .steps{grid-template-columns:1fr 1fr}
   .steps li,.steps li + li{padding:20px 20px 8px 0;border-left:0}
   .verdict,.pixels{grid-template-columns:1fr}
-  .top nav a:not(.gh){display:none}
+  .top nav a:not(.gh):not(.figures){display:none}
 }
 @media (max-width:860px){
   .wide{display:none}.tall{display:flex}
@@ -140,7 +140,37 @@ footer.end .grow{margin-right:auto}
   .plate-note span:last-child{display:none}
   .code pre{font-size:12.5px;padding:14px}
 }
+/* the showcase: large figures on paper, one sentence each */
+.shows-head{padding:56px 0 0}
+.shows-head h1{font-size:clamp(34px,4.4vw,54px)}
+.show{margin:88px 0 0}
+/* the card is the paper colour of the figures themselves, so no seam shows */
+.sheet-show{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.sheet-show img{display:block;width:100%;height:auto;margin:0 auto}
+.sheet-show img[width^="7"]{max-width:760px}
+.show figcaption{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-top:16px}
+.show figcaption p{margin:0;color:var(--ink);font-size:clamp(17px,1.5vw,19px);max-width:38em}
+.show figcaption a{font-size:14.5px;color:var(--muted);text-underline-offset:3px}
+.show details{margin-top:12px}
+.show summary{cursor:pointer;font:500 13px/2 var(--mono);color:var(--accent)}
+.show details .code{margin-top:10px}
+.show .dark{display:none}
+.show figcaption a.dark{display:none}
+@media (max-width:620px){
+  .show{margin-top:56px}
+  .top{gap:18px}
+  .top .gh{white-space:nowrap}
+  .sheet-show{padding:8px;margin:0 -12px;border-radius:12px}
+}
 /* theme-dependent swaps */
+:root[data-theme=dark] .show .light{display:none}
+:root[data-theme=dark] .show .dark{display:block}
+:root[data-theme=dark] .sheet-show{background:#0e1322}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .show .light{display:none}
+  :root:not([data-theme=light]) .show .dark{display:block}
+  :root:not([data-theme=light]) .sheet-show{background:#0e1322}
+}
 :root[data-theme=dark] .brand .light,:root[data-theme=dark] #theme .sun{display:none}
 :root[data-theme=dark] .brand .dark,:root[data-theme=dark] #theme .moon{display:block}
 @media (prefers-color-scheme:dark){

@@ -15,6 +15,15 @@ $ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 The checks cover internal links and anchors, one h1 per page, alt text, no third-party
 requests and a size budget.
 
+## Showcase
+
+`showcase.html` shows figures that `tympan` itself drew. Their sources and SVGs are copied from
+`gallery/showcase/` of a Tympan checkout and are never edited here:
+
+```console
+$ python3 scripts/showcase.py ../tympan
+```
+
 ## Publish
 
 Run `python3 website/build.py` and then `python3 website/publish.py`. The publisher pushes only
@@ -24,7 +33,7 @@ force-pushed.
 
 ## Figures, fonts and logo
 
-The figures on the site are **design studies**. They are drawn by `scripts/study.py`, a small
+The figures on the home page are **design studies**. They are drawn by `scripts/study.py`, a small
 stand-in written for this site: it reads figures in the sketched Tympan source syntax
 (`website/studies/*.toml`), measures text with the real fonts, and writes SVG with outlined text
 into `website/figures/`. It is not Tympan and makes no claim about it. The generated files are

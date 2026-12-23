@@ -87,11 +87,30 @@ def pixels(kind):
             f'{"".join(cells)}<g class="px-grid" fill="none" stroke-width="1">{lines}</g></svg>')
 
 
+def show(name, sentence):
+    """One showcase figure: the light and dark SVGs, its sentence and its source."""
+    images = []
+    for theme in ("light", "dark"):
+        file = f"{name}.{theme}.svg"
+        width, height = re.search(r'width="(\d+)" height="(\d+)"', (SRC / "showcase" / file).read_text()[:300]).groups()
+        images.append(f'<a class="{theme}" href="showcase/{file}"><img src="showcase/{file}" alt="{html.escape(sentence)}" '
+                      f'width="{width}" height="{height}" loading="lazy"></a>')
+    links = "".join(f'<a class="{theme}" href="showcase/{name}.{theme}.svg">Open full size</a>' for theme in ("light", "dark"))
+    source = toml_hl((SRC / "showcase" / f"{name}.toml").read_text())
+    return f"""<figure class="show" id="{name}">
+<div class="sheet-show">{"".join(images)}</div>
+<figcaption><p>{sentence}</p>{links}</figcaption>
+<details><summary>Source: {name}.toml</summary><div class="code"><pre>{source}</pre></div></details>
+</figure>"""
+
+
 def expand(body):
     snippets = tomllib.loads((SRC / "snippets.toml").read_text())
 
     def sub(m):
         kind, _, arg = m.group(1).partition(":")
+        if kind == "show":
+            return show(*arg.split(":", 1))
         if kind == "figure":
             return (SRC / "figures" / f"{arg}.svg").read_text().strip()
         if kind == "pixels":
@@ -137,7 +156,7 @@ def layout(name, meta, body):
 <div class="wrap">
 <header class="top">
 <a class="brand" href="index.html" aria-label="Tympan, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
-<nav aria-label="Sections"><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
+<nav aria-label="Sections"><a class="figures" href="showcase.html">Figures</a><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark">{SUN}{MOON}</button>
 </header>
 <main>
@@ -158,6 +177,7 @@ def build(out):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(SRC / "assets", out / "assets")
+    shutil.copytree(SRC / "showcase", out / "showcase", ignore=shutil.ignore_patterns("*.toml"))
     for theme in ("light", "dark"):       # stand-alone copies, for READMEs and social cards
         shutil.copy(SRC / "figures" / f"readings.{theme}.svg", out / "assets" / f"readings.{theme}.svg")
     for page in sorted((SRC / "pages").glob("*.html")):

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figures drawn by Tympan</title>
+<meta name="description" content="Four figures, each written as a short TOML file and drawn by Tympan, with the source beside every one.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tympan-dev.github.io/showcase.html">
+<link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tympan">
+<meta property="og:title" content="Figures drawn by Tympan">
+<meta property="og:description" content="Four figures, each written as a short TOML file and drawn by Tympan, with the source beside every one.">
+<meta property="og:url" content="https://tympan-dev.github.io/showcase.html">
+<meta property="og:image" content="https://tympan-dev.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html" aria-label="Tympan, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
+<nav aria-label="Sections"><a class="figures" href="showcase.html">Figures</a><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="https://github.com/tympan-dev/tympan">GitHub ↗</a></nav>
+<button id="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></svg></button>
+</header>
+<main>
+<section class="shows-head">
+<h1>Figures drawn by Tympan</h1>
+<p class="lede">Each one is a short text file that says what stands where and what joins what. The file is under every figure.</p>
+</section>
+
+<figure class="show" id="observatory">
+<div class="shot"><a class="light" href="showcase/observatory.light.svg"><img src="showcase/observatory.light.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="915" height="634" style="min-width:640px" loading="lazy"></a><a class="dark" href="showcase/observatory.dark.svg"><img src="showcase/observatory.dark.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="915" height="634" style="min-width:640px" loading="lazy"></a></div>
+<figcaption><p>A night at an observatory, from an astronomer’s wish to a catalogue of measurements.</p><a class="light" href="showcase/observatory.light.svg">Open full size</a><a class="dark" href="showcase/observatory.dark.svg">Open full size</a></figcaption>
+<details><summary>Source: observatory.toml</summary><div class="code"><pre><span class="k">[figure]</span>
+title = <span class="s">"A night at the observatory"</span>
+alt = <span class="s">"Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera's frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try."</span>
+areas = <span class="s">"""</span>
+people  desk     dome
+.       archive  archive
+<span class="s">"""</span>
+
+<span class="k">[box.people]</span>
+label = <span class="s">"Astronomers"</span>
+note = <span class="s">"anywhere"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.dome]</span>
+label = <span class="s">"In the dome"</span>
+areas = <span class="s">"""</span>
+mast
+scope
+camera
+<span class="s">"""</span>
+<span class="k">[box.mast]</span>
+label = <span class="s">"Weather mast"</span>
+note = <span class="s">"cloud, wind, damp"</span>
+color = <span class="s">"orange"</span>
+<span class="k">[box.scope]</span>
+label = <span class="s">"Telescope"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.camera]</span>
+label = <span class="s">"Camera"</span>
+color = <span class="s">"iris"</span>
+
+<span class="k">[box.desk]</span>
+label = <span class="s">"Night desk"</span>
+align = <span class="s">"stretch"</span>
+areas = <span class="s">"""</span>
+requests
+scheduler
+<span class="s">"""</span>
+<span class="k">[box.requests]</span>
+label = <span class="s">"Requests"</span>
+shape = <span class="s">"queue"</span>
+color = <span class="s">"blue"</span>
+<span class="k">[box.scheduler]</span>
+label = <span class="s">"Scheduler"</span>
+note = <span class="s">"what can be seen now"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.reducer]</span>
+label = <span class="s">"Calibration"</span>
+offset = [-10, 0]
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.archive]</span>
+label = <span class="s">"Data room"</span>
+areas = <span class="s">"""</span>
+catalogue  reducer  frames
+<span class="s">"""</span>
+<span class="k">[box.frames]</span>
+label = <span class="s">"Raw frames"</span>
+offset = [-20, 0]
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+<span class="k">[box.catalogue]</span>
+label = <span class="s">"Star catalogue"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"people"</span>
+to = <span class="s">"requests"</span>
+label = <span class="s">"targets"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"requests"</span>
+to = <span class="s">"scheduler"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"mast"</span>
+to = <span class="s">"scheduler"</span>
+label = <span class="s">"sky now"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"scheduler"</span>
+to = <span class="s">"scope"</span>
+label = <span class="s">"point here"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"scope"</span>
+to = <span class="s">"camera"</span>
+label = <span class="s">"light"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"camera"</span>
+to = <span class="s">"frames"</span>
+label = <span class="s">"frames"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"frames"</span>
+to = <span class="s">"reducer"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"reducer"</span>
+to = <span class="s">"catalogue"</span>
+label = <span class="s">"positions"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"catalogue"</span>
+to = <span class="s">"people"</span>
+label = <span class="s">"measurements"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"reducer"</span>
+to = <span class="s">"scheduler"</span>
+label = <span class="s">"clouded: try again"</span>
+color = <span class="s">"red"</span>
+style = <span class="s">"dashed"</span></pre></div></details>
+</figure>
+
+<figure class="show" id="orchard">
+<div class="shot"><a class="light" href="showcase/orchard.light.svg"><img src="showcase/orchard.light.svg" alt="Eight turns of the year, round and round: bare branches, buds, blossom, bees, young fruit, ripening, harvest and leaf fall." width="746" height="547" style="min-width:640px" loading="lazy"></a><a class="dark" href="showcase/orchard.dark.svg"><img src="showcase/orchard.dark.svg" alt="Eight turns of the year, round and round: bare branches, buds, blossom, bees, young fruit, ripening, harvest and leaf fall." width="746" height="547" style="min-width:640px" loading="lazy"></a></div>
+<figcaption><p>A year in an orchard, round and round.</p><a class="light" href="showcase/orchard.light.svg">Open full size</a><a class="dark" href="showcase/orchard.dark.svg">Open full size</a></figcaption>
+<details><summary>Source: orchard.toml</summary><div class="code"><pre><span class="k">[figure]</span>
+title = <span class="s">"A year in the orchard"</span>
+alt = <span class="s">"Eight turns of the year, round and round: bare branches, buds, blossom, bees, young fruit, ripening, harvest and leaf fall."</span>
+areas = <span class="s">"""</span>
+.        bare   buds   .
+fall     .      .      blossom
+harvest  .      .      bees
+.        ripe   fruit  .
+<span class="s">"""</span>
+column_gap = 56
+row_gap = 56
+
+<span class="k">[box.bare]</span>
+label = <span class="s">"Bare branches"</span>
+note = <span class="s">"January"</span>
+color = <span class="s">"slate"</span>
+<span class="k">[box.buds]</span>
+label = <span class="s">"Buds"</span>
+note = <span class="s">"March"</span>
+color = <span class="s">"green"</span>
+<span class="k">[box.blossom]</span>
+label = <span class="s">"Blossom"</span>
+note = <span class="s">"April"</span>
+color = <span class="s">"pink"</span>
+<span class="k">[box.bees]</span>
+label = <span class="s">"Bees"</span>
+note = <span class="s">"May"</span>
+color = <span class="s">"orange"</span>
+<span class="k">[box.fruit]</span>
+label = <span class="s">"Young fruit"</span>
+note = <span class="s">"June"</span>
+color = <span class="s">"jade"</span>
+<span class="k">[box.ripe]</span>
+label = <span class="s">"Ripening"</span>
+note = <span class="s">"August"</span>
+color = <span class="s">"red"</span>
+<span class="k">[box.harvest]</span>
+label = <span class="s">"Harvest"</span>
+note = <span class="s">"September"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.fall]</span>
+label = <span class="s">"Leaf fall"</span>
+note = <span class="s">"November"</span>
+color = <span class="s">"cyan"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"bare"</span>
+to = <span class="s">"buds"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"buds"</span>
+to = <span class="s">"blossom"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"blossom"</span>
+to = <span class="s">"bees"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"bees"</span>
+to = <span class="s">"fruit"</span>
+from_port = <span class="s">"s"</span>
+to_port = <span class="s">"e"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"fruit"</span>
+to = <span class="s">"ripe"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"ripe"</span>
+to = <span class="s">"harvest"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"harvest"</span>
+to = <span class="s">"fall"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"fall"</span>
+to = <span class="s">"bare"</span>
+from_port = <span class="s">"n"</span>
+to_port = <span class="s">"w"</span></pre></div></details>
+</figure>
+
+<figure class="show" id="bakery">
+<div class="shot"><a class="light" href="showcase/bakery.light.svg"><img src="showcase/bakery.light.svg" alt="Overnight the starter and flour become dough, which rests cold. Before dawn it is shaped, proved and baked. In the morning loaves go to the shelf and the delivery bicycle, and what is left over becomes tomorrow&#x27;s crumbs." width="1290" height="465" style="min-width:903px" loading="lazy"></a><a class="dark" href="showcase/bakery.dark.svg"><img src="showcase/bakery.dark.svg" alt="Overnight the starter and flour become dough, which rests cold. Before dawn it is shaped, proved and baked. In the morning loaves go to the shelf and the delivery bicycle, and what is left over becomes tomorrow&#x27;s crumbs." width="1290" height="465" style="min-width:903px" loading="lazy"></a></div>
+<figcaption><p>A bakery between midnight and the first customer, with tomorrow’s orders coming back.</p><a class="light" href="showcase/bakery.light.svg">Open full size</a><a class="dark" href="showcase/bakery.dark.svg">Open full size</a></figcaption>
+<details><summary>Source: bakery.toml</summary><div class="code"><pre><span class="k">[figure]</span>
+title = <span class="s">"The bakery, from midnight to the first customer"</span>
+alt = <span class="s">"Overnight the starter and flour become dough, which rests cold. Before dawn it is shaped, proved and baked. In the morning loaves go to the shelf and the delivery bicycle, and what is left over becomes tomorrow's crumbs."</span>
+areas = <span class="s">"""</span>
+stores  night  dawn  morning  town
+<span class="s">"""</span>
+column_gap = 80
+
+<span class="k">[box.stores]</span>
+align = <span class="s">"stretch"</span>
+label = <span class="s">"Stores"</span>
+areas = <span class="s">"""</span>
+flour
+starter
+water
+<span class="s">"""</span>
+<span class="k">[box.flour]</span>
+label = <span class="s">"Flour"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"slate"</span>
+<span class="k">[box.starter]</span>
+label = <span class="s">"Starter"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+<span class="k">[box.water]</span>
+label = <span class="s">"Well water"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"cyan"</span>
+
+<span class="k">[box.night]</span>
+align = <span class="s">"stretch"</span>
+label = <span class="s">"Night"</span>
+areas = <span class="s">"""</span>
+mix
+fold
+rest
+<span class="s">"""</span>
+<span class="k">[box.mix]</span>
+label = <span class="s">"Mix"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.fold]</span>
+label = <span class="s">"Fold"</span>
+note = <span class="s">"four times"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.rest]</span>
+label = <span class="s">"Cold rest"</span>
+note = <span class="s">"eight hours"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.dawn]</span>
+align = <span class="s">"stretch"</span>
+label = <span class="s">"Before dawn"</span>
+areas = <span class="s">"""</span>
+shape
+prove
+oven
+<span class="s">"""</span>
+<span class="k">[box.shape]</span>
+label = <span class="s">"Shape"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.prove]</span>
+label = <span class="s">"Prove"</span>
+note = <span class="s">"in baskets"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.oven]</span>
+label = <span class="s">"Oven"</span>
+note = <span class="s">"250 °C, steam"</span>
+color = <span class="s">"red"</span>
+
+<span class="k">[box.morning]</span>
+align = <span class="s">"stretch"</span>
+label = <span class="s">"Morning"</span>
+areas = <span class="s">"""</span>
+crumbs
+shelf
+bicycle
+<span class="s">"""</span>
+<span class="k">[box.shelf]</span>
+label = <span class="s">"Shop shelf"</span>
+color = <span class="s">"orange"</span>
+<span class="k">[box.bicycle]</span>
+label = <span class="s">"Delivery bicycle"</span>
+color = <span class="s">"orange"</span>
+<span class="k">[box.crumbs]</span>
+label = <span class="s">"Crumb jar"</span>
+note = <span class="s">"yesterday's loaves"</span>
+color = <span class="s">"slate"</span>
+
+<span class="k">[box.town]</span>
+label = <span class="s">"Town"</span>
+align = <span class="s">"stretch"</span>
+areas = <span class="s">"""</span>
+neighbours
+school
+cafe
+<span class="s">"""</span>
+<span class="k">[box.neighbours]</span>
+label = <span class="s">"Neighbours"</span>
+color = <span class="s">"pink"</span>
+<span class="k">[box.school]</span>
+label = <span class="s">"School lunch"</span>
+color = <span class="s">"pink"</span>
+<span class="k">[box.cafe]</span>
+label = <span class="s">"Quay café"</span>
+color = <span class="s">"pink"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"stores"</span>
+to = <span class="s">"mix"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"mix"</span>
+to = <span class="s">"fold"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"fold"</span>
+to = <span class="s">"rest"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"rest"</span>
+to = <span class="s">"shape"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"shape"</span>
+to = <span class="s">"prove"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"prove"</span>
+to = <span class="s">"oven"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"oven"</span>
+to = <span class="s">"shelf"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"oven"</span>
+to = <span class="s">"bicycle"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"shelf"</span>
+to = <span class="s">"crumbs"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"shelf"</span>
+to = <span class="s">"neighbours"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"bicycle"</span>
+to = <span class="s">"school"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"bicycle"</span>
+to = <span class="s">"cafe"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"cafe"</span>
+to = <span class="s">"stores"</span>
+label = <span class="s">"tomorrow's orders"</span>
+color = <span class="s">"red"</span>
+style = <span class="s">"dashed"</span>
+lane = <span class="s">"below"</span></pre></div></details>
+</figure>
+
+<figure class="show" id="sourdough">
+<div class="shot"><a class="light" href="showcase/sourdough.light.svg"><img src="showcase/sourdough.light.svg" alt="A starter sleeps in the fridge until it is fed, then rises. If a spoonful floats it is ready to bake with, and a little goes back to the fridge. If it has not risen yet it waits; if it has collapsed it is hungry and is fed again." width="1162" height="417" style="min-width:813px" loading="lazy"></a><a class="dark" href="showcase/sourdough.dark.svg"><img src="showcase/sourdough.dark.svg" alt="A starter sleeps in the fridge until it is fed, then rises. If a spoonful floats it is ready to bake with, and a little goes back to the fridge. If it has not risen yet it waits; if it has collapsed it is hungry and is fed again." width="1162" height="417" style="min-width:813px" loading="lazy"></a></div>
+<figcaption><p>How to keep a sourdough starter alive, and when to bake with it.</p><a class="light" href="showcase/sourdough.light.svg">Open full size</a><a class="dark" href="showcase/sourdough.dark.svg">Open full size</a></figcaption>
+<details><summary>Source: sourdough.toml</summary><div class="code"><pre><span class="k">[figure]</span>
+title = <span class="s">"Keeping a sourdough starter alive"</span>
+alt = <span class="s">"A starter sleeps in the fridge until it is fed, then rises. If a spoonful floats it is ready to bake with, and a little goes back to the fridge. If it has not risen yet it waits; if it has collapsed it is hungry and is fed again."</span>
+areas = <span class="s">"""</span>
+fridge  fed     rising  float  bake
+.       hungry  .       .      .
+<span class="s">"""</span>
+row_gap = 90
+
+<span class="k">[box.fridge]</span>
+label = <span class="s">"Asleep"</span>
+note = <span class="s">"in the fridge"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.fed]</span>
+label = <span class="s">"Fed"</span>
+note = <span class="s">"flour and water"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.rising]</span>
+label = <span class="s">"Rising"</span>
+note = <span class="s">"a warm corner"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.float]</span>
+label = <span class="s">"Does a spoonful float?"</span>
+shape = <span class="s">"hexagon"</span>
+color = <span class="s">"iris"</span>
+
+<span class="k">[box.bake]</span>
+label = <span class="s">"Bake!"</span>
+note = <span class="s">"the good day"</span>
+color = <span class="s">"orange"</span>
+
+<span class="k">[box.hungry]</span>
+label = <span class="s">"Hungry"</span>
+note = <span class="s">"sunken, sharp smell"</span>
+color = <span class="s">"red"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"fridge"</span>
+to = <span class="s">"fed"</span>
+label = <span class="s">"wake it"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"fed"</span>
+to = <span class="s">"rising"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"rising"</span>
+to = <span class="s">"float"</span>
+label = <span class="s">"4 to 8 h"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"float"</span>
+to = <span class="s">"bake"</span>
+label = <span class="s">"it floats"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"float"</span>
+to = <span class="s">"rising"</span>
+label = <span class="s">"not yet"</span>
+lane = <span class="s">"above"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"float"</span>
+to = <span class="s">"hungry"</span>
+label = <span class="s">"it has collapsed"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"hungry"</span>
+to = <span class="s">"fed"</span>
+label = <span class="s">"feed again"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"bake"</span>
+to = <span class="s">"fridge"</span>
+label = <span class="s">"keep one spoonful back"</span>
+lane = <span class="s">"above"</span></pre></div></details>
+</figure>
+
+</main>
+<footer class="end">
+<p class="name">A tympan is the frame on a hand press that holds the sheet exactly in place for the impression.</p>
+<div class="row"><span class="grow">Tympan is open source under the MIT licence.</span><a href="https://github.com/tympan-dev/tympan">Source</a><a href="https://github.com/tympan-dev/tympan/tree/main/docs/rfcs">Design</a><a href="https://github.com/tympan-dev/tympan/milestones">Milestones</a><a href="assets/fonts/NOTICE.txt">Fonts</a><span>No analytics.</span></div>
+</footer>
+</div>
+</body>
+</html>

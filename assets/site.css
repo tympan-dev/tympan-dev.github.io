@@ -135,10 +135,6 @@ footer.end .grow{margin-right:auto}
   .plate-note span:last-child{display:none}
   .code pre{font-size:12.5px;padding:14px}
 }
-/* the showcase: large figures on paper, one sentence each */
-.shows-head{padding:56px 0 0}
-.shows-head h1{font-size:clamp(34px,4.4vw,54px)}
-.show{margin:88px 0 0}
 /* a figure sits on its own paper colour, so no seam shows; a wide one scrolls in its card */
 .shot{background:var(--k-paper);border:1px solid var(--line);border-radius:16px;padding:24px;overflow-x:auto;min-width:0}
 .shot a{display:block}
@@ -157,27 +153,82 @@ footer.end .grow{margin-right:auto}
 }
 .report{white-space:pre-wrap;overflow-wrap:anywhere}
 .stack > *{min-width:0}
-.show figcaption{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-top:16px}
-.show figcaption p{margin:0;color:var(--ink);font-size:clamp(17px,1.5vw,19px);max-width:38em}
-.show figcaption a{font-size:14.5px;color:var(--muted);text-underline-offset:3px}
-.show details{margin-top:12px}
-.show summary{cursor:pointer;font:500 13px/2 var(--mono);color:var(--accent)}
-.show details .code{margin-top:10px}
 .shot .dark{display:none}
-.show figcaption a.dark{display:none}
 @media (max-width:620px){
-  .show{margin-top:56px}
   .top{gap:18px}
   .top .gh{white-space:nowrap}
   .shot{padding:8px;margin:0 -12px;border-radius:12px}
   .case .shot{margin:0}
 }
+/* the gallery: cards of one size, each figure whole */
+.page-head{padding:44px 0 0}
+.page-head h1{font-size:clamp(34px,4.4vw,54px)}
+.page-head .lede{margin-top:14px}
+.filters{border:0;margin:34px 0 22px;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.filters legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.filters label{position:relative;font:500 14.5px/1 var(--sans);padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:var(--paper);cursor:pointer}
+.filters input{position:absolute;opacity:0;pointer-events:none}
+.filters label:has(:checked){background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+:root:has(#f-diagram:checked) .card:not([data-kind=diagram]),
+:root:has(#f-chart:checked) .card:not([data-kind=chart]){display:none}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:28px}
+.card{min-width:0;scroll-margin-top:24px}
+.card.wide{grid-column:1/-1}
+.card a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--k-paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card a:hover{border-color:var(--accent);box-shadow:0 14px 34px -22px #151c3466;transform:translateY(-2px)}
+.card a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pic{display:block;height:360px;padding:12px}
+.pic img{display:block;width:100%;height:100%;object-fit:scale-down}
+.pic .dark{display:none}
+.card-name,.card-words{display:block;padding:0 22px}
+.card-name{font:600 18px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink);border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.card-words{font-size:15px;line-height:1.45;color:var(--muted);padding-top:3px;padding-bottom:18px}
+
+/* one figure opened, over the grid: shown by its address alone */
+.view{display:none;position:fixed;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
+.view:target{display:block}
+.view:focus{outline:0}
+html:has(.view:target){overflow:hidden}
+html:has(.cards){scroll-behavior:auto}
+.view .inner{max-width:1176px;margin:0 auto;padding:28px 32px 72px}
+.view .inner > header{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.view h2{max-width:none;margin:0;font-size:clamp(24px,3vw,34px)}
+.view h2:focus{outline:0}
+.view header p{margin:8px 0 0;color:var(--muted)}
+.close{flex:none;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 14px}
+.close:hover{border-color:var(--accent)}
+.view .shot img{max-width:min(100%,var(--w));min-height:0}
+.view .shot .dark{display:none}
+.get{display:flex;justify-content:flex-end;gap:14px;margin:12px 0 0;font-size:14.5px;color:var(--muted)}
+.get a + a{margin-left:14px}
+.get .dark{display:none}
+.get a{color:var(--accent);text-underline-offset:3px}
+.view .files,.view .inner > .code{max-width:860px;margin:28px auto 0}
+.view .files > .code + .code{margin-top:16px}
+.view .files.tabbed > .code{margin-top:0;border-top-left-radius:0}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{appearance:none;font:500 12.5px/1 var(--mono);color:var(--muted);background:none;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;padding:11px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--code);border-color:var(--line)}
+.tabbed .code header span{visibility:hidden}
+.code header{align-items:center;min-height:38px}
+.copy{appearance:none;font:500 12px/1 var(--mono);color:var(--accent);background:none;border:1px solid var(--line);border-radius:7px;padding:6px 10px;margin:-7px -6px -7px auto;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+@media (max-width:800px){
+  .cards{grid-template-columns:1fr;gap:20px}
+  .pic{height:auto;aspect-ratio:4/3;padding:6px}
+}
+@media (max-width:620px){
+  .view .inner{padding:18px 20px 56px}
+  .view .shot img{max-width:var(--w)}
+}
+
 /* theme-dependent swaps */
-:root[data-theme=dark] .shot .light,:root[data-theme=dark] .show figcaption .light{display:none}
-:root[data-theme=dark] .shot .dark,:root[data-theme=dark] .show figcaption a.dark{display:block}
+:root[data-theme=dark] :is(.shot,.pic,.get) .light{display:none}
+:root[data-theme=dark] :is(.shot a,.pic img,.get span).dark{display:block}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]) .shot .light,:root:not([data-theme=light]) .show figcaption .light{display:none}
-  :root:not([data-theme=light]) .shot .dark,:root:not([data-theme=light]) .show figcaption a.dark{display:block}
+  :root:not([data-theme=light]) :is(.shot,.pic,.get) .light{display:none}
+  :root:not([data-theme=light]) :is(.shot a,.pic img,.get span).dark{display:block}
 }
 :root[data-theme=dark] .brand .light,:root[data-theme=dark] #theme .sun{display:none}
 :root[data-theme=dark] .brand .dark,:root[data-theme=dark] #theme .moon{display:block}

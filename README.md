@@ -15,14 +15,20 @@ $ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 The checks cover internal links and anchors, one h1 per page, alt text, no third-party
 requests and a size budget.
 
-## Showcase
+## Figures
 
-`showcase.html` shows figures that `tympan` itself drew. Their sources and SVGs are copied from
-`gallery/showcase/` of a Tympan checkout and are never edited here:
+Every figure on the site was drawn by `tympan` itself. The showcase's sources and SVGs are copied
+from `gallery/showcase/` of a Tympan checkout into `website/showcase/`; the home page's smaller
+sources are in `website/examples/`, and what that checkout draws from them in
+`website/examples/out/`. One script does both, and nothing it writes is edited by hand:
 
 ```console
-$ python3 scripts/showcase.py ../tympan
+$ python3 scripts/showcase.py ../tympan       # needs cargo, as Tympan does
 ```
+
+`website/examples/refused.toml` is a figure the checker refuses, shown with its real report.
+`refused-drawn.toml` is the same file with both findings allowed, so that the fault can be seen.
+The results are committed, so building the site needs none of this.
 
 ## Publish
 
@@ -31,23 +37,16 @@ the rendered `public/` tree to the `published-site` branch, which GitHub Pages s
 root with Jekyll disabled. There is no workflow and no remote build. The branch is never
 force-pushed.
 
-## Figures, fonts and logo
-
-The figures on the home page are **design studies**. They are drawn by `scripts/study.py`, a small
-stand-in written for this site: it reads figures in the sketched Tympan source syntax
-(`website/studies/*.toml`), measures text with the real fonts, and writes SVG with outlined text
-into `website/figures/`. It is not Tympan and makes no claim about it. The generated files are
-committed, so building the site needs none of this.
+## Fonts and logo
 
 ```console
 $ python3 -m venv .venv && .venv/bin/pip install fonttools brotli uharfbuzz
-$ .venv/bin/python scripts/study.py    # figures and the kit's colour variables
 $ .venv/bin/python scripts/brand.py    # mark and wordmark
 $ .venv/bin/python scripts/fonts.py    # Latin WOFF2 subsets
 ```
 
 `scripts/shot.sh` takes headless Chromium screenshots for review; `scripts/og.html` is the
-source of the social card.
+source of the social card, `website/assets/og.png`.
 
 ## Licences
 

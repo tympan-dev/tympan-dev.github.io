@@ -6,16 +6,15 @@ description: You state the arrangement in a small TOML file. Tympan measures the
 <h1>You state the arrangement. <em>Tympan sets the figure.</em></h1>
 <p class="lede">Tympan turns a small TOML file into an architecture diagram with real typography, vivid colour and lines that land on pixels. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
 <div class="cta">
-<a class="button" href="https://github.com/tympan-dev/tympan">Follow along on GitHub <span aria-hidden="true">→</span></a>
-<p class="early">Early days. The design is settled and the build is under way.</p>
+<a class="button" href="https://github.com/tympan-dev/tympan">Source on GitHub <span aria-hidden="true">→</span></a>
+<p class="early">To use it today, build it from source with <code>cargo build --release</code> (Linux x86_64).</p>
 </div>
 </section>
 
 <div class="plate">
-<div class="sheet wide">{{figure:readings}}</div>
-<div class="sheet tall">{{figure:readings-tall}}</div>
+{{shot:showcase:observatory}}
 </div>
-<p class="plate-note"><span>Plate 1 · a design study in the Tympan kit</span><span>outlined text · whole-pixel rules · light and dark</span></p>
+<p class="plate-note"><span>A night at the observatory, as Tympan drew it</span><span><a href="showcase.html#observatory">its source</a></span></p>
 
 <section id="source">
 <div class="split">
@@ -27,10 +26,14 @@ description: You state the arrangement in a small TOML file. Tympan measures the
 <p>You never type a coordinate unless you want to. When you do want to, gaps, sizes, ports, waypoints and offsets are all yours to set, and all still checked.</p>
 </div>
 <div class="code">
-<header><span>readings.toml</span><span>design sketch</span></header>
-<pre>{{code:toml:source}}</pre>
+<header><span>readings.toml</span><span>the whole file</span></header>
+<pre>{{toml:examples/readings.toml}}</pre>
 </div>
 </div>
+<div class="drawn">
+{{shot:examples/out:readings}}
+</div>
+<p class="plate-note"><span>What the file draws</span></p>
 </section>
 
 <section id="how">
@@ -39,7 +42,7 @@ description: You state the arrangement in a small TOML file. Tympan measures the
 <ol class="steps">
 <li><span class="num">01</span><h3>Measure</h3><p>Every label is shaped with the kit’s own font files. No system fonts, no estimated widths.</p></li>
 <li><span class="num">02</span><h3>Size</h3><p>Columns and rows fit their content. Gaps grow to hold the labels that cross them.</p></li>
-<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, or around in a lane you name. Labels sit above the line, never on it.</p></li>
+<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, or around in a lane you name. Labels sit beside the line, never on it.</p></li>
 <li><span class="num">04</span><h3>Check</h3><p>Every box, label and line is tested against the others. Overlap, clipping and misfit are errors.</p></li>
 <li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text, or PNG snapped to the pixel grid of the size you asked for.</p></li>
 </ol>
@@ -56,16 +59,16 @@ description: You state the arrangement in a small TOML file. Tympan measures the
 </div>
 <div class="stack">
 <div class="case">
-<div class="fig">{{figure:refused}}</div>
-<footer><span class="tag bad">G004</span><span>label-overflow · the dashed outline is the room the label had</span></footer>
+{{shot:examples/out:refused-drawn}}
+<footer><span class="tag bad">refused</span><span>drawn here with its findings allowed, to show what was caught</span></footer>
 </div>
 <div class="code">
-<header><span>report</span><span>design sketch</span></header>
-<pre>{{code:json:report}}</pre>
+<header><span>tympan check refused.toml --format text</span></header>
+<pre class="report">{{text:examples/out/refused.txt}}</pre>
 </div>
 <div class="case">
-<div class="fig">{{figure:fixed}}</div>
-<footer><span class="tag ok">ok</span><span>the same figure with the gap left to fit its label</span></footer>
+{{shot:examples/out:fixed}}
+<footer><span class="tag ok">ok</span><span>the same figure after the first fix the report offers</span></footer>
 </div>
 </div>
 </div>

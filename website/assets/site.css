@@ -145,7 +145,16 @@ footer.end .grow{margin-right:auto}
 .shot img{display:block;width:100%;height:auto;margin:0 auto}
 .shot img[width^="7"],.shot img[width^="3"],.shot img[width^="4"]{max-width:760px}
 .case .shot img{max-width:420px}
-.drawn{margin-top:36px}
+.drawn{min-width:0}
+.drawn .shot{padding:8px}
+.drawn .shot img{max-width:524px}
+/* the file stands beside the words and what it draws; in one column it comes between them */
+@media (min-width:981px){
+  .split.source{grid-template-areas:"words file" "drawn file";grid-template-rows:auto 1fr;row-gap:28px}
+  .source > :first-child{grid-area:words}
+  .source > .code{grid-area:file}
+  .source > .drawn{grid-area:drawn}
+}
 .report{white-space:pre-wrap;overflow-wrap:anywhere}
 .stack > *{min-width:0}
 .show figcaption{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-top:16px}

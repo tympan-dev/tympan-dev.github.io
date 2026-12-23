@@ -1,46 +1,16 @@
 [figure]
-title = "Readings, from station to forecast"
-alt = "Stations send readings to be validated. Good ones are archived and feed the forecasts; rejected ones wait in quarantine and can be replayed."
-areas = """
-stations  validate    archive  forecasts
-.         quarantine  .        forecasts
-"""
+title = "Readings"
+alt = "Readings are validated and archived; bad ones go back."
+areas = "stations validate archive"
 
-[box.stations]
-label = "Stations"
-note = "every 10 min"
-color = "blue"
-
-[box.validate]
-label = "Validate"
-note = "range, drift"
-color = "iris"
-
-[box.archive]
-label = "Archive"
-color = "jade"
-
-[box.quarantine]
-label = "Quarantine"
-color = "orange"
-
-[box.forecasts]
-label = "Forecasts"
-areas = """
-hourly
-daily
-"""
-
-[box.hourly]
-label = "Hourly"
-
-[box.daily]
-label = "Daily"
+[box]
+stations = { label = "Stations", color = "blue" }
+validate = { label = "Validate", color = "iris" }
+archive = { label = "Archive", color = "jade" }
 
 [[edge]]
 from = "stations"
 to = "validate"
-label = "readings"
 
 [[edge]]
 from = "validate"
@@ -49,14 +19,7 @@ label = "valid"
 
 [[edge]]
 from = "validate"
-to = "quarantine"
-label = "rejected"
-
-[[edge]]
-from = "quarantine"
 to = "stations"
-label = "replay"
-
-[[edge]]
-from = "archive"
-to = "forecasts"
+label = "rejected"
+color = "orange"
+lane = "below"

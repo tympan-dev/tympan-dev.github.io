@@ -1,0 +1,10 @@
+{
+  "schema": "tympan.report/v1",
+  "ok": true,
+  "figure": "readings-tall.toml",
+  "canvas": {
+    "width": 398,
+    "height": 636
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,28 @@
+# Code shown on the site. `source` is an excerpt of website/studies/readings.toml in the
+# sketched syntax; `report` is the shape of the report for website/studies/refused.toml.
+source = '''
+[figure]
+title = "Readings, from station to forecast"
+areas = """
+stations  ingest  validate    archive  forecasts
+.         .       quarantine  .        forecasts
+"""
+
+[box.archive]
+label = "Archive"
+note = "append only"
+color = "jade"
+
+[box.forecasts]
+label = "Forecasts"
+areas = """
+hourly  daily
+alerts  map
+"""
+
+[[edge]]
+from = "quarantine"
+to = "ingest"
+label = "replay"
+lane = "below"
+'''

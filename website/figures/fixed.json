@@ -1,0 +1,10 @@
+{
+  "schema": "tympan.report/v1",
+  "ok": true,
+  "figure": "fixed.toml",
+  "canvas": {
+    "width": 432,
+    "height": 106
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,9 @@
+Fonts used on this site and in its figures
+
+DM Sans        Copyright 2014 The DM Sans Project Authors        SIL Open Font License 1.1   DMSans-OFL.txt
+Space Grotesk  Copyright 2020 The Space Grotesk Project Authors  SIL Open Font License 1.1   SpaceGrotesk-OFL.txt
+JetBrains Mono Copyright 2020 The JetBrains Mono Project Authors SIL Open Font License 1.1   JetBrainsMono-OFL.txt
+
+The WOFF2 files here are Latin subsets of the upstream variable fonts. The Tympan wordmark and
+the text inside the figures are outlines of DM Sans and Space Grotesk glyphs.
+The licence texts are beside this file.

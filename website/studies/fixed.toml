@@ -1,0 +1,20 @@
+[figure]
+title = "The same figure with a gap that fits"
+show_title = false
+alt = "The same two boxes with the gap left to fit its label."
+areas = """
+validate  archive
+"""
+
+[box.validate]
+label = "Validate"
+color = "iris"
+
+[box.archive]
+label = "Archive"
+color = "jade"
+
+[[edge]]
+from = "validate"
+to = "archive"
+label = "valid, deduplicated"

@@ -1,0 +1,109 @@
+title: Tympan: a diagram typesetter for agents
+description: You state the arrangement in a small TOML file. Tympan measures the text, routes the edges, checks the finished geometry and draws SVG and PNG with crisp lines and real typography.
+
+<section class="hero">
+<p class="eyebrow">A diagram typesetter for agents</p>
+<h1>You state the arrangement. <em>Tympan sets the figure.</em></h1>
+<p class="lede">Tympan turns a small TOML file into an architecture diagram with real typography, vivid colour and lines that land on pixels. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
+<div class="cta">
+<a class="button" href="https://github.com/tympan-dev/tympan">Follow along on GitHub <span aria-hidden="true">→</span></a>
+<p class="early">Early days. The design is settled and the build is under way.</p>
+</div>
+</section>
+
+<div class="plate">
+<div class="sheet wide">{{figure:readings}}</div>
+<div class="sheet tall">{{figure:readings-tall}}</div>
+</div>
+<p class="plate-note"><span>Plate 1 · a design study in the Tympan kit</span><span>outlined text · whole-pixel rules · light and dark</span></p>
+
+<section id="source">
+<div class="split">
+<div>
+<p class="kicker">The source</p>
+<h2>Write the grid the way it looks.</h2>
+<p>A figure is boxes on a grid and edges between them. The <code>areas</code> block is the layout: each word is a cell, a word repeated spans, a dot is empty.</p>
+<p>A box with its own <code>areas</code> becomes a container, and its children are ordinary boxes. Edges are a list, routed in the order you wrote them.</p>
+<p>You never type a coordinate unless you want to. When you do want to, gaps, sizes, ports, waypoints and offsets are all yours to set, and all still checked.</p>
+</div>
+<div class="code">
+<header><span>readings.toml</span><span>design sketch</span></header>
+<pre>{{code:toml:source}}</pre>
+</div>
+</div>
+</section>
+
+<section id="how">
+<p class="kicker">How it works</p>
+<h2>Five steps, none of them a guess.</h2>
+<ol class="steps">
+<li><span class="num">01</span><h3>Measure</h3><p>Every label is shaped with the kit’s own font files. No system fonts, no estimated widths.</p></li>
+<li><span class="num">02</span><h3>Size</h3><p>Columns and rows fit their content. Gaps grow to hold the labels that cross them.</p></li>
+<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, or around in a lane you name. Labels sit above the line, never on it.</p></li>
+<li><span class="num">04</span><h3>Check</h3><p>Every box, label and line is tested against the others. Overlap, clipping and misfit are errors.</p></li>
+<li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text, or PNG snapped to the pixel grid of the size you asked for.</p></li>
+</ol>
+</section>
+
+<section id="check">
+<div class="split">
+<div>
+<p class="kicker">The check</p>
+<h2>It refuses a figure that is wrong.</h2>
+<p>Most tools draw whatever they are given and call it a success. Tympan checks the finished geometry before it writes a file.</p>
+<p>When a label is wider than its room, the report gives the code, the exact measurement and the place in the source. Nothing is written until the figure passes, so a bad diagram cannot slip into a document unnoticed.</p>
+<p>Geometry problems are errors. Matters of taste are warnings. An overlap you really want is declared in the source, with a reason.</p>
+</div>
+<div class="stack">
+<div class="case">
+<div class="fig">{{figure:refused}}</div>
+<footer><span class="tag bad">G004</span><span>label-overflow · the dashed outline is the room the label had</span></footer>
+</div>
+<div class="code">
+<header><span>report</span><span>design sketch</span></header>
+<pre>{{code:json:report}}</pre>
+</div>
+<div class="case">
+<div class="fig">{{figure:fixed}}</div>
+<footer><span class="tag ok">ok</span><span>the same figure with the gap left to fit its label</span></footer>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pixel">
+<div class="split">
+<div>
+<p class="kicker">On the pixel</p>
+<h2>Lines that land on pixels.</h2>
+<p>A figure is rarely shown at the size it was drawn. Scale a two-unit line to 78% and it covers a pixel and a half, so one row of it turns pale.</p>
+<p>Tympan knows the export size. It moves each rule onto whole pixels for that size, keeps its width whole, and keeps everything that was joined joined. Text moves as a block and is never distorted.</p>
+</div>
+<div class="pixels">
+<figure>{{pixels:scaled}}<figcaption><b>Scaled.</b> A two-unit edge and a one-unit border at 78%. The partial rows are painted pale.</figcaption></figure>
+<figure>{{pixels:snapped}}<figcaption><b>Snapped.</b> The same two rules on whole pixels, each one solid colour.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="kernel">
+<p class="kicker">The kernel</p>
+<h2>A small core, built to be proved.</h2>
+<div class="split">
+<div>
+<p>The checker sees only rectangles and integers. Text is rounded up and room is rounded down, so a rounding error can cost a false alarm and never a false pass.</p>
+<p>It is a small piece of Rust with no dependencies, written so that its guarantee can be proved in Lean against the code that ships: if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
+</div>
+<ul class="agents">
+<li><b>one command</b><span>A file in, a figure and a JSON report out. No server, no browser, no network.</span></li>
+<li><b>stable codes</b><span>Every diagnostic has a code that never changes meaning, and a source location.</span></li>
+<li><b>tried fixes</b><span>A suggested edit is applied and re-checked before it is offered.</span></li>
+<li><b>same bytes</b><span>The same source and kit give the same output, every time.</span></li>
+</ul>
+</div>
+<div class="facts">
+<div><strong>1/1024</strong><p>of a unit is the grain of all geometry. Halves and quarters are exact.</p></div>
+<div><strong>0</strong><p>dependencies in the kernel, and no floating point.</p></div>
+<div><strong>2</strong><p>themes in one kit, light and dark, with plain boxes as considered as the symbols.</p></div>
+</div>
+</section>

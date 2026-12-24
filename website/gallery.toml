@@ -27,6 +27,21 @@ kind = "diagram"
 from = "gallery/showcase/orchard.toml"
 
 [[figure]]
+id = "tool-library"
+name = "A tool library"
+words = "Tables joined row to row, the lines drawn from the references"
+kind = "diagram"
+from = "crates/tympan-engine/tests/fixtures/rows-library.toml"
+
+[[figure]]
+id = "islands"
+name = "Larger islands, more plants"
+words = "A scatter chart on a log scale, with the points that matter named"
+kind = "chart"
+from = "gallery/showcase/islands.toml"
+with = ["islands.csv"]
+
+[[figure]]
 id = "tide-mill"
 name = "A tide mill"
 words = "Lines over a day, with bands for when it grinds"
@@ -40,8 +55,23 @@ name = "A footbridge and its walkers"
 words = "A line chart of resonance, its formula set as math"
 kind = "chart"
 with = ["bridge.csv"]
-needs = "Needs the next version of Tympan: 0.1.0 has no math."
 wide = true
+
+[[figure]]
+id = "river"
+name = "Will the river reach the footpath?"
+words = "A forecast with its likely range"
+kind = "chart"
+from = "gallery/showcase/river.toml"
+with = ["river.csv"]
+
+[[figure]]
+id = "island"
+name = "What lights the island"
+words = "Areas stacked to a whole, each named in its layer"
+kind = "chart"
+from = "gallery/showcase/island.toml"
+with = ["island.csv"]
 
 [[figure]]
 id = "seedbank"
@@ -78,7 +108,6 @@ id = "balloon"
 name = "Following a weather balloon"
 words = "A filter in a loop, each step with its equations"
 kind = "diagram"
-needs = "Needs the next version of Tympan: 0.1.0 has no math."
 wide = true
 
 [[figure]]

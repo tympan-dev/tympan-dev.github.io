@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="888" height="377" viewBox="0 0 888 377" role="img">
 <title>Following a weather balloon</title>
 <desc>A Kalman filter in a loop: predict where the balloon has drifted, weigh the doubt against the radar noise, correct with the new fix, and start again.</desc>
-<metadata>tympan-digest: fnv1a128:5bd928e14a5c4d39279122ca2e3e50f2</metadata>
+<metadata>tympan-digest: fnv1a128:bc232fed38d21e4f90e229c0fd9ad89d</metadata>
 <defs>
 <path id="t80638fb59ea10c89-g0" d="M66 0L66 18432L506 18432L506 15272L198 15272L198 10822L482 10822L482 7662L198 7662L198 0Z"/>
 <path id="t80638fb59ea10c89-g1" d="M306 -373Q232 -373 173 429Q114 1234 80 2764Q46 4294 46 6441L46 6870Q46 9017 80 10547Q114 12077 173 12882Q232 13663 306 13663Q380 13663 439 12882Q498 12077 532 10547Q566 9017 566 6870L566 6441Q566 4294 532 2764Q498 1234 439 429Q380 -373 306 -373ZM306 2630Q364 2630 402 3650Q440 4643 440 6521L440 6790Q440 8668 403 9688Q365 10681 306 10681Q248 10681 210 9688Q172 8668 172 6790L172 6521Q172 4643 210 3650Q248 2630 306 2630Z"/>

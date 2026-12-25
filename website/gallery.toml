@@ -3,10 +3,11 @@
 #   id     folder under gallery/, address on the page, and name of the figure's TOML file
 #   name   the card's title
 #   words  what it shows
-#   kind   "diagram", "sequence" or "chart": what the filter goes by
+#   kind   "diagram", "sequence", "timeline" or "chart": what the filter goes by
 #   from   the source in a Tympan checkout, copied by scripts/showcase.py; without it, the source
 #          is written here, in gallery/<id>/<id>.toml
 #   with   further files the figure is made of, beside its source
+#   steps  true for a figure built up with `reveal`: opened, it plays as a GIF
 #   args   further arguments to `tympan`
 #   needs  said on the card and the opened figure: what the released Tympan cannot yet draw
 #
@@ -39,6 +40,28 @@ name = "Water for the roof garden"
 words = "Dashed is planned, dotted is now and then, thick matters most"
 kind = "diagram"
 from = "gallery/showcase/roofgarden.toml"
+
+[[figure]]
+id = "boathouse"
+name = "Opening the community boathouse"
+words = "A plan in five lanes: what waits for what, today, and a holiday week"
+kind = "timeline"
+from = "gallery/showcase/boathouse.toml"
+
+[[figure]]
+id = "kiln"
+name = "A week at the pottery"
+words = "Built up in eight steps: nothing moves, only what is new fades in"
+kind = "diagram"
+steps = true
+from = "gallery/showcase/kiln.toml"
+
+[[figure]]
+id = "festival"
+name = "Festival week at the harbour"
+words = "A plan by the day: spans that touch, and a lane of milestones"
+kind = "timeline"
+from = "gallery/showcase/festival.toml"
 
 [[figure]]
 id = "ferry-seat"

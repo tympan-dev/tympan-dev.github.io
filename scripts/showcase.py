@@ -5,7 +5,7 @@
 
 Builds that checkout's `tympan`. For each entry of website/gallery.toml, copies the source it names
 and the files beside it from the checkout into website/gallery/<id>/ (an entry without one keeps the source written there),
-checks it and draws its light and dark SVG and PNG with the commands the gallery shows. Then draws
+checks it and draws its light and dark SVG and PNG (and GIF, where it is built up in steps) with the commands the gallery shows. Then draws
 the sources in website/examples/ into website/examples/out/, with the report of the one it
 refuses. Nothing is edited: what the site shows is what `tympan` wrote.
 """
@@ -52,7 +52,7 @@ def gallery(checkout, tympan):
             for file in figure.get("with", []):
                 shutil.copy((checkout / figure["from"]).parent / file, folder / file)
         for old in folder.iterdir():
-            if old.suffix in (".svg", ".png"):
+            if old.suffix in (".svg", ".png", ".gif"):
                 old.unlink()
         for command in [f"tympan check {name}.toml " + " ".join(figure.get("args", [])), *commands(figure)]:
             run = subprocess.run([tympan, *shlex.split(command)[1:]], cwd=folder, capture_output=True, text=True)

@@ -82,7 +82,7 @@ wide = true
 [[figure]]
 id = "river"
 name = "Will the river reach the footpath?"
-words = "A forecast with its likely range"
+words = "A forecast with two likely ranges, one inside the other"
 kind = "chart"
 from = "gallery/showcase/river.toml"
 with = ["river.csv"]

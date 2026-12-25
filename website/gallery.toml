@@ -3,7 +3,7 @@
 #   id     folder under gallery/, address on the page, and name of the figure's TOML file
 #   name   the card's title
 #   words  what it shows
-#   kind   "diagram" or "chart": what the filter goes by
+#   kind   "diagram", "sequence" or "chart": what the filter goes by
 #   from   the source in a Tympan checkout, copied by scripts/showcase.py; without it, the source
 #          is written here, in gallery/<id>/<id>.toml
 #   with   further files the figure is made of, beside its source
@@ -27,6 +27,20 @@ kind = "diagram"
 from = "gallery/showcase/orchard.toml"
 
 [[figure]]
+id = "ferry-seat"
+name = "A seat on the morning ferry"
+words = "A sequence of requests and replies, with two ways it can end"
+kind = "sequence"
+from = "gallery/showcase/ferry-seat.toml"
+
+[[figure]]
+id = "lending"
+name = "Borrowing a cello"
+words = "A sequence over two days, with a loop and two outcomes"
+kind = "sequence"
+from = "gallery/showcase/lending.toml"
+
+[[figure]]
 id = "tool-library"
 name = "A tool library"
 words = "Tables joined row to row, the lines drawn from the references"
@@ -40,6 +54,14 @@ words = "A scatter chart on a log scale, with the points that matter named"
 kind = "chart"
 from = "gallery/showcase/islands.toml"
 with = ["islands.csv"]
+
+[[figure]]
+id = "geyser"
+name = "After a long eruption, a long wait"
+words = "1,501 points, stronger where they crowd"
+kind = "chart"
+from = "gallery/showcase/geyser.toml"
+with = ["geyser.csv"]
 
 [[figure]]
 id = "tide-mill"
@@ -81,11 +103,35 @@ kind = "diagram"
 from = "gallery/showcase/seedbank.toml"
 
 [[figure]]
+id = "birds"
+name = "Who is at the bird table?"
+words = "A decision tree, its branches labelled"
+kind = "diagram"
+from = "gallery/showcase/birds.toml"
+wide = true
+
+[[figure]]
 id = "beehive"
 name = "Two hives through a summer"
 words = "A line chart from a CSV file, with a reference line and a mark"
 kind = "chart"
 with = ["hives.csv"]
+
+[[figure]]
+id = "rain"
+name = "Rain at six stations"
+words = "One small plot for each station, on shared scales"
+kind = "chart"
+from = "gallery/showcase/rain.toml"
+with = ["rain.csv"]
+
+[[figure]]
+id = "tides"
+name = "Two days of tides"
+words = "Lines over hours, with the nights shaded"
+kind = "chart"
+from = "gallery/showcase/tides.toml"
+with = ["tides.csv"]
 
 [[figure]]
 id = "bakery"
@@ -104,6 +150,13 @@ from = "gallery/tympan/10-ferry-terminal.toml"
 wide = true
 
 [[figure]]
+id = "parcel"
+name = "A parcel waits in a locker"
+words = "Messages to oneself, an option, a repeat and two days passing"
+kind = "sequence"
+from = "gallery/showcase/parcel.toml"
+
+[[figure]]
 id = "balloon"
 name = "Following a weather balloon"
 words = "A filter in a loop, each step with its equations"
@@ -118,10 +171,26 @@ kind = "diagram"
 from = "gallery/showcase/lighthouse.toml"
 
 [[figure]]
+id = "snow"
+name = "Snow at the hut"
+words = "One area over a winter, its deepest week named"
+kind = "chart"
+from = "gallery/showcase/snow.toml"
+with = ["snow.csv"]
+
+[[figure]]
 id = "branch-loans"
 name = "Two library branches"
 words = "Grouped bars, each with its value"
 kind = "chart"
+
+[[figure]]
+id = "tea"
+name = "A cup of tea cools"
+words = "Measurements beside a fitted curve, with math"
+kind = "chart"
+from = "gallery/showcase/tea.toml"
+with = ["tea.csv"]
 
 [[figure]]
 id = "school-timetable"
@@ -136,6 +205,14 @@ id = "hens"
 name = "Eggs from the henhouse"
 words = "Bars with a named band over two months"
 kind = "chart"
+
+[[figure]]
+id = "saturday"
+name = "Saturday at the bakery"
+words = "Three lines, each named where it ends"
+kind = "chart"
+from = "gallery/showcase/saturday.toml"
+with = ["saturday.csv"]
 
 [[figure]]
 id = "allotment-crops"

@@ -118,15 +118,17 @@ def needs(figure):
 
 def card(figure):
     name = figure["id"]
-    images, flat = [], ""
+    images, flat, tall = [], "", ""
     for theme in ("light", "dark"):
         file = f"gallery/{name}/{name}.{theme}.svg"
         width, height = size((SRC / file).read_text())
         # Where cards are one to a row, a picture wider than 4:3 gets a card of its own height.
         flat = " flat" if width * 3 > height * 4 else ""
+        # Where cards are two to a row, a tall picture takes two rows, with other cards beside it.
+        tall = " tall" if height * 10 > width * 11 else ""
         images.append(f'<img class="{theme}" src="{file}" alt="" width="{width}" height="{height}" loading="lazy">')
     wide = " wide" if figure.get("wide") else ""
-    return (f'<li class="card{wide}" data-kind="{figure["kind"]}" id="c-{name}"><a href="#{name}">'
+    return (f'<li class="card{wide}{tall}" data-kind="{figure["kind"]}" id="c-{name}"><a href="#{name}">'
             f'<span class="pic{flat}">{"".join(images)}</span><span class="card-name">{html.escape(figure["name"])}</span> '
             f'<span class="card-words">{html.escape(figure["words"])}</span>{needs(figure)}</a></li>')
 
@@ -158,7 +160,7 @@ def view(figure):
 def gallery():
     entries = figures()
     kinds = "".join(f'<label><input type="radio" name="kind" id="f-{key}"{" checked" if key == "all" else ""}>{text}</label>'
-                    for key, text in (("all", "All"), ("diagram", "Diagrams"), ("chart", "Charts")))
+                    for key, text in (("all", "All"), ("diagram", "Diagrams"), ("sequence", "Sequences"), ("chart", "Charts")))
     cards = "\n".join(map(card, entries))
     views = "\n".join(map(view, entries))
     return f"""<div class="index">

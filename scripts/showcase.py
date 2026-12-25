@@ -4,7 +4,7 @@
     python3 scripts/showcase.py ../tympan
 
 Builds that checkout's `tympan`. For each entry of website/gallery.toml, copies the source it names
-from the checkout into website/gallery/<id>/ (an entry without one keeps the source written there),
+and the files beside it from the checkout into website/gallery/<id>/ (an entry without one keeps the source written there),
 checks it and draws its light and dark SVG and PNG with the commands the gallery shows. Then draws
 the sources in website/examples/ into website/examples/out/, with the report of the one it
 refuses. Nothing is edited: what the site shows is what `tympan` wrote.
@@ -49,6 +49,8 @@ def gallery(checkout, tympan):
         folder.mkdir(parents=True, exist_ok=True)
         if "from" in figure:
             shutil.copy(checkout / figure["from"], folder / f"{name}.toml")
+            for file in figure.get("with", []):
+                shutil.copy((checkout / figure["from"]).parent / file, folder / file)
         for old in folder.iterdir():
             if old.suffix in (".svg", ".png"):
                 old.unlink()

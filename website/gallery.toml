@@ -27,6 +27,20 @@ kind = "diagram"
 from = "gallery/showcase/orchard.toml"
 
 [[figure]]
+id = "waterworks"
+name = "How the spring reaches the village"
+words = "Remarks and a footnote without a box, and a planned part in dashes"
+kind = "diagram"
+from = "gallery/showcase/waterworks.toml"
+
+[[figure]]
+id = "roofgarden"
+name = "Water for the roof garden"
+words = "Dashed is planned, dotted is now and then, thick matters most"
+kind = "diagram"
+from = "gallery/showcase/roofgarden.toml"
+
+[[figure]]
 id = "ferry-seat"
 name = "A seat on the morning ferry"
 words = "A sequence of requests and replies, with two ways it can end"

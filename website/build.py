@@ -21,7 +21,7 @@ PUBLIC = ROOT / "public"
 SITE = "https://tympan-dev.github.io"
 REPO = "https://github.com/tympan-dev/tympan"
 HTML_BUDGET = 100_000   # bytes a page
-GALLERY_BUDGET = 200_000   # the gallery holds every figure's files
+GALLERY_BUDGET = 240_000   # the gallery holds every figure's files
 
 
 def read_page(path):

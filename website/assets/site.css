@@ -176,6 +176,7 @@ footer.end .grow{margin-right:auto}
 .filters label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 :root:has(#f-diagram:checked) .card:not([data-kind=diagram]),
 :root:has(#f-sequence:checked) .card:not([data-kind=sequence]),
+:root:has(#f-timeline:checked) .card:not([data-kind=timeline]),
 :root:has(#f-chart:checked) .card:not([data-kind=chart]){display:none}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:28px}
 .card{min-width:0;scroll-margin-top:24px}

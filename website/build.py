@@ -76,8 +76,9 @@ def size(svg):
     return tuple(map(int, re.search(r'width="(\d+)" height="(\d+)"', svg[:300]).groups()))
 
 
-def shot(directory, name):
-    """A figure Tympan drew, light and dark, each a link to itself at full size."""
+def shot(directory, name, steps=False):
+    """A figure Tympan drew, light and dark, each a link to itself at full size. One built up in
+    steps plays them, but stands still for a visitor who asks for less motion."""
     images = []
     for theme in ("light", "dark"):
         file = f"{directory}/{name}.{theme}.svg"
@@ -86,8 +87,12 @@ def shot(directory, name):
         alt = html.escape(html.unescape(re.search(r"<desc>(.*?)</desc>", svg, re.S).group(1)), quote=True)
         # On a narrow screen a wide figure keeps a size at which it can be read, and its card scrolls.
         least = f"min-width:{max(640, round(width * 0.7))}px;" if width > 640 else ""
-        images.append(f'<a class="{theme}" href="{file}"><img src="{file}" alt="{alt}" width="{width}" '
-                      f'height="{height}" style="{least}--w:{width}px" loading="lazy"></a>')
+        image = (f'<img src="{file}" alt="{alt}" width="{width}" '
+                 f'height="{height}" style="{least}--w:{width}px" loading="lazy">')
+        if steps:
+            image = (f'<picture><source media="(prefers-reduced-motion: no-preference)" '
+                     f'srcset="{directory}/{name}.{theme}.gif">{image}</picture>')
+        images.append(f'<a class="{theme}" href="{file}">{image}</a>')
     return f'<div class="shot">{"".join(images)}</div>'
 
 
@@ -99,16 +104,20 @@ def figures():
     return entries
 
 
-def outputs(name):
-    return [f"{name}.{theme}.{kind}" for theme in ("light", "dark") for kind in ("svg", "png")]
+def outputs(figure):
+    kinds = ("svg", "png", "gif") if figure.get("steps") else ("svg", "png")
+    return [f"{figure['id']}.{theme}.{kind}" for theme in ("light", "dark") for kind in kinds]
 
 
 def commands(figure):
-    """The two commands that draw a figure; scripts/showcase.py runs exactly these."""
+    """The commands that draw a figure; scripts/showcase.py runs exactly these."""
     name = figure["id"]
     start = " ".join(["tympan render", f"{name}.toml", *figure.get("args", [])])
-    return [f"{start} -o {name}.svg --themes light,dark",
-            f"{start} -o {name}.png --themes light,dark --scale 2"]
+    drawn = [f"{start} -o {name}.svg --themes light,dark",
+             f"{start} -o {name}.png --themes light,dark --scale 2"]
+    if figure.get("steps"):
+        drawn.append(f"{start} -o {name}.gif --themes light,dark --scale 2")
+    return drawn
 
 
 def needs(figure):
@@ -144,12 +153,14 @@ def view(figure):
                     for file in figure["files"]
                     for text in [(SRC / "gallery" / name / file).read_text()])
     links = "".join(f'<span class="{theme}"><a href="gallery/{name}/{name}.{theme}.svg">SVG</a>'
-                    f'<a href="gallery/{name}/{name}.{theme}.png">PNG</a></span>' for theme in ("light", "dark"))
+                    f'<a href="gallery/{name}/{name}.{theme}.png">PNG</a>'
+                    + (f'<a href="gallery/{name}/{name}.{theme}.gif">GIF</a>' if figure.get("steps") else "")
+                    + "</span>" for theme in ("light", "dark"))
     return f"""<article class="view" id="{name}" aria-labelledby="{name}-name">
 <div class="inner">
 <header><div><h2 id="{name}-name" tabindex="-1">{html.escape(figure["name"])}</h2><p>{html.escape(figure["words"])}</p>{needs(figure)}</div>
 <a class="close" href="#c-{name}">Close</a></header>
-{shot(f"gallery/{name}", name)}
+{shot(f"gallery/{name}", name, figure.get("steps", False))}
 <p class="get">Download {links}</p>
 <div class="files">{files}</div>
 {code("Draw it", html.escape(chr(10).join(commands(figure)), quote=False))}
@@ -160,7 +171,7 @@ def view(figure):
 def gallery():
     entries = figures()
     kinds = "".join(f'<label><input type="radio" name="kind" id="f-{key}"{" checked" if key == "all" else ""}>{text}</label>'
-                    for key, text in (("all", "All"), ("diagram", "Diagrams"), ("sequence", "Sequences"), ("chart", "Charts")))
+                    for key, text in (("all", "All"), ("diagram", "Diagrams"), ("sequence", "Sequences"), ("timeline", "Timelines"), ("chart", "Charts")))
     cards = "\n".join(map(card, entries))
     views = "\n".join(map(view, entries))
     return f"""<div class="index">
@@ -257,13 +268,13 @@ def build(out):
     out.mkdir(parents=True)
     shutil.copytree(SRC / "assets", out / "assets")
     missing = [str(path.relative_to(ROOT)) for figure in figures()
-               for file in figure["files"] + outputs(figure["id"])
+               for file in figure["files"] + outputs(figure)
                if not (path := SRC / "gallery" / figure["id"] / file).is_file()]
     if missing:
         raise SystemExit("The gallery lacks:\n" + "\n".join(missing))
     for figure in figures():
         (out / "gallery" / figure["id"]).mkdir(parents=True)
-        for file in outputs(figure["id"]):
+        for file in outputs(figure):
             shutil.copy(SRC / "gallery" / figure["id"] / file, out / "gallery" / figure["id"] / file)
     shutil.copytree(SRC / "examples" / "out", out / "examples" / "out", ignore=shutil.ignore_patterns("*.txt"))
     for page in sorted((SRC / "pages").glob("*.html")):

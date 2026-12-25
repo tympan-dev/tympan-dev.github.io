@@ -35,12 +35,15 @@
 </section>
 
 <div class="index">
-<fieldset class="filters"><legend>Show</legend><label><input type="radio" name="kind" id="f-all" checked>All</label><label><input type="radio" name="kind" id="f-diagram">Diagrams</label><label><input type="radio" name="kind" id="f-sequence">Sequences</label><label><input type="radio" name="kind" id="f-chart">Charts</label></fieldset>
+<fieldset class="filters"><legend>Show</legend><label><input type="radio" name="kind" id="f-all" checked>All</label><label><input type="radio" name="kind" id="f-diagram">Diagrams</label><label><input type="radio" name="kind" id="f-sequence">Sequences</label><label><input type="radio" name="kind" id="f-timeline">Timelines</label><label><input type="radio" name="kind" id="f-chart">Charts</label></fieldset>
 <ul class="cards">
 <li class="card" data-kind="diagram" id="c-observatory"><a href="#observatory"><span class="pic flat"><img class="light" src="gallery/observatory/observatory.light.svg" alt="" width="1039" height="653" loading="lazy"><img class="dark" src="gallery/observatory/observatory.dark.svg" alt="" width="1039" height="653" loading="lazy"></span><span class="card-name">A night at the observatory</span> <span class="card-words">Containers, cylinders, a queue and a dashed way back</span></a></li>
 <li class="card" data-kind="diagram" id="c-orchard"><a href="#orchard"><span class="pic flat"><img class="light" src="gallery/orchard/orchard.light.svg" alt="" width="746" height="547" loading="lazy"><img class="dark" src="gallery/orchard/orchard.dark.svg" alt="" width="746" height="547" loading="lazy"></span><span class="card-name">A year in the orchard</span> <span class="card-words">A cycle, eight hues, lines that leave from the side you name</span></a></li>
 <li class="card" data-kind="diagram" id="c-waterworks"><a href="#waterworks"><span class="pic flat"><img class="light" src="gallery/waterworks/waterworks.light.svg" alt="" width="954" height="435" loading="lazy"><img class="dark" src="gallery/waterworks/waterworks.dark.svg" alt="" width="954" height="435" loading="lazy"></span><span class="card-name">How the spring reaches the village</span> <span class="card-words">Remarks and a footnote without a box, and a planned part in dashes</span></a></li>
 <li class="card" data-kind="diagram" id="c-roofgarden"><a href="#roofgarden"><span class="pic flat"><img class="light" src="gallery/roofgarden/roofgarden.light.svg" alt="" width="894" height="375" loading="lazy"><img class="dark" src="gallery/roofgarden/roofgarden.dark.svg" alt="" width="894" height="375" loading="lazy"></span><span class="card-name">Water for the roof garden</span> <span class="card-words">Dashed is planned, dotted is now and then, thick matters most</span></a></li>
+<li class="card" data-kind="timeline" id="c-boathouse"><a href="#boathouse"><span class="pic flat"><img class="light" src="gallery/boathouse/boathouse.light.svg" alt="" width="830" height="483" loading="lazy"><img class="dark" src="gallery/boathouse/boathouse.dark.svg" alt="" width="830" height="483" loading="lazy"></span><span class="card-name">Opening the community boathouse</span> <span class="card-words">A plan in five lanes: what waits for what, today, and a holiday week</span></a></li>
+<li class="card" data-kind="diagram" id="c-kiln"><a href="#kiln"><span class="pic flat"><img class="light" src="gallery/kiln/kiln.light.svg" alt="" width="714" height="281" loading="lazy"><img class="dark" src="gallery/kiln/kiln.dark.svg" alt="" width="714" height="281" loading="lazy"></span><span class="card-name">A week at the pottery</span> <span class="card-words">Built up in eight steps: nothing moves, only what is new fades in</span></a></li>
+<li class="card" data-kind="timeline" id="c-festival"><a href="#festival"><span class="pic flat"><img class="light" src="gallery/festival/festival.light.svg" alt="" width="830" height="393" loading="lazy"><img class="dark" src="gallery/festival/festival.dark.svg" alt="" width="830" height="393" loading="lazy"></span><span class="card-name">Festival week at the harbour</span> <span class="card-words">A plan by the day: spans that touch, and a lane of milestones</span></a></li>
 <li class="card tall" data-kind="sequence" id="c-ferry-seat"><a href="#ferry-seat"><span class="pic"><img class="light" src="gallery/ferry-seat/ferry-seat.light.svg" alt="" width="772" height="973" loading="lazy"><img class="dark" src="gallery/ferry-seat/ferry-seat.dark.svg" alt="" width="772" height="973" loading="lazy"></span><span class="card-name">A seat on the morning ferry</span> <span class="card-words">A sequence of requests and replies, with two ways it can end</span></a></li>
 <li class="card tall" data-kind="sequence" id="c-lending"><a href="#lending"><span class="pic"><img class="light" src="gallery/lending/lending.light.svg" alt="" width="1028" height="1401" loading="lazy"><img class="dark" src="gallery/lending/lending.dark.svg" alt="" width="1028" height="1401" loading="lazy"></span><span class="card-name">Borrowing a cello</span> <span class="card-words">A sequence over two days, with a loop and two outcomes</span></a></li>
 <li class="card" data-kind="diagram" id="c-tool-library"><a href="#tool-library"><span class="pic"><img class="light" src="gallery/tool-library/tool-library.light.svg" alt="" width="752" height="629" loading="lazy"><img class="dark" src="gallery/tool-library/tool-library.dark.svg" alt="" width="752" height="629" loading="lazy"></span><span class="card-name">A tool library</span> <span class="card-words">Tables joined row to row, the lines drawn from the references</span></a></li>
@@ -493,6 +496,153 @@ to = <span class="s">"glass"</span>
 style = <span class="s">"dashed"</span></pre></div></div>
 <div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render roofgarden.toml -o roofgarden.svg --themes light,dark
 tympan render roofgarden.toml -o roofgarden.png --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="boathouse" aria-labelledby="boathouse-name">
+<div class="inner">
+<header><div><h2 id="boathouse-name" tabindex="-1">Opening the community boathouse</h2><p>A plan in five lanes: what waits for what, today, and a holiday week</p></div>
+<a class="close" href="#c-boathouse">Close</a></header>
+<div class="shot"><a class="light" href="gallery/boathouse/boathouse.light.svg"><img src="gallery/boathouse/boathouse.light.svg" alt="Five groups prepare a boathouse from March to June: the builders repair the roof and the slip, the painters follow, volunteers collect boats and oars, the club writes its rules and trains coaches, and the town gives its permits. The plan is seen on a day early in May; Easter week is marked." width="830" height="483" style="min-width:640px;--w:830px" loading="lazy"></a><a class="dark" href="gallery/boathouse/boathouse.dark.svg"><img src="gallery/boathouse/boathouse.dark.svg" alt="Five groups prepare a boathouse from March to June: the builders repair the roof and the slip, the painters follow, volunteers collect boats and oars, the club writes its rules and trains coaches, and the town gives its permits. The plan is seen on a day early in May; Easter week is marked." width="830" height="483" style="min-width:640px;--w:830px" loading="lazy"></a></div>
+<p class="get">Download <span class="light"><a href="gallery/boathouse/boathouse.light.svg">SVG</a><a href="gallery/boathouse/boathouse.light.png">PNG</a></span><span class="dark"><a href="gallery/boathouse/boathouse.dark.svg">SVG</a><a href="gallery/boathouse/boathouse.dark.png">PNG</a></span></p>
+<div class="files"><div class="code"><header><span>boathouse.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"Opening the community boathouse"</span>
+<span class="long">alt = <span class="s">"Five groups prepare a boathouse from March to June: the builders repair the roof and the slip, the painters follow, volunteers collect boats and oars, the club writes its rules and trains coaches, and the town gives its permits. The plan is seen on a day early in May; Easter week is marked."</span></span>
+target = { width_px = <span class="n">830</span> }
+
+<span class="k">[chart.boathouse]</span>
+kind = <span class="s">"timeline"</span>
+lanes = [<span class="s">"Town hall"</span>, <span class="s">"Builders"</span>, <span class="s">"Painters"</span>, <span class="s">"Volunteers"</span>, <span class="s">"Club"</span>]
+x = { from = <span class="s">"2027-03-01"</span>, to = <span class="s">"2027-07-18"</span> }
+spans = [
+  { id = <span class="s">"survey"</span>, lane = <span class="s">"Builders"</span>, label = <span class="s">"Survey"</span>, from = <span class="s">"2027-03-01"</span>, to = <span class="s">"2027-03-12"</span> },
+  { id = <span class="s">"roof"</span>, lane = <span class="s">"Builders"</span>, label = <span class="s">"Repair the roof"</span>, from = <span class="s">"2027-03-22"</span>, to = <span class="s">"2027-04-16"</span>, after = <span class="s">"permit"</span> },
+  { id = <span class="s">"slip"</span>, lane = <span class="s">"Builders"</span>, label = <span class="s">"Rebuild the slipway"</span>, from = <span class="s">"2027-04-19"</span>, to = <span class="s">"2027-05-14"</span>, after = <span class="s">"roof"</span> },
+  { id = <span class="s">"doors"</span>, lane = <span class="s">"Builders"</span>, label = <span class="s">"Hang doors"</span>, from = <span class="s">"2027-05-17"</span>, to = <span class="s">"2027-05-28"</span>, after = <span class="s">"slip"</span> },
+  { id = <span class="s">"scrape"</span>, lane = <span class="s">"Painters"</span>, label = <span class="s">"Scrape"</span>, from = <span class="s">"2027-04-19"</span>, to = <span class="s">"2027-04-30"</span>, after = <span class="s">"roof"</span> },
+  { id = <span class="s">"prime"</span>, lane = <span class="s">"Painters"</span>, label = <span class="s">"Prime"</span>, from = <span class="s">"2027-05-03"</span>, to = <span class="s">"2027-05-14"</span>, after = <span class="s">"scrape"</span> },
+  { id = <span class="s">"paint"</span>, lane = <span class="s">"Painters"</span>, label = <span class="s">"Paint the hall"</span>, from = <span class="s">"2027-05-31"</span>, to = <span class="s">"2027-06-18"</span>, after = <span class="s">"doors"</span> },
+  { id = <span class="s">"boats"</span>, lane = <span class="s">"Volunteers"</span>, label = <span class="s">"Collect old boats"</span>, from = <span class="s">"2027-03-08"</span>, to = <span class="s">"2027-04-09"</span> },
+  { id = <span class="s">"mend"</span>, lane = <span class="s">"Volunteers"</span>, label = <span class="s">"Mend hulls and oars"</span>, from = <span class="s">"2027-04-12"</span>, to = <span class="s">"2027-05-21"</span>, after = <span class="s">"boats"</span> },
+  { id = <span class="s">"racks"</span>, lane = <span class="s">"Volunteers"</span>, label = <span class="s">"Build racks"</span>, from = <span class="s">"2027-05-24"</span>, to = <span class="s">"2027-06-11"</span>, after = <span class="s">"mend"</span> },
+  { id = <span class="s">"rules"</span>, lane = <span class="s">"Club"</span>, label = <span class="s">"Write the rules"</span>, from = <span class="s">"2027-03-01"</span>, to = <span class="s">"2027-03-26"</span> },
+  { id = <span class="s">"coaches"</span>, lane = <span class="s">"Club"</span>, label = <span class="s">"Train coaches"</span>, from = <span class="s">"2027-04-05"</span>, to = <span class="s">"2027-05-07"</span>, after = <span class="s">"rules"</span> },
+  { id = <span class="s">"signup"</span>, lane = <span class="s">"Club"</span>, label = <span class="s">"Members sign up"</span>, from = <span class="s">"2027-05-10"</span>, to = <span class="s">"2027-06-11"</span> },
+  { id = <span class="s">"safety"</span>, lane = <span class="s">"Town hall"</span>, label = <span class="s">"Safety visit"</span>, from = <span class="s">"2027-06-07"</span>, to = <span class="s">"2027-06-11"</span> },
+]
+points = [
+  { id = <span class="s">"plans"</span>, lane = <span class="s">"Town hall"</span>, label = <span class="s">"Plans filed"</span>, at = <span class="s">"2027-03-15"</span>, after = <span class="s">"survey"</span> },
+  { id = <span class="s">"permit"</span>, lane = <span class="s">"Town hall"</span>, label = <span class="s">"Permit"</span>, at = <span class="s">"2027-03-22"</span>, after = <span class="s">"plans"</span> },
+  { id = <span class="s">"keys"</span>, lane = <span class="s">"Club"</span>, label = <span class="s">"Keys handed over"</span>, at = <span class="s">"2027-06-14"</span> },
+  { id = <span class="s">"open"</span>, lane = <span class="s">"Town hall"</span>, label = <span class="s">"Opening day"</span>, at = <span class="s">"2027-06-21"</span>, after = [<span class="s">"paint"</span>, <span class="s">"safety"</span>] },
+]
+lines = [{ x = <span class="s">"2027-05-07"</span>, label = <span class="s">"Today"</span>, color = <span class="s">"red"</span> }]
+bands = [{ x = [<span class="s">"2027-03-29"</span>, <span class="s">"2027-04-04"</span>], label = <span class="s">"Easter week"</span> }]</pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render boathouse.toml -o boathouse.svg --themes light,dark
+tympan render boathouse.toml -o boathouse.png --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="kiln" aria-labelledby="kiln-name">
+<div class="inner">
+<header><div><h2 id="kiln-name" tabindex="-1">A week at the pottery</h2><p>Built up in eight steps: nothing moves, only what is new fades in</p></div>
+<a class="close" href="#c-kiln">Close</a></header>
+<div class="shot"><a class="light" href="gallery/kiln/kiln.light.svg"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="gallery/kiln/kiln.light.gif"><img src="gallery/kiln/kiln.light.svg" alt="Clay is thrown, dried and fired once, glazed, fired again and put on the shelf; cracked pieces go back to the clay bin before glazing." width="714" height="281" style="min-width:640px;--w:714px" loading="lazy"></picture></a><a class="dark" href="gallery/kiln/kiln.dark.svg"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="gallery/kiln/kiln.dark.gif"><img src="gallery/kiln/kiln.dark.svg" alt="Clay is thrown, dried and fired once, glazed, fired again and put on the shelf; cracked pieces go back to the clay bin before glazing." width="714" height="281" style="min-width:640px;--w:714px" loading="lazy"></picture></a></div>
+<p class="get">Download <span class="light"><a href="gallery/kiln/kiln.light.svg">SVG</a><a href="gallery/kiln/kiln.light.png">PNG</a><a href="gallery/kiln/kiln.light.gif">GIF</a></span><span class="dark"><a href="gallery/kiln/kiln.dark.svg">SVG</a><a href="gallery/kiln/kiln.dark.png">PNG</a><a href="gallery/kiln/kiln.dark.gif">GIF</a></span></p>
+<div class="files"><div class="code"><header><span>kiln.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"A week at the pottery"</span>
+<span class="long">alt = <span class="s">"Clay is thrown, dried and fired once, glazed, fired again and put on the shelf; cracked pieces go back to the clay bin before glazing."</span></span>
+areas = <span class="s">"""
+bin throw dry  bisque
+.   shelf glost glaze
+"""</span>
+
+<span class="k">[box.bin]</span>
+label = <span class="s">"Clay bin"</span>
+<span class="k">[box.throw]</span>
+label = <span class="s">"Throwing"</span>
+color = <span class="s">"blue"</span>
+reveal = <span class="n">2</span>
+<span class="k">[box.dry]</span>
+label = <span class="s">"Drying rack"</span>
+note = <span class="s">"three days"</span>
+reveal = <span class="n">3</span>
+<span class="k">[box.bisque]</span>
+label = <span class="s">"First firing"</span>
+color = <span class="s">"orange"</span>
+reveal = <span class="n">4</span>
+<span class="k">[box.glaze]</span>
+label = <span class="s">"Glazing"</span>
+color = <span class="s">"iris"</span>
+reveal = <span class="n">5</span>
+<span class="k">[box.glost]</span>
+label = <span class="s">"Second firing"</span>
+color = <span class="s">"orange"</span>
+reveal = <span class="n">6</span>
+<span class="k">[box.shelf]</span>
+label = <span class="s">"Shop shelf"</span>
+color = <span class="s">"jade"</span>
+reveal = <span class="n">7</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"bin"</span>
+to = <span class="s">"throw"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"throw"</span>
+to = <span class="s">"dry"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"dry"</span>
+to = <span class="s">"bisque"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"bisque"</span>
+to = <span class="s">"glaze"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"glaze"</span>
+to = <span class="s">"glost"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"glost"</span>
+to = <span class="s">"shelf"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"dry"</span>
+to = <span class="s">"bin"</span>
+label = <span class="s">"cracked: soak it again"</span>
+style = <span class="s">"dashed"</span>
+reveal = <span class="n">8</span></pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render kiln.toml -o kiln.svg --themes light,dark
+tympan render kiln.toml -o kiln.png --themes light,dark --scale 2
+tympan render kiln.toml -o kiln.gif --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="festival" aria-labelledby="festival-name">
+<div class="inner">
+<header><div><h2 id="festival-name" tabindex="-1">Festival week at the harbour</h2><p>A plan by the day: spans that touch, and a lane of milestones</p></div>
+<a class="close" href="#c-festival">Close</a></header>
+<div class="shot"><a class="light" href="gallery/festival/festival.light.svg"><img src="gallery/festival/festival.light.svg" alt="A week in June in four lanes. The crew builds the stage from Monday to Wednesday, checks the sound on Thursday and has three evenings of music from Friday. Stalls order stock, set up on Thursday and are open Friday to Sunday. Volunteers sign up, keep the gates and clear up. The first boat sails on Friday and extra sailings end on Monday." width="830" height="393" style="min-width:640px;--w:830px" loading="lazy"></a><a class="dark" href="gallery/festival/festival.dark.svg"><img src="gallery/festival/festival.dark.svg" alt="A week in June in four lanes. The crew builds the stage from Monday to Wednesday, checks the sound on Thursday and has three evenings of music from Friday. Stalls order stock, set up on Thursday and are open Friday to Sunday. Volunteers sign up, keep the gates and clear up. The first boat sails on Friday and extra sailings end on Monday." width="830" height="393" style="min-width:640px;--w:830px" loading="lazy"></a></div>
+<p class="get">Download <span class="light"><a href="gallery/festival/festival.light.svg">SVG</a><a href="gallery/festival/festival.light.png">PNG</a></span><span class="dark"><a href="gallery/festival/festival.dark.svg">SVG</a><a href="gallery/festival/festival.dark.png">PNG</a></span></p>
+<div class="files"><div class="code"><header><span>festival.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"Festival week at the harbour"</span>
+<span class="long">alt = <span class="s">"A week in June in four lanes. The crew builds the stage from Monday to Wednesday, checks the sound on Thursday and has three evenings of music from Friday. Stalls order stock, set up on Thursday and are open Friday to Sunday. Volunteers sign up, keep the gates and clear up. The first boat sails on Friday and extra sailings end on Monday."</span></span>
+target = { width_px = <span class="n">830</span> }
+
+<span class="k">[chart.week]</span>
+kind = <span class="s">"timeline"</span>
+subtitle = <span class="s">"Who does what, day by day"</span>
+lanes = [<span class="s">"Stage crew"</span>, <span class="s">"Food stalls\nand bar"</span>, <span class="s">"Volunteers"</span>, <span class="s">"Ferry"</span>]
+spans = [
+  { lane = <span class="s">"Stage crew"</span>, label = <span class="s">"Build the stage"</span>, from = <span class="s">"2027-06-07"</span>, to = <span class="s">"2027-06-09"</span> },
+  { lane = <span class="s">"Stage crew"</span>, label = <span class="s">"Sound check"</span>, from = <span class="s">"2027-06-10"</span>, to = <span class="s">"2027-06-10"</span> },
+  { lane = <span class="s">"Stage crew"</span>, label = <span class="s">"Three evenings of music"</span>, from = <span class="s">"2027-06-11"</span>, to = <span class="s">"2027-06-13"</span> },
+  { lane = <span class="s">"Food stalls\nand bar"</span>, label = <span class="s">"Order stock"</span>, from = <span class="s">"2027-06-07"</span>, to = <span class="s">"2027-06-08"</span> },
+  { lane = <span class="s">"Food stalls\nand bar"</span>, label = <span class="s">"Set up"</span>, from = <span class="s">"2027-06-10"</span>, to = <span class="s">"2027-06-10"</span> },
+  { lane = <span class="s">"Food stalls\nand bar"</span>, label = <span class="s">"Open to the public,\nnoon to midnight"</span>, from = <span class="s">"2027-06-11"</span>, to = <span class="s">"2027-06-13"</span> },
+  { lane = <span class="s">"Volunteers"</span>, label = <span class="s">"Sign up and briefing"</span>, from = <span class="s">"2027-06-07"</span>, to = <span class="s">"2027-06-10"</span> },
+  { lane = <span class="s">"Volunteers"</span>, label = <span class="s">"Gates"</span>, from = <span class="s">"2027-06-11"</span>, to = <span class="s">"2027-06-13"</span> },
+  { lane = <span class="s">"Volunteers"</span>, label = <span class="s">"Clear up"</span>, from = <span class="s">"2027-06-14"</span>, to = <span class="s">"2027-06-15"</span> },
+]
+points = [
+  { lane = <span class="s">"Ferry"</span>, label = <span class="s">"First boat"</span>, at = <span class="s">"2027-06-11"</span> },
+  { lane = <span class="s">"Ferry"</span>, label = <span class="s">"Extra sailings end"</span>, at = <span class="s">"2027-06-14"</span> },
+]</pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render festival.toml -o festival.svg --themes light,dark
+tympan render festival.toml -o festival.png --themes light,dark --scale 2</pre></div>
 </div>
 </article>
 <article class="view" id="ferry-seat" aria-labelledby="ferry-seat-name">

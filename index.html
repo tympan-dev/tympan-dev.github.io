@@ -121,7 +121,7 @@ lane = <span class="s">"below"</span></pre>
 <span class="x">error G004 label-overflow</span> at refused.toml:8:9
   The label "Germination test room" of box 'room' is 56.39 units wider than the room reserved for it (184.39 x 12.97 against 128 x 24) and sticks out by 28.32 units on the left and 28.08 units on the right (set here: width = 170 on 'room').
   fix: Set box.room.width from 170 to 227 (line 8): tried, ok
-  fix: Remove box.room.width = 170 (line 8): tried, ok
+  fix: Set box.room.label to "Germination\ntest room" (line 7): tried, ok
 
 <span class="x">error G002 outside-parent</span> at refused.toml:8:9
   The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 8.32 units on the left and 8.08 units on the right (set here: width = 170 on 'room').

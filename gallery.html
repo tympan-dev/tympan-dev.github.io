@@ -39,6 +39,8 @@
 <ul class="cards">
 <li class="card" data-kind="diagram" id="c-observatory"><a href="#observatory"><span class="pic flat"><img class="light" src="gallery/observatory/observatory.light.svg" alt="" width="1039" height="653" loading="lazy"><img class="dark" src="gallery/observatory/observatory.dark.svg" alt="" width="1039" height="653" loading="lazy"></span><span class="card-name">A night at the observatory</span> <span class="card-words">Containers, cylinders, a queue and a dashed way back</span></a></li>
 <li class="card" data-kind="diagram" id="c-orchard"><a href="#orchard"><span class="pic flat"><img class="light" src="gallery/orchard/orchard.light.svg" alt="" width="746" height="547" loading="lazy"><img class="dark" src="gallery/orchard/orchard.dark.svg" alt="" width="746" height="547" loading="lazy"></span><span class="card-name">A year in the orchard</span> <span class="card-words">A cycle, eight hues, lines that leave from the side you name</span></a></li>
+<li class="card" data-kind="diagram" id="c-waterworks"><a href="#waterworks"><span class="pic flat"><img class="light" src="gallery/waterworks/waterworks.light.svg" alt="" width="954" height="435" loading="lazy"><img class="dark" src="gallery/waterworks/waterworks.dark.svg" alt="" width="954" height="435" loading="lazy"></span><span class="card-name">How the spring reaches the village</span> <span class="card-words">Remarks and a footnote without a box, and a planned part in dashes</span></a></li>
+<li class="card" data-kind="diagram" id="c-roofgarden"><a href="#roofgarden"><span class="pic flat"><img class="light" src="gallery/roofgarden/roofgarden.light.svg" alt="" width="894" height="375" loading="lazy"><img class="dark" src="gallery/roofgarden/roofgarden.dark.svg" alt="" width="894" height="375" loading="lazy"></span><span class="card-name">Water for the roof garden</span> <span class="card-words">Dashed is planned, dotted is now and then, thick matters most</span></a></li>
 <li class="card tall" data-kind="sequence" id="c-ferry-seat"><a href="#ferry-seat"><span class="pic"><img class="light" src="gallery/ferry-seat/ferry-seat.light.svg" alt="" width="772" height="973" loading="lazy"><img class="dark" src="gallery/ferry-seat/ferry-seat.dark.svg" alt="" width="772" height="973" loading="lazy"></span><span class="card-name">A seat on the morning ferry</span> <span class="card-words">A sequence of requests and replies, with two ways it can end</span></a></li>
 <li class="card tall" data-kind="sequence" id="c-lending"><a href="#lending"><span class="pic"><img class="light" src="gallery/lending/lending.light.svg" alt="" width="1028" height="1401" loading="lazy"><img class="dark" src="gallery/lending/lending.dark.svg" alt="" width="1028" height="1401" loading="lazy"></span><span class="card-name">Borrowing a cello</span> <span class="card-words">A sequence over two days, with a loop and two outcomes</span></a></li>
 <li class="card" data-kind="diagram" id="c-tool-library"><a href="#tool-library"><span class="pic"><img class="light" src="gallery/tool-library/tool-library.light.svg" alt="" width="752" height="629" loading="lazy"><img class="dark" src="gallery/tool-library/tool-library.dark.svg" alt="" width="752" height="629" loading="lazy"></span><span class="card-name">A tool library</span> <span class="card-words">Tables joined row to row, the lines drawn from the references</span></a></li>
@@ -285,6 +287,212 @@ from_port = <span class="s">"n"</span>
 to_port = <span class="s">"w"</span></pre></div></div>
 <div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render orchard.toml -o orchard.svg --themes light,dark
 tympan render orchard.toml -o orchard.png --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="waterworks" aria-labelledby="waterworks-name">
+<div class="inner">
+<header><div><h2 id="waterworks-name" tabindex="-1">How the spring reaches the village</h2><p>Remarks and a footnote without a box, and a planned part in dashes</p></div>
+<a class="close" href="#c-waterworks">Close</a></header>
+<div class="shot"><a class="light" href="gallery/waterworks/waterworks.light.svg"><img src="gallery/waterworks/waterworks.light.svg" alt="Water runs from a hill spring through a settling pond and a sand filter into the high tank, and falls from there to the village and the mill. A second sand filter beside the first is planned. A remark at the pond says that mud sinks for two days, and one at the tank that it stands thirty metres above the square. A footnote says that the second filter waits for money and when a day&#x27;s water was measured." width="954" height="435" style="min-width:668px;--w:954px" loading="lazy"></a><a class="dark" href="gallery/waterworks/waterworks.dark.svg"><img src="gallery/waterworks/waterworks.dark.svg" alt="Water runs from a hill spring through a settling pond and a sand filter into the high tank, and falls from there to the village and the mill. A second sand filter beside the first is planned. A remark at the pond says that mud sinks for two days, and one at the tank that it stands thirty metres above the square. A footnote says that the second filter waits for money and when a day&#x27;s water was measured." width="954" height="435" style="min-width:668px;--w:954px" loading="lazy"></a></div>
+<p class="get">Download <span class="light"><a href="gallery/waterworks/waterworks.light.svg">SVG</a><a href="gallery/waterworks/waterworks.light.png">PNG</a></span><span class="dark"><a href="gallery/waterworks/waterworks.dark.svg">SVG</a><a href="gallery/waterworks/waterworks.dark.png">PNG</a></span></p>
+<div class="files"><div class="code"><header><span>waterworks.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"How the spring reaches the village"</span>
+<span class="long">alt = <span class="s">"Water runs from a hill spring through a settling pond and a sand filter into the high tank, and falls from there to the village and the mill. A second sand filter beside the first is planned. A remark at the pond says that mud sinks for two days, and one at the tank that it stands thirty metres above the square. A footnote says that the second filter waits for money and when a day's water was measured."</span></span>
+target = { width_px = <span class="n">830</span> }
+column_gap = <span class="n">56</span>
+areas = <span class="s">"""
+.        slow     .        height  .
+spring   pond     filter   tank    village
+.        .        second   .       mill
+note     note     note     note    note
+"""</span>
+
+<span class="k">[box.spring]</span>
+label = <span class="s">"Hill spring"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.slow]</span>
+shape = <span class="s">"text"</span>
+label = <span class="s">"mud sinks for\ntwo days"</span>
+text = <span class="s">"note"</span>
+
+<span class="k">[box.pond]</span>
+label = <span class="s">"Settling pond"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.filter]</span>
+label = <span class="s">"Sand filter"</span>
+color = <span class="s">"cyan"</span>
+
+<span class="k">[box.second]</span>
+label = <span class="s">"Second filter"</span>
+color = <span class="s">"cyan"</span>
+border = <span class="s">"dashed"</span>
+
+<span class="k">[box.height]</span>
+shape = <span class="s">"text"</span>
+label = <span class="s">"30 metres above\nthe square"</span>
+text = <span class="s">"note"</span>
+
+<span class="k">[box.tank]</span>
+label = <span class="s">"High tank"</span>
+note = <span class="s">"one day's water"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"blue"</span>
+border = <span class="s">"thick"</span>
+
+<span class="k">[box.village]</span>
+label = <span class="s">"Village"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.mill]</span>
+label = <span class="s">"Mill"</span>
+color = <span class="s">"orange"</span>
+
+<span class="k">[box.note]</span>
+shape = <span class="s">"text"</span>
+label = <span class="s">"The second filter waits for the autumn market's takings.\nOne day's water was measured in a dry June."</span>
+text = <span class="s">"note"</span>
+align = <span class="s">"start"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"spring"</span>
+to = <span class="s">"pond"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"pond"</span>
+to = <span class="s">"filter"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"filter"</span>
+to = <span class="s">"tank"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"pond"</span>
+to = <span class="s">"second"</span>
+style = <span class="s">"dashed"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"second"</span>
+to = <span class="s">"tank"</span>
+style = <span class="s">"dashed"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"tank"</span>
+to = <span class="s">"village"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"tank"</span>
+to = <span class="s">"mill"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"slow"</span>
+to = <span class="s">"pond"</span>
+style = <span class="s">"dotted"</span>
+to_head = <span class="s">"none"</span>
+color = <span class="s">"slate"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"height"</span>
+to = <span class="s">"tank"</span>
+style = <span class="s">"dotted"</span>
+to_head = <span class="s">"none"</span>
+color = <span class="s">"slate"</span></pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render waterworks.toml -o waterworks.svg --themes light,dark
+tympan render waterworks.toml -o waterworks.png --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="roofgarden" aria-labelledby="roofgarden-name">
+<div class="inner">
+<header><div><h2 id="roofgarden-name" tabindex="-1">Water for the roof garden</h2><p>Dashed is planned, dotted is now and then, thick matters most</p></div>
+<a class="close" href="#c-roofgarden">Close</a></header>
+<div class="shot"><a class="light" href="gallery/roofgarden/roofgarden.light.svg"><img src="gallery/roofgarden/roofgarden.light.svg" alt="Rain runs from the gutters through a leaf filter into one rain tank, which waters the herb and bean beds. A glasshouse with seedlings and a mist line is planned for next spring and will draw on the same tank. In dry weeks the street tap tops the tank up." width="894" height="375" style="min-width:640px;--w:894px" loading="lazy"></a><a class="dark" href="gallery/roofgarden/roofgarden.dark.svg"><img src="gallery/roofgarden/roofgarden.dark.svg" alt="Rain runs from the gutters through a leaf filter into one rain tank, which waters the herb and bean beds. A glasshouse with seedlings and a mist line is planned for next spring and will draw on the same tank. In dry weeks the street tap tops the tank up." width="894" height="375" style="min-width:640px;--w:894px" loading="lazy"></a></div>
+<p class="get">Download <span class="light"><a href="gallery/roofgarden/roofgarden.light.svg">SVG</a><a href="gallery/roofgarden/roofgarden.light.png">PNG</a></span><span class="dark"><a href="gallery/roofgarden/roofgarden.dark.svg">SVG</a><a href="gallery/roofgarden/roofgarden.dark.png">PNG</a></span></p>
+<div class="files"><div class="code"><header><span>roofgarden.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"Water for the roof garden, today and next spring"</span>
+<span class="long">alt = <span class="s">"Rain runs from the gutters through a leaf filter into one rain tank, which waters the herb and bean beds. A glasshouse with seedlings and a mist line is planned for next spring and will draw on the same tank. In dry weeks the street tap tops the tank up."</span></span>
+target = { width_px = <span class="n">830</span> }
+column_gap = <span class="n">56</span>
+areas = <span class="s">"""
+gutters  filter  tank  beds
+.        tap     .     glass
+"""</span>
+
+<span class="k">[box.gutters]</span>
+label = <span class="s">"Gutters"</span>
+note = <span class="s">"two roofs"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.filter]</span>
+label = <span class="s">"Leaf filter"</span>
+color = <span class="s">"blue"</span>
+
+<span class="k">[box.tank]</span>
+label = <span class="s">"Rain tank"</span>
+note = <span class="s">"1,200 litres"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"blue"</span>
+border = <span class="s">"thick"</span>
+
+<span class="k">[box.tap]</span>
+label = <span class="s">"Street tap"</span>
+note = <span class="s">"dry weeks only"</span>
+border = <span class="s">"dotted"</span>
+
+<span class="k">[box.beds]</span>
+label = <span class="s">"Beds"</span>
+color = <span class="s">"jade"</span>
+areas = <span class="s">"herbs beans"</span>
+column_gap = <span class="n">24</span>
+
+<span class="k">[box.herbs]</span>
+label = <span class="s">"Herbs"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.beans]</span>
+label = <span class="s">"Beans"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.glass]</span>
+label = <span class="s">"Glasshouse, next spring"</span>
+color = <span class="s">"orange"</span>
+border = <span class="s">"dashed"</span>
+areas = <span class="s">"seedlings mist"</span>
+column_gap = <span class="n">24</span>
+
+<span class="k">[box.seedlings]</span>
+label = <span class="s">"Seedlings"</span>
+color = <span class="s">"orange"</span>
+border = <span class="s">"dashed"</span>
+
+<span class="k">[box.mist]</span>
+label = <span class="s">"Mist line"</span>
+color = <span class="s">"orange"</span>
+border = <span class="s">"dashed"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"gutters"</span>
+to = <span class="s">"filter"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"filter"</span>
+to = <span class="s">"tank"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"tap"</span>
+to = <span class="s">"tank"</span>
+style = <span class="s">"dotted"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"tank"</span>
+to = <span class="s">"beds"</span>
+
+<span class="k">[[edge]]</span>
+from = <span class="s">"tank"</span>
+to = <span class="s">"glass"</span>
+style = <span class="s">"dashed"</span></pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render roofgarden.toml -o roofgarden.svg --themes light,dark
+tympan render roofgarden.toml -o roofgarden.png --themes light,dark --scale 2</pre></div>
 </div>
 </article>
 <article class="view" id="ferry-seat" aria-labelledby="ferry-seat-name">

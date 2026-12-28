@@ -40,7 +40,7 @@
 </section>
 
 <div class="plate">
-<div class="shot"><a class="light" href="gallery/observatory/observatory.light.svg"><img src="gallery/observatory/observatory.light.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="1039" height="653" style="min-width:727px;--w:1039px" loading="lazy"></a><a class="dark" href="gallery/observatory/observatory.dark.svg"><img src="gallery/observatory/observatory.dark.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="1039" height="653" style="min-width:727px;--w:1039px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="gallery/observatory/observatory.light.svg"><img src="gallery/observatory/observatory.light.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="776" height="536" style="min-width:640px;--w:776px" loading="lazy"></a><a class="dark" href="gallery/observatory/observatory.dark.svg"><img src="gallery/observatory/observatory.dark.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="776" height="536" style="min-width:640px;--w:776px" loading="lazy"></a></div>
 </div>
 <p class="plate-note"><span>A night at the observatory, as Tympan drew it</span><span><a href="gallery.html#observatory">its source</a></span></p>
 
@@ -82,7 +82,7 @@ color = <span class="s">"orange"</span>
 lane = <span class="s">"below"</span></pre>
 </div>
 <div class="drawn">
-<div class="shot"><a class="light" href="examples/out/readings.light.svg"><img src="examples/out/readings.light.svg" alt="Readings are validated and archived; bad ones go back." width="500" height="185" style="--w:500px" loading="lazy"></a><a class="dark" href="examples/out/readings.dark.svg"><img src="examples/out/readings.dark.svg" alt="Readings are validated and archived; bad ones go back." width="500" height="185" style="--w:500px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="examples/out/readings.light.svg"><img src="examples/out/readings.light.svg" alt="Readings are validated and archived; bad ones go back." width="399" height="145" style="--w:399px" loading="lazy"></a><a class="dark" href="examples/out/readings.dark.svg"><img src="examples/out/readings.dark.svg" alt="Readings are validated and archived; bad ones go back." width="399" height="145" style="--w:399px" loading="lazy"></a></div>
 <p class="plate-note"><span>What the file draws</span></p>
 </div>
 </div>
@@ -111,24 +111,28 @@ lane = <span class="s">"below"</span></pre>
 </div>
 <div class="stack">
 <div class="case">
-<div class="shot"><a class="light" href="examples/out/refused-drawn.light.svg"><img src="examples/out/refused-drawn.light.svg" alt="A germination room passes seed on to the jar store." width="390" height="206" style="--w:390px" loading="lazy"></a><a class="dark" href="examples/out/refused-drawn.dark.svg"><img src="examples/out/refused-drawn.dark.svg" alt="A germination room passes seed on to the jar store." width="390" height="206" style="--w:390px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="examples/out/refused-drawn.light.svg"><img src="examples/out/refused-drawn.light.svg" alt="A germination room passes seed on to the jar store." width="256" height="172" style="--w:256px" loading="lazy"></a><a class="dark" href="examples/out/refused-drawn.dark.svg"><img src="examples/out/refused-drawn.dark.svg" alt="A germination room passes seed on to the jar store." width="256" height="172" style="--w:256px" loading="lazy"></a></div>
 <footer><span class="tag bad">refused</span><span>drawn here with its findings allowed, to show what was caught</span></footer>
 </div>
 <div class="code">
 <header><span>tympan check refused.toml --format text</span></header>
-<pre class="report">refused.toml: failed, 2 error(s), 0 warning(s), canvas 390 x 206
+<pre class="report">refused.toml: failed, 2 error(s), 0 warning(s), canvas 256 x 172
+reading:
+  row 1, left to right: Germination test room, Jar store
+  Germination test room -&gt; Jar store "sprouted", round above
+  1 of 1 lines run right or down; 0 cross
 
 <span class="x">error G004 label-overflow</span> at refused.toml:8:9
-  The label "Germination test room" of box 'room' is 56.39 units wider than the room reserved for it (184.39 x 12.97 against 128 x 24) and sticks out by 28.32 units on the left and 28.08 units on the right (set here: width = 170 on 'room').
-  fix: Set box.room.width from 170 to 227 (line 8): tried, ok
-  fix: Set box.room.label to "Germination\ntest room" (line 7): tried, ok
+  The label "Germination test room" of box 'room' is 42.46 units wider than the room reserved for it (81.46 x 29.19 against 39 x 36) and sticks out by 21.34 units on the left and 21.12 units on the right (set here: width = 65 on 'room').
+  fix: Set box.room.width from 65 to 108 (line 8): tried, ok
+  fix: Remove box.room.width = 65 (line 8): tried, ok
 
 <span class="x">error G002 outside-parent</span> at refused.toml:8:9
-  The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 8.32 units on the left and 8.08 units on the right (set here: width = 170 on 'room').
+  The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 9.34 units on the left and 9.12 units on the right (set here: width = 65 on 'room').
   follows from the G004 at line 8: fix that one</pre>
 </div>
 <div class="case">
-<div class="shot"><a class="light" href="examples/out/fixed.light.svg"><img src="examples/out/fixed.light.svg" alt="A germination room passes seed on to the jar store." width="497" height="157" style="--w:497px" loading="lazy"></a><a class="dark" href="examples/out/fixed.dark.svg"><img src="examples/out/fixed.dark.svg" alt="A germination room passes seed on to the jar store." width="497" height="157" style="--w:497px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="examples/out/fixed.light.svg"><img src="examples/out/fixed.light.svg" alt="A germination room passes seed on to the jar store." width="319" height="137" style="--w:319px" loading="lazy"></a><a class="dark" href="examples/out/fixed.dark.svg"><img src="examples/out/fixed.dark.svg" alt="A germination room passes seed on to the jar store." width="319" height="137" style="--w:319px" loading="lazy"></a></div>
 <footer><span class="tag ok">ok</span><span>the same figure after the first fix the report offers</span></footer>
 </div>
 </div>

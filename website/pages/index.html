@@ -45,7 +45,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <li><span class="num">02</span><h3>Size</h3><p>Columns and rows fit their content. Gaps grow to hold the labels that cross them.</p></li>
 <li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, or around in a lane you name. Labels sit beside the line, never on it.</p></li>
 <li><span class="num">04</span><h3>Check</h3><p>Every box, label and line is tested against the others. Overlap, clipping and misfit are errors.</p></li>
-<li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text, or PNG snapped to the pixel grid of the size you asked for.</p></li>
+<li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text (or selectable embedded WOFF2), or PNG snapped to the pixel grid of the size you asked for.</p></li>
 </ol>
 </section>
 
@@ -96,7 +96,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <div class="split">
 <div>
 <p>The checker sees only rectangles and integers. Text is rounded up and room is rounded down, so a rounding error can cost a false alarm and never a false pass.</p>
-<p>It is a small piece of Rust with no dependencies, written so that its guarantee can be proved in Lean against the code that ships: if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
+<p>It is a small piece of Rust with no dependencies, proved in Lean against the code that ships: if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
 </div>
 <ul class="agents">
 <li><b>one command</b><span>A file in, a figure and a JSON report out. No server, no browser, no network.</span></li>

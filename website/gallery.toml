@@ -37,9 +37,54 @@ from = "gallery/showcase/waterworks.toml"
 [[figure]]
 id = "roofgarden"
 name = "Water for the roof garden"
-words = "Dashed is planned, dotted is now and then, thick matters most"
+words = "Dashed is planned, dotted is now and then, thick matters most, with a key"
 kind = "diagram"
 from = "gallery/showcase/roofgarden.toml"
+
+[[figure]]
+id = "gauge-flow"
+name = "Mill Bridge gauge pipeline"
+words = "A river-level chart inside a diagram, with lines into its border"
+kind = "diagram"
+from = "gallery/showcase/gauge-flow.toml"
+
+[[figure]]
+id = "signal-probe"
+name = "Signal probe"
+words = "Inline code, bold, italic, math, Greek, Cyrillic and symbols"
+kind = "diagram"
+from = "examples/scripts-and-markup.toml"
+
+[[figure]]
+id = "sky-hours"
+name = "Daily telescope hours"
+words = "A year as a calendar heat map, with months named and quiet nights left blank"
+kind = "chart"
+from = "gallery/showcase/sky-hours.toml"
+with = ["sky-hours.csv"]
+wide = true
+
+[[figure]]
+id = "oven-load"
+name = "Bakehouse oven load"
+words = "A heat map by day and shift, values centred in each cell, one closed slot"
+kind = "chart"
+from = "gallery/showcase/oven-load.toml"
+
+[[figure]]
+id = "library-budget"
+name = "How the town library budget is spent"
+words = "A hundred-square waffle chart with a checked key"
+kind = "chart"
+from = "gallery/showcase/library-budget.toml"
+
+[[figure]]
+id = "twin-tides"
+name = "Harbour conditions at North Pier"
+words = "A line chart and a bar chart laid out side by side on one grid"
+kind = "chart"
+from = "gallery/showcase/twin-tides.toml"
+wide = true
 
 [[figure]]
 id = "boathouse"

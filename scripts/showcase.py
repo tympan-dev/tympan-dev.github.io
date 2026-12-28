@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Draw the site's figures anew with a Tympan checkout.
 
-    python3 scripts/showcase.py ../tympan
+    python3 scripts/showcase.py ../tympan [PATH_TO_TYMPAN]
 
-Builds that checkout's `tympan`. For each entry of website/gallery.toml, copies the source it names
+Builds that checkout's `tympan` (or uses the given binary). For each entry of website/gallery.toml, copies the source it names
 and the files beside it from the checkout into website/gallery/<id>/ (an entry without one keeps the source written there),
 checks it and draws its light and dark SVG and PNG (and GIF, where it is built up in steps) with the commands the gallery shows. Then draws
 the sources in website/examples/ into website/examples/out/, with the report of the one it
@@ -62,11 +62,14 @@ def gallery(checkout, tympan):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
     checkout = Path(sys.argv[1]).resolve()
-    subprocess.run(["cargo", "build", "-q", "--release", "-p", "tympan"], cwd=checkout, check=True)
-    tympan = checkout / "target" / "release" / "tympan"
+    if len(sys.argv) == 3:
+        tympan = Path(sys.argv[2]).resolve()
+    else:
+        subprocess.run(["cargo", "build", "-q", "--release", "-p", "tympan"], cwd=checkout, check=True)
+        tympan = checkout / "target" / "release" / "tympan"
     gallery(checkout, tympan)
     examples(tympan)
 

@@ -6,7 +6,7 @@ areas = "room jar"
 
 [box.room]
 label = "Germination test room"
-width = 170
+width = 65
 color = "iris"
 
 [box.jar]

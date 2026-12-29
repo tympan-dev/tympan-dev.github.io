@@ -51,7 +51,7 @@
 <h2>Write the grid the way it looks.</h2>
 <p>A figure is boxes on a grid and edges between them. The <code>areas</code> block is the layout: each word is a cell, a word repeated spans, a dot is empty.</p>
 <p>A box with its own <code>areas</code> becomes a container, <code>slots</code> turns a card into addressable compartments, and <code>imports</code> loads hermetic packs of parametric shapes and presets. Write <code>edges</code> one per line — orthogonal, curved (<code>~&gt;</code>), direct, or quiet ties.</p>
-<p>You never type a coordinate unless you want to. When you do want to, gaps, sizes, ports, waypoints and offsets are all yours to set, and all still checked.</p>
+<p>You never type a coordinate unless you want to — and if you don’t want to lay out the grid by hand, run <code>tympan arrange</code> to search candidates, verify finalists through the kernel, and write clean <code>areas</code> back into your file. Gaps, sizes, ports, waypoints and offsets remain yours to set, and all still checked.</p>
 </div>
 <div class="code">
 <header><span>readings.toml</span><span>the whole file</span></header>
@@ -163,10 +163,10 @@ reading:
 <p>It is a small piece of Rust with no dependencies, proved in Lean 4 against the code that ships (46 claims across boxes, labels, orthogonal routes, Bézier curves and parametric shape envelopes, backed by Alloy 6 and TLA+ bounded specs): if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
 </div>
 <ul class="agents">
-<li><b>one command</b><span>A file in, a figure and a JSON report out. No server, no browser, no network.</span></li>
-<li><b>stable codes</b><span>Every diagnostic has a code that never changes meaning, and a source location.</span></li>
-<li><b>tried fixes</b><span>A suggested edit is applied and re-checked before it is offered.</span></li>
-<li><b>same bytes</b><span>The same source and kit give the same output, every time.</span></li>
+<li><b>one binary, or MCP</b><span>Run <code>tympan check</code> / <code>render</code> / <code>fix</code> / <code>arrange</code> on the CLI, or <code>tympan mcp</code> as a stateless stdio JSON-RPC 2.0 MCP server — zero browser, zero network.</span></li>
+<li><b>auto-arranged grids</b><span><code>tympan arrange</code> finds a clean, crossing-free grid from pure boxes, <code>holds</code> and edges, checks finalists through the kernel, and writes <code>areas</code> back.</span></li>
+<li><b>tried fixes</b><span>Every suggested edit is applied and re-checked before it is offered, with stable diagnostic codes and exact source spans.</span></li>
+<li><b>same bytes</b><span>The same source, pack and kit give the exact same output bytes on every machine.</span></li>
 </ul>
 </div>
 <div class="facts">

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Pipeline v2 Architecture Review</title>
+<style>
+body{margin:0;padding:24px;background:#0d1117;font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;gap:24px;align-items:center;}
+.slide{width:min(100%,960px);aspect-ratio:720/405;background:#FFFFFF;color:#1D2030;border-top:4px solid #0B6EF3;border-radius:8px;padding:36px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 32px rgba(0,0,0,.35);}
+.slide-title{font-size:24px;font-weight:700;margin:0;line-height:1.2;}
+.grid{display:grid;gap:16px;flex:1;align-items:stretch;}
+.card{border-radius:6px;padding:16px;border:1px solid rgba(128,140,165,.25);}
+.notes{width:min(100%,960px);background:#161b22;color:#9aa6be;padding:12px 16px;border-radius:6px;font-size:13px;box-sizing:border-box;}
+</style>
+</head>
+<body>
+<section class="slide" data-slide="1">
+<h2 class="slide-title">Order Pipeline v2</h2>
+<div class="grid" style="grid-template-columns:repeat(1,minmax(0,1fr));">
+<div><p style="color:#0B6EF3;font-weight:700;text-transform:uppercase;font-size:12px;">Architecture Review</p><p style="color:#454D61;font-size:18px;">Event-driven settlement cutting p99 latency by 14x</p></div></div>
+</section>
+<aside class="notes"><strong>Slide 1 notes:</strong> Open with the latency chart and remind reviewers why polling stalled at peak volume.</aside>
+<section class="slide" data-slide="2">
+<h2 class="slide-title">Three Design Pillars</h2>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+<div class="card" style="background:#EAF2FF;border-top:3px solid #0B6EF3;"><h3 style="margin:0 0 8px 0;color:#163B7A;font-size:16px;">Ingest Isolation</h3><p style="margin:0 0 6px 0;font-size:14px;">Validate payloads at the edge with bounded backpressure queues.</p></div><div class="card" style="background:#F1ECFC;border-top:3px solid #5A27C8;"><h3 style="margin:0 0 8px 0;color:#3B1E78;font-size:16px;">Deterministic Ledger</h3><p style="margin:0 0 6px 0;font-size:14px;">Single-writer append log guarantees idempotent settlement replay.</p></div><div class="card" style="background:#E6F6F2;border-top:3px solid #00866B;"><h3 style="margin:0 0 8px 0;color:#0E4B3E;font-size:16px;">Zero-Drift Audits</h3><p style="margin:0 0 6px 0;font-size:14px;">Every batch emits cryptographic checksums verified offline.</p></div></div>
+</section>
+<aside class="notes"><strong>Slide 2 notes:</strong> Highlight how all three cards share exact Muller-Brockmann harmonized height.</aside>
+<section class="slide" data-slide="3">
+<h2 class="slide-title">Latency &amp; Throughput Targets</h2>
+<div class="grid" style="grid-template-columns:repeat(1,minmax(0,1fr));">
+<table style="width:100%;border-collapse:collapse;font-size:14px;"><tr><th style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Stage</th><th style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Baseline</th><th style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Target</th><th style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Improvement</th></tr><tr><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Edge Ingest</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">180 ms</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">40 ms</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">4.5x</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Queue Dispatch</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">620 ms</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">55 ms</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">11.3x</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">Ledger Commit</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">3100 ms</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">185 ms</td><td style="padding:6px 8px;border-bottom:1px solid #D7DBE4;text-align:left;">16.8x</td></tr></table></div>
+</section>
+</body>
+</html>

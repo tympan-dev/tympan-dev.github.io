@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documents &amp; 16:9 Decks Gallery — Frisket</title>
+<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.6.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tympan-dev.github.io/documents.html">
+<link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/gallery.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tympan">
+<meta property="og:title" content="Documents &amp; 16:9 Decks Gallery — Frisket">
+<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.6.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta property="og:url" content="https://tympan-dev.github.io/documents.html">
+<meta property="og:image" content="https://tympan-dev.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html" aria-label="Tympan &amp; Frisket, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
+<nav aria-label="Sections"><a class="figures" href="gallery.html">Diagrams</a><a class="figures" href="documents.html">Documents &amp; Decks</a><a href="index.html#toolchain">Toolchain</a><a href="index.html#check">The check</a><a href="index.html#kernel">Kernels</a><a class="gh" href="https://github.com/tympan-dev/">GitHub ↗</a></nav>
+<button id="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></svg></button>
+</header>
+<main>
+<section class="page-head">
+<p class="eyebrow">Frisket 0.6.0 · Companion Document &amp; Slide Typesetter</p>
+<h1>Documents &amp; 16:9 Decks</h1>
+<p class="lede">Every document and presentation below was compiled from Strict Semantic Markdown by Frisket 0.6.0 with native in-process Tympan 0.10.0 figures — verified against 26 Lean 4 kernel claims with zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Looking for standalone figures? See <a href="gallery.html">Diagrams Gallery →</a></p>
+</section>
+
+<div class="index">
+<fieldset class="filters"><legend>Show</legend><label><input type="radio" name="doc-kind" id="df-all" checked>All</label><label><input type="radio" name="doc-kind" id="df-document">Documents</label><label><input type="radio" name="doc-kind" id="df-deck">16:9 Slide Decks</label></fieldset>
+<div class="doc-cards">
+<article class="doc-card" data-doc-kind="document" id="rfc-pipeline">
+<header class="doc-head">
+<div><p class="doc-badge">2-page PDF · HTML Workbench · Typst</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan 0.10 vector figure, callout badge, latency table, and editorial Source Serif 4 typography.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.pdf">PDF (vector Tympan)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.html">HTML Workbench</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.typ">Typst (.typ)</a></div>
+</header>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/rfc-pipeline/rfc-pipeline.html" title="Order Pipeline v2 — Architecture RFC" style="height:540px" loading="lazy"></iframe></div>
+<details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
+<div class="doc-src-grid"><div class="code"><header><span>rfc-pipeline.md</span></header><pre tabindex="0"><span class="k">+++</span>
+<span class="k">title </span>=<span class="s"> "Order Pipeline v2 Architecture RFC"</span>
+<span class="k">subtitle </span>=<span class="s"> "Cut p99 settlement latency from 3.9 s to 280 ms with zero lost reviewer comments"</span>
+<span class="k">kit </span>=<span class="s"> "editorial"</span>
+<span class="k">page </span>=<span class="s"> "letter"</span>
+<span class="k">kind </span>=<span class="s"> "rfc"</span>
+
+[meta]
+<span class="k">author </span>=<span class="s"> "Tympan Press Engineering"</span>
+<span class="k">status </span>=<span class="s"> "Accepted"</span>
+<span class="k">date </span>=<span class="s"> "2026-12-29"</span>
+<span class="k">+++</span>
+
+<span class="k"># Executive Summary {#summary}</span>
+
+This RFC replaces the legacy polling settlement worker with a bounded, event-driven ledger queue.
+See @sec:architecture and @fig:pipeline for the full flow and 40~ms edge ingest budget.
+
+<span class="k">::: callout { role = decision, title = "Architecture Decision" }</span>
+Rollout is reversible per tenant with zero schema-breaking changes and [Accepted]{ badge = jade }
+sign-off from storage, payments, and reliability owners.
+<span class="k">:::</span>
+
+<span class="k"># System Architecture {#architecture}</span>
+
+The diagram below is compiled directly in-process by Tympan `v0.10.0` and embedded as exact vector
+Bézier paths in PDF (and 3x rasterized PNG in HTML and `.pptx`):
+
+<span class="k">::: figure pipeline { src = "figures/pipeline.toml", caption = "End-to-end event-driven order pipeline compiled in-process by Tympan 0.10.0" }</span>
+
+Every edge label, box margin, and contrast ratio is certified before Frisket writes a single byte.
+If a diagram fails a geometry check, Frisket surfaces the exact Tympan diagnostic under `F003`.
+
+<span class="k">## Latency &amp; Throughput Targets {#targets}</span>
+
+<span class="c">| Stage | Baseline p99 | Target p99 | Speedup | Status |</span>
+<span class="c">| --- | ---: | ---: | ---: | --- |</span>
+<span class="c">| Edge Ingest | 180~ms | 40~ms | 4.5x | [Verified]{ badge = jade } |</span>
+<span class="c">| Queue Dispatch | 620~ms | 55~ms | 11.3x | [Verified]{ badge = jade } |</span>
+<span class="c">| Ledger Commit | 3100~ms | 185~ms | 16.8x | [Canary]{ badge = blue } |</span>
+<span class="c">| End-to-End Total | 3900~ms | 280~ms | 13.9x | [On track]{ badge = jade } |</span>
+
+<span class="k">## Rollout Checklist {#rollout}</span>
+
+- Enable shadow dual-write across US-East and EU-West partitions for 48 hours.
+- Verify cryptographic digest parity between legacy polling batches and append-log commits.
+- Promote primary traffic in 25% increments while monitoring dead-letter replay depth.</pre></div><div class="code"><header><span>figures/pipeline.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"Order Settlement Pipeline"</span>
+subtitle = <span class="s">"Event-driven ledger replacing polling batch workers"</span>
+imports = [<span class="s">"editorial"</span>]
+flow = <span class="s">"right"</span>
+areas = <span class="s">"""
+  gateway  queue   ledger
+  .        retry   audit
+"""</span>
+edges = <span class="s">'''
+  gateway -&gt; queue: "signed order" [color = "blue"]
+  queue -&gt; ledger: "commit batch" [color = "jade"]
+  queue ~&gt; retry: "transient err" [color = "orange"]
+  ledger -- audit [quiet = true]
+'''</span>
+
+<span class="k">[box.gateway]</span>
+label = <span class="s">"Edge Gateway"</span>
+note = <span class="s">"40 ms p99"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"card"</span>
+
+<span class="k">[box.queue]</span>
+label = <span class="s">"Ledger Queue"</span>
+note = <span class="s">"bounded backpressure"</span>
+color = <span class="s">"iris"</span>
+surface = <span class="s">"tint"</span>
+
+<span class="k">[box.ledger]</span>
+label = <span class="s">"Append Ledger"</span>
+note = <span class="s">"185 ms p99"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+surface = <span class="s">"card"</span>
+role = <span class="s">"primary"</span>
+
+<span class="k">[box.retry]</span>
+label = <span class="s">"Dead-Letter Replay"</span>
+note = <span class="s">"idempotent"</span>
+color = <span class="s">"orange"</span>
+surface = <span class="s">"wash"</span>
+
+<span class="k">[box.audit]</span>
+label = <span class="s">"Digest Log"</span>
+note = <span class="s">"sha256"</span>
+color = <span class="s">"cyan"</span>
+surface = <span class="s">"card"</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check rfc-pipeline.md
+frisket render rfc-pipeline.md -o rfc-pipeline.pdf
+frisket render rfc-pipeline.md -o rfc-pipeline.html</pre></div></div>
+</details>
+</article>
+<article class="doc-card" data-doc-kind="document" id="academic-brief">
+<header class="doc-head">
+<div><p class="doc-badge">2-col PDF · Math &amp; Citations · Typst</p><h2>Exact Integer Calculi — 2-Column Paper</h2><p>Two-column academic PDF flow (linearizing cleanly to 1-column HTML), numbered equation @eq:badness, [cite] bibliography, and optical hanging punctuation.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/academic-brief/academic-brief.pdf">2-Column PDF</a><a class="doc-dl" href="docs/academic-brief/academic-brief.html">HTML Preview</a><a class="doc-dl" href="docs/academic-brief/academic-brief.typ">Typst (.typ)</a></div>
+</header>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/academic-brief/academic-brief.html" title="Exact Integer Calculi — 2-Column Paper" style="height:540px" loading="lazy"></iframe></div>
+<details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
+<div class="doc-src-grid"><div class="code"><header><span>academic-brief.md</span></header><pre tabindex="0"><span class="k">+++</span>
+<span class="k">title </span>=<span class="s"> "Exact Integer Calculi for Proof-Carrying Document Typesetting"</span>
+<span class="k">subtitle </span>=<span class="s"> "Two-column academic typesetting over Boxes-and-Glue and Integer Grid algebra"</span>
+<span class="k">kit </span>=<span class="s"> "editorial"</span>
+<span class="k">page </span>=<span class="s"> "letter"</span>
+<span class="k">kind </span>=<span class="s"> "paper"</span>
+<span class="k">columns </span>=<span class="s"> 2</span>
+
+[meta]
+<span class="k">author </span>=<span class="s"> "Tympan &amp; Frisket Authors"</span>
+<span class="k">date </span>=<span class="s"> "2026-12-29"</span>
+
+[cite]
+<span class="k">knuth1981 </span>=<span class="s"> "Donald E. Knuth and Michael F. Plass, Breaking Paragraphs into Lines, Software: Practice and Experience, 1981."</span>
+<span class="k">muller1981 </span>=<span class="s"> "Josef Müller-Brockmann, Grid Systems in Graphic Design, Niggli Verlag, 1981."</span>
+<span class="k">+++</span>
+
+<span class="k"># Abstract {#abstract}</span>
+
+Modern agent-generated technical documents routinely fail silently: labels clip inside narrow
+columns, tables overrun margins, and re-importing a revised document destroys reviewer comment
+anchors. Frisket resolves these failures by pairing a Turing-incomplete Strict Semantic Markdown
+grammar with a Lean-4 proved page, slide, and UTF-16 patch kernel @cite:knuth1981.
+
+<span class="k"># The Shared Integer Unit Law {#units}</span>
+
+Every backend in the Tympan + Frisket press—vector PDF, outlined SVG, OOXML `.pptx`, Google Docs,
+and Google Slides—operates over one exact integer sub-unit (`1 in = 3,657,600 sub = 4 EMU`).
+Because every metric, millimeter, point, pixel, and EMU is an exact integer multiple of `sub`,
+layout calculations require zero floating-point arithmetic.
+
+<span class="k">$$ {#eq:badness}</span>
+B(r) = floor(100 * |r|^3) + p^2
+<span class="k">$$</span>
+
+As shown in @eq:badness, Knuth–Plass line-break badness and penalty pagination evaluate in exact
+integer arithmetic with deterministic tie-breaking across every host platform @cite:muller1981.
+
+<span class="k"># Certified Kernel Invariants {#kernel}</span>
+
+Before any PDF page or `.pptx` slide is emitted, `frisket-kernel` certifies:
+
+- Every line width stays strictly within the column measure (`line_fits_measure`).
+- Every block rectangle lies inside the safe page content box (`box_in_content`).
+- No two blocks or slide slots overlap (`rects_disjoint`, `slide_rects_disjoint`).
+- Every live Google Docs UTF-16 edit preserves anchored reviewer comments (`comment_anchor_survives`).
+
+"Typography is a two-dimensional architecture, based on experience and imagination, and guided by
+rules and readability." Optical margin protrusion aligns opening punctuation cleanly along the
+left column axis without distorting body measure.</pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check academic-brief.md
+frisket render academic-brief.md -o academic-brief.pdf
+frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
+</details>
+</article>
+<article class="doc-card" data-doc-kind="deck" id="architecture-review">
+<header class="doc-head">
+<div><p class="doc-badge">16:9 Light Deck · Editable PPTX · PDF</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Swiss 16:9 presentation with title cover, Müller-Brockmann harmonized three-card grid, table slide, speaker notes, checked 16:9 PDF, and pure-Rust editable .pptx.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/architecture-review/architecture-review.pptx">Editable PPTX</a><a class="doc-dl" href="docs/architecture-review/architecture-review.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/architecture-review/architecture-review.html">HTML Slides</a></div>
+</header>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/architecture-review/architecture-review.html" title="Order Pipeline v2 — 16:9 Slide Deck" style="height:500px" loading="lazy"></iframe></div>
+<details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
+<div class="doc-src-grid"><div class="code"><header><span>architecture-review.md</span></header><pre tabindex="0"><span class="k">+++</span>
+<span class="k">title </span>=<span class="s"> "Order Pipeline v2 Architecture Review"</span>
+<span class="k">subtitle </span>=<span class="s"> "Event-driven settlement cutting p99 latency from 3.9 s to 280 ms"</span>
+<span class="k">kit </span>=<span class="s"> "frisket"</span>
+<span class="k">kind </span>=<span class="s"> "deck"</span>
+<span class="k">theme </span>=<span class="s"> "light"</span>
+<span class="k">slide_size </span>=<span class="s"> "gslides"</span>
+<span class="k">+++</span>
+
+<span class="k">::: slide cover { template = title, kicker = "Architecture Review", title = "Order Pipeline v2", subtitle = "Event-driven settlement cutting p99 latency by 14x" }</span>
+<span class="k">::: notes</span>
+Open with the latency chart and remind reviewers why polling stalled at peak volume.
+<span class="k">:::</span>
+<span class="k">:::</span>
+
+<span class="k">::: slide pillars { template = three-card, title = "Three Design Pillars" }</span>
+<span class="k">::: card-grid</span>
+<span class="k">::: card { role = blue, title = "Ingest Isolation" }</span>
+Validate payloads at the edge with bounded backpressure queues.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = iris, title = "Deterministic Ledger" }</span>
+Single-writer append log guarantees idempotent settlement replay.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = jade, title = "Zero-Drift Audits" }</span>
+Every batch emits cryptographic checksums verified offline.
+<span class="k">:::</span>
+<span class="k">:::</span>
+
+<span class="k">::: notes</span>
+Highlight how all three cards share exact Muller-Brockmann harmonized height.
+<span class="k">:::</span>
+<span class="k">:::</span>
+
+<span class="k">::: slide metrics { template = table, title = "Latency &amp; Throughput Targets" }</span>
+<span class="c">| Stage | Baseline | Target | Improvement |</span>
+<span class="c">| --- | ---: | ---: | ---: |</span>
+<span class="c">| Edge Ingest | 180~ms | 40~ms | 4.5x |</span>
+<span class="c">| Queue Dispatch | 620~ms | 55~ms | 11.3x |</span>
+<span class="c">| Ledger Commit | 3100~ms | 185~ms | 16.8x |</span>
+<span class="k">:::</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check architecture-review.md
+frisket render architecture-review.md -o architecture-review.pptx
+frisket render architecture-review.md -o architecture-review.pdf</pre></div></div>
+</details>
+</article>
+<article class="doc-card" data-doc-kind="deck" id="dark-exec-pitch">
+<header class="doc-head">
+<div><p class="doc-badge">16:9 Dark Deck · Editable PPTX · PDF</p><h2>Proof-Carrying Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, bold statement, and 2×2 card grid templates — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pptx">Editable PPTX</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.html">HTML Slides</a></div>
+</header>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/dark-exec-pitch/dark-exec-pitch.html" title="Proof-Carrying Toolchain — Dark 16:9 Deck" style="height:500px" loading="lazy"></iframe></div>
+<details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
+<div class="doc-src-grid"><div class="code"><header><span>dark-exec-pitch.md</span></header><pre tabindex="0"><span class="k">+++</span>
+<span class="k">title </span>=<span class="s"> "Formally Verified Documents &amp; Slides"</span>
+<span class="k">subtitle </span>=<span class="s"> "Executive dark-mode showcase deck"</span>
+<span class="k">kit </span>=<span class="s"> "frisket"</span>
+<span class="k">kind </span>=<span class="s"> "deck"</span>
+<span class="k">theme </span>=<span class="s"> "dark"</span>
+<span class="k">slide_size </span>=<span class="s"> "gslides"</span>
+<span class="k">+++</span>
+
+<span class="k">::: slide hero { template = title, kicker = "Tympan + Frisket", title = "Proof-Carrying Editorial Toolchain", subtitle = "Zero-clipping 16:9 decks with APCA-verified dark contrast" }</span>
+<span class="k">:::</span>
+
+<span class="k">::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is a Compile Error, Never Silent Clipping" }</span>
+<span class="k">:::</span>
+
+<span class="k">::: slide matrix { template = grid-2x2, title = "Four Verified Backends" }</span>
+<span class="k">::: card-grid</span>
+<span class="k">::: card { role = blue, title = "Native Vector PDF" }</span>
+Subsetted OpenType fonts and exact vector Bezier diagrams.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = jade, title = "Editable PPTX" }</span>
+Pure-Rust DrawingML in exact 1/4 EMU coordinates for Slides import.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = iris, title = "Comment-Safe Docs" }</span>
+Sub-paragraph UTF-16 diffs preserve every reviewer thread.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = cyan, title = "HTML Diff Workbench" }</span>
+Per-hunk rich clipboard copy calibrated for enterprise Docs.
+<span class="k">:::</span>
+<span class="k">:::</span>
+<span class="k">:::</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check dark-exec-pitch.md
+frisket render dark-exec-pitch.md -o dark-exec-pitch.pptx
+frisket render dark-exec-pitch.md -o dark-exec-pitch.pdf</pre></div></div>
+</details>
+</article>
+</div>
+</div>
+
+</main>
+<footer class="end">
+<p class="name">On a hand press, the tympan holds the sheet in exact register and the frisket folds over it to keep margins clean and stray ink off the page.</p>
+<div class="row"><span class="grow">Tympan &amp; Frisket are open source under the MIT licence.</span><a href="https://github.com/tympan-dev/tympan">Tympan</a><a href="https://github.com/tympan-dev/frisket">Frisket</a><a href="gallery.html">Diagrams</a><a href="documents.html">Documents &amp; Decks</a><a href="assets/fonts/NOTICE.txt">Fonts</a><span>No analytics.</span></div>
+</footer>
+</div>
+</body>
+</html>

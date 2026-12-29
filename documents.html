@@ -48,8 +48,8 @@
 <div class="doc-src-grid"><div class="code"><header><span>rfc-pipeline.md</span></header><pre tabindex="0"><span class="k">+++</span>
 <span class="k">title </span>=<span class="s"> "Order Pipeline v2 Architecture RFC"</span>
 <span class="k">subtitle </span>=<span class="s"> "Cut p99 settlement latency from 3.9 s to 280 ms with zero lost reviewer comments"</span>
-<span class="k">kit </span>=<span class="s"> "editorial"</span>
-<span class="k">page </span>=<span class="s"> "letter"</span>
+<span class="k">kit </span>=<span class="s"> "executive"</span>
+<span class="k">page </span>=<span class="s"> "pageless"</span>
 <span class="k">kind </span>=<span class="s"> "rfc"</span>
 
 [meta]
@@ -60,8 +60,10 @@
 
 <span class="k"># Executive Summary {#summary}</span>
 
-This RFC replaces the legacy polling settlement worker with a bounded, event-driven ledger queue.
-See @sec:architecture and @fig:pipeline for the full flow and 40~ms edge ingest budget.
+This RFC replaces the legacy polling settlement worker with an event-driven pipeline linking
+[edge-gateway]{ service = blue }, [ledger-queue]{ service = iris }, and
+[append-ledger]{ service = jade }. See @sec:architecture and @fig:pipeline for the 40~ms edge
+ingest budget.
 
 <span class="k">::: callout { role = decision, title = "Architecture Decision" }</span>
 Rollout is reversible per tenant with zero schema-breaking changes and [Accepted]{ badge = jade }
@@ -75,23 +77,24 @@ Bézier paths in PDF (and 3x rasterized PNG in HTML and `.pptx`):
 
 <span class="k">::: figure pipeline { src = "figures/pipeline.toml", caption = "End-to-end event-driven order pipeline compiled in-process by Tympan 0.10.0" }</span>
 
-Every edge label, box margin, and contrast ratio is certified before Frisket writes a single byte.
-If a diagram fails a geometry check, Frisket surfaces the exact Tympan diagnostic under `F003`.
+Transient write faults route into [dead-letter-replay]{ service = orange }, while every committed
+batch emits a verifiable SHA-256 checkpoint into [digest-log]{ service = slate }. If a diagram
+fails a geometry check, Frisket surfaces the exact Tympan diagnostic under `F003`.
 
 <span class="k">## Latency &amp; Throughput Targets {#targets}</span>
 
-<span class="c">| Stage | Baseline p99 | Target p99 | Speedup | Status |</span>
-<span class="c">| --- | ---: | ---: | ---: | --- |</span>
-<span class="c">| Edge Ingest | 180~ms | 40~ms | 4.5x | [Verified]{ badge = jade } |</span>
-<span class="c">| Queue Dispatch | 620~ms | 55~ms | 11.3x | [Verified]{ badge = jade } |</span>
-<span class="c">| Ledger Commit | 3100~ms | 185~ms | 16.8x | [Canary]{ badge = blue } |</span>
-<span class="c">| End-to-End Total | 3900~ms | 280~ms | 13.9x | [On track]{ badge = jade } |</span>
+<span class="c">| Service | Stage | Baseline p99 | Target p99 | Speedup | Status |</span>
+<span class="c">| --- | --- | ---: | ---: | ---: | --- |</span>
+<span class="c">| [edge-gateway]{ service = blue } | Edge Ingest | 180~ms | 40~ms | 4.5x | [Verified]{ badge = jade } |</span>
+<span class="c">| [ledger-queue]{ service = iris } | Queue Dispatch | 620~ms | 55~ms | 11.3x | [Verified]{ badge = jade } |</span>
+<span class="c">| [append-ledger]{ service = jade } | Ledger Commit | 3100~ms | 185~ms | 16.8x | [Canary]{ badge = blue } |</span>
+<span class="c">| [digest-log]{ service = slate } | End-to-End Total | 3900~ms | 280~ms | 13.9x | [On track]{ badge = jade } |</span>
 
 <span class="k">## Rollout Checklist {#rollout}</span>
 
-- Enable shadow dual-write across US-East and EU-West partitions for 48 hours.
-- Verify cryptographic digest parity between legacy polling batches and append-log commits.
-- Promote primary traffic in 25% increments while monitoring dead-letter replay depth.</pre></div><div class="code"><header><span>figures/pipeline.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+- Enable shadow dual-write between [edge-gateway]{ service = blue } and [append-ledger]{ service = jade } across US-East and EU-West partitions for 48 hours.
+- Verify cryptographic digest parity in [digest-log]{ service = slate } before draining legacy polling batches.
+- Promote primary traffic in 25% increments while monitoring [dead-letter-replay]{ service = orange } queue depth.</pre></div><div class="code"><header><span>figures/pipeline.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
 title = <span class="s">"Order Settlement Pipeline"</span>
 subtitle = <span class="s">"Event-driven ledger replacing polling batch workers"</span>
 imports = [<span class="s">"editorial"</span>]

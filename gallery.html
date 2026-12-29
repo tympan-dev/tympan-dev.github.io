@@ -38,6 +38,8 @@
 <fieldset class="filters"><legend>Show</legend><label><input type="radio" name="kind" id="f-all" checked>All</label><label><input type="radio" name="kind" id="f-diagram">Diagrams</label><label><input type="radio" name="kind" id="f-sequence">Sequences</label><label><input type="radio" name="kind" id="f-timeline">Timelines</label><label><input type="radio" name="kind" id="f-chart">Charts</label></fieldset>
 <ul class="cards">
 <li class="card wide" data-kind="diagram" id="c-herbarium"><a href="#herbarium"><span class="pic flat"><img class="light" src="gallery/herbarium/herbarium.light.svg" alt="" width="883" height="655" loading="lazy"><img class="dark" src="gallery/herbarium/herbarium.dark.svg" alt="" width="883" height="655" loading="lazy"></span><span class="card-name">Herbarium processing pipeline</span> <span class="card-words">Surface v2 edges, slots card with row ports, parallelogram, copies, cloud backdrop, callout, legend card and dashed curve</span></a></li>
+<li class="card" data-kind="diagram" id="c-foundry"><a href="#foundry"><span class="pic flat"><img class="light" src="gallery/foundry/foundry.light.svg" alt="" width="834" height="622" loading="lazy"><img class="dark" src="gallery/foundry/foundry.dark.svg" alt="" width="834" height="622" loading="lazy"></span><span class="card-name">Botanical atlas publishing foundry</span> <span class="card-words">Arranged automatically by tympan arrange — browser frame, folded note, slots card, copies, cloud backdrop and certified curve</span></a></li>
+<li class="card" data-kind="diagram" id="c-signalbox"><a href="#signalbox"><span class="pic"><img class="light" src="gallery/signalbox/signalbox.light.svg" alt="" width="786" height="732" loading="lazy"><img class="dark" src="gallery/signalbox/signalbox.dark.svg" alt="" width="786" height="732" loading="lazy"></span><span class="card-name">Harbour line signal box &amp; interlocking</span> <span class="card-words">Multi-container grid arranged by tympan arrange from pure holds and edges — parallelogram, slots, dashed relays and cloud backdrop</span></a></li>
 <li class="card" data-kind="diagram" id="c-observatory"><a href="#observatory"><span class="pic flat"><img class="light" src="gallery/observatory/observatory.light.svg" alt="" width="870" height="495" loading="lazy"><img class="dark" src="gallery/observatory/observatory.dark.svg" alt="" width="870" height="495" loading="lazy"></span><span class="card-name">A night at the observatory</span> <span class="card-words">Containers, cylinders, a queue and a dashed way back</span></a></li>
 <li class="card" data-kind="diagram" id="c-orchard"><a href="#orchard"><span class="pic flat"><img class="light" src="gallery/orchard/orchard.light.svg" alt="" width="688" height="495" loading="lazy"><img class="dark" src="gallery/orchard/orchard.dark.svg" alt="" width="688" height="495" loading="lazy"></span><span class="card-name">A year in the orchard</span> <span class="card-words">A cycle, eight hues, lines that leave from the side you name</span></a></li>
 <li class="card" data-kind="diagram" id="c-waterworks"><a href="#waterworks"><span class="pic flat"><img class="light" src="gallery/waterworks/waterworks.light.svg" alt="" width="920" height="347" loading="lazy"><img class="dark" src="gallery/waterworks/waterworks.dark.svg" alt="" width="920" height="347" loading="lazy"></span><span class="card-name">How the spring reaches the village</span> <span class="card-words">Remarks and a footnote without a box, and a planned part in dashes</span></a></li>
@@ -187,6 +189,236 @@ color = <span class="s">"cyan"</span>
 label = <span class="s">"Archival storage"</span></pre></div></div>
 <div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render herbarium.toml -o herbarium.svg --themes light,dark
 tympan render herbarium.toml -o herbarium.png --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="foundry" aria-labelledby="foundry-name">
+<div class="inner">
+<header><div><h2 id="foundry-name" tabindex="-1">Botanical atlas publishing foundry</h2><p>Arranged automatically by tympan arrange — browser frame, folded note, slots card, copies, cloud backdrop and certified curve</p></div>
+<a class="close" href="#c-foundry">Close</a></header>
+<div class="shot"><a class="light" href="gallery/foundry/foundry.light.svg"><img src="gallery/foundry/foundry.light.svg" alt="An Editorial Desk browser frame and Spec Sheet folded note feed a Plate Compiler slots card, fanning right via a certified curve and direct route into replicated Folio Presses and a Plate Vault inside a Press Mirrors cloud backdrop." width="834" height="622" style="min-width:640px;--w:834px" loading="lazy"></a><a class="dark" href="gallery/foundry/foundry.dark.svg"><img src="gallery/foundry/foundry.dark.svg" alt="An Editorial Desk browser frame and Spec Sheet folded note feed a Plate Compiler slots card, fanning right via a certified curve and direct route into replicated Folio Presses and a Plate Vault inside a Press Mirrors cloud backdrop." width="834" height="622" style="min-width:640px;--w:834px" loading="lazy"></a></div>
+<p class="get">Download <span class="light"><a href="gallery/foundry/foundry.light.svg">SVG</a><a href="gallery/foundry/foundry.light.png">PNG</a></span><span class="dark"><a href="gallery/foundry/foundry.dark.svg">SVG</a><a href="gallery/foundry/foundry.dark.png">PNG</a></span></p>
+<div class="files"><div class="code"><header><span>foundry.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+areas = <span class="s">"""
+  desk        compiler  folio_press
+  spec_sheet  compiler  plate_vault
+"""</span>
+title = <span class="s">"Botanical Atlas Publishing Foundry"</span>
+subtitle = <span class="s">"Editorial pack shapes, slots, copies, and certified curves arranged by tympan arrange"</span>
+<span class="long">alt = <span class="s">"An Editorial Desk browser frame and Spec Sheet folded note feed a Plate Compiler slots card, fanning right via a certified curve and direct route into replicated Folio Presses and a Plate Vault inside a Press Mirrors cloud backdrop."</span></span>
+imports = [<span class="s">"editorial"</span>]
+flow = <span class="s">"right"</span>
+row_gap = <span class="n">56</span>
+edges = <span class="s">'''
+  desk -&gt; compiler.typeset: "manuscript"
+  spec_sheet -&gt; compiler.proof: "rules" [style = "dashed"]
+  compiler.color_check ~&gt; folio_press: "plates"
+  compiler.bind -&gt; plate_vault: "masters" [route = "direct"]
+  folio_press -- plate_vault
+'''</span>
+
+<span class="k">[box.desk]</span>
+label = <span class="s">"Editorial Desk"</span>
+note = <span class="s">"Herbarium portal"</span>
+shape = <span class="s">"browser-frame"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"card"</span>
+rank = <span class="s">"first"</span>
+
+<span class="k">[box.spec_sheet]</span>
+label = <span class="s">"Spec Sheet"</span>
+note = <span class="s">"Paper &amp; ink guide"</span>
+shape = <span class="s">"folded-note"</span>
+color = <span class="s">"orange"</span>
+surface = <span class="s">"tint"</span>
+rank = <span class="s">"first"</span>
+
+<span class="k">[box.compiler]</span>
+label = <span class="s">"Plate Compiler"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"card"</span>
+heading = <span class="s">"banner"</span>
+footer = <span class="s">"deterministic SVG &amp; PNG"</span>
+slots = <span class="s">'''
+  typeset: "Typeset folio" [meta = "pass 1"]
+  proof: "Check geometry" [meta = "proved", color = "jade", surface = "tint"]
+  color_check: "APCA contrast" [meta = "Lc &gt;= 80"]
+  bind: "Archive bundle" [meta = "sha256"]
+'''</span>
+
+<span class="k">[box.folio_press]</span>
+label = <span class="s">"Folio Press"</span>
+note = <span class="s">"Offset lithograph"</span>
+color = <span class="s">"cyan"</span>
+surface = <span class="s">"wash"</span>
+role = <span class="s">"primary"</span>
+copies = <span class="n">3</span>
+rank = <span class="s">"last"</span>
+
+<span class="k">[box.plate_vault]</span>
+label = <span class="s">"Plate Vault"</span>
+note = <span class="s">"Cold dark storage"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+surface = <span class="s">"card"</span>
+rank = <span class="s">"last"</span>
+
+<span class="k">[zone.press_mirrors]</span>
+over = [<span class="s">"folio_press"</span>, <span class="s">"plate_vault"</span>]
+shape = <span class="s">"cloud-backdrop"</span>
+use = <span class="s">"soft_zone"</span>
+color = <span class="s">"iris"</span>
+label = <span class="s">"Press Mirrors"</span>
+footer = <span class="s">"signed edition digests"</span>
+
+<span class="k">[callout.proof_note]</span>
+to = <span class="s">"compiler"</span>
+side = <span class="s">"s"</span>
+leader = <span class="n">true</span>
+label = <span class="s">"Refuses any geometric overlap"</span>
+
+<span class="k">[key]</span>
+title = <span class="s">"Foundry Roles"</span>
+surface = <span class="s">"card"</span>
+columns = <span class="n">2</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"blue"</span>
+label = <span class="s">"Authoring &amp; compilation"</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"orange"</span>
+label = <span class="s">"House style specification"</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"cyan"</span>
+role = <span class="s">"primary"</span>
+label = <span class="s">"Replicated print presses"</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"jade"</span>
+label = <span class="s">"Verified archival storage"</span></pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render foundry.toml -o foundry.svg --themes light,dark
+tympan render foundry.toml -o foundry.png --themes light,dark --scale 2</pre></div>
+</div>
+</article>
+<article class="view" id="signalbox" aria-labelledby="signalbox-name">
+<div class="inner">
+<header><div><h2 id="signalbox-name" tabindex="-1">Harbour line signal box &amp; interlocking</h2><p>Multi-container grid arranged by tympan arrange from pure holds and edges — parallelogram, slots, dashed relays and cloud backdrop</p></div>
+<a class="close" href="#c-signalbox">Close</a></header>
+<div class="shot"><a class="light" href="gallery/signalbox/signalbox.light.svg"><img src="gallery/signalbox/signalbox.light.svg" alt="Axle counter parallelogram feeding a multi-row Interlocking Frame slots card, routing cleanly right into Trackside Relays, a replicated Vital Watchdog, and an Event Recorder inside a Fail-Safe Verification cloud backdrop, with an anchored caption and legend." width="786" height="732" style="min-width:640px;--w:786px" loading="lazy"></a><a class="dark" href="gallery/signalbox/signalbox.dark.svg"><img src="gallery/signalbox/signalbox.dark.svg" alt="Axle counter parallelogram feeding a multi-row Interlocking Frame slots card, routing cleanly right into Trackside Relays, a replicated Vital Watchdog, and an Event Recorder inside a Fail-Safe Verification cloud backdrop, with an anchored caption and legend." width="786" height="732" style="min-width:640px;--w:786px" loading="lazy"></a></div>
+<p class="get">Download <span class="light"><a href="gallery/signalbox/signalbox.light.svg">SVG</a><a href="gallery/signalbox/signalbox.light.png">PNG</a></span><span class="dark"><a href="gallery/signalbox/signalbox.dark.svg">SVG</a><a href="gallery/signalbox/signalbox.dark.png">PNG</a></span></p>
+<div class="files"><div class="code"><header><span>signalbox.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+areas = <span class="s">"""
+  axle_counter  interlock  watchdog
+  axle_counter  interlock  recorder
+  axle_counter  interlock  relays
+"""</span>
+title = <span class="s">"Harbour Line Signal Box &amp; Interlocking"</span>
+subtitle = <span class="s">"Multi-container grid arranged automatically by tympan arrange"</span>
+<span class="long">alt = <span class="s">"Axle counter parallelogram feeding a multi-row Interlocking Frame slots card, routing cleanly right into Trackside Relays, a replicated Vital Watchdog, and an Event Recorder inside a Fail-Safe Verification cloud backdrop, with an anchored caption and legend."</span></span>
+imports = [<span class="s">"editorial"</span>]
+flow = <span class="s">"right"</span>
+row_gap = <span class="n">64</span>
+edges = <span class="s">'''
+  axle_counter -&gt; interlock.route_lock: "pulse"
+  interlock.points -&gt; relays: "switch"
+  interlock.route_lock ~&gt; watchdog: "verify"
+  interlock.audit -&gt; recorder: "audit" [route = "direct"]
+  watchdog -- recorder
+'''</span>
+
+<span class="k">[box.axle_counter]</span>
+label = <span class="s">"Axle Counter"</span>
+note = <span class="s">"Trackside induction"</span>
+shape = <span class="s">"parallelogram"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"tint"</span>
+rank = <span class="s">"first"</span>
+
+<span class="k">[box.interlock]</span>
+label = <span class="s">"Interlocking Frame"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"card"</span>
+heading = <span class="s">"banner"</span>
+footer = <span class="s">"vital cycle 50 ms"</span>
+slots = <span class="s">'''
+  route_lock: "Route lock" [meta = "active", color = "orange", surface = "tint"]
+  audit: "Event log" [meta = "vital"]
+  ---
+  points: "Point lock" [meta = "24V"]
+  ... 2 interlock checks
+'''</span>
+
+<span class="k">[box.relays]</span>
+label = <span class="s">"Trackside Relays"</span>
+border = <span class="s">"dashed"</span>
+surface = <span class="s">"wash"</span>
+rank = <span class="s">"last"</span>
+areas = <span class="s">"""
+  point_motor
+  lamp_driver
+"""</span>
+
+<span class="k">[box.point_motor]</span>
+label = <span class="s">"Point Motor"</span>
+note = <span class="s">"Locked throw"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.lamp_driver]</span>
+label = <span class="s">"Lamp Driver"</span>
+note = <span class="s">"Dual filament"</span>
+color = <span class="s">"jade"</span>
+
+<span class="k">[box.watchdog]</span>
+label = <span class="s">"Vital Watchdog"</span>
+note = <span class="s">"2-of-3 voter"</span>
+color = <span class="s">"cyan"</span>
+surface = <span class="s">"wash"</span>
+role = <span class="s">"primary"</span>
+copies = <span class="n">2</span>
+rank = <span class="s">"last"</span>
+
+<span class="k">[box.recorder]</span>
+label = <span class="s">"Event Recorder"</span>
+note = <span class="s">"Sealed black box"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"cyan"</span>
+surface = <span class="s">"card"</span>
+rank = <span class="s">"last"</span>
+
+<span class="k">[zone.failsafe]</span>
+over = [<span class="s">"watchdog"</span>, <span class="s">"recorder"</span>]
+shape = <span class="s">"cloud-backdrop"</span>
+use = <span class="s">"soft_zone"</span>
+color = <span class="s">"green"</span>
+label = <span class="s">"Fail-Safe Verification"</span>
+footer = <span class="s">"zero single-point faults"</span>
+
+<span class="k">[callout.cycle]</span>
+to = <span class="s">"axle_counter"</span>
+side = <span class="s">"s"</span>
+leader = <span class="n">true</span>
+label = <span class="s">"Deterministic 50 ms scan"</span>
+
+<span class="k">[key]</span>
+title = <span class="s">"Signal Box Domains"</span>
+surface = <span class="s">"card"</span>
+columns = <span class="n">2</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"blue"</span>
+label = <span class="s">"Vital control &amp; sensing"</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"jade"</span>
+label = <span class="s">"Trackside actuation"</span>
+
+<span class="k">[[key.entry]]</span>
+color = <span class="s">"cyan"</span>
+role = <span class="s">"primary"</span>
+label = <span class="s">"Independent safety verification"</span></pre></div></div>
+<div class="code"><header><span>Draw it</span></header><pre tabindex="0">tympan render signalbox.toml -o signalbox.svg --themes light,dark
+tympan render signalbox.toml -o signalbox.png --themes light,dark --scale 2</pre></div>
 </div>
 </article>
 <article class="view" id="observatory" aria-labelledby="observatory-name">

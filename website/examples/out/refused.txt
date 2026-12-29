@@ -1,14 +1,14 @@
-refused.toml: failed, 2 error(s), 0 warning(s), canvas 256 x 172
+refused.toml: failed, 2 error(s), 0 warning(s), canvas 256 x 173
 reading:
   row 1, left to right: Germination test room, Jar store
   Germination test room -> Jar store "sprouted", round above
   1 of 1 lines run right or down; 0 cross
 
 error G004 label-overflow at refused.toml:8:9
-  The label "Germination test room" of box 'room' is 42.46 units wider than the room reserved for it (81.46 x 29.19 against 39 x 36) and sticks out by 21.34 units on the left and 21.12 units on the right (set here: width = 65 on 'room').
-  fix: Set box.room.width from 65 to 108 (line 8): tried, ok
+  The label "Germination test room" of box 'room' is 48.46 units wider than the room reserved for it (81.46 x 29.19 against 33 x 36) and sticks out by 24.34 units on the left and 24.12 units on the right (set here: width = 65 on 'room').
+  fix: Set box.room.width from 65 to 114 (line 8): tried, ok
   fix: Remove box.room.width = 65 (line 8): tried, ok
 
 error G002 outside-parent at refused.toml:8:9
-  The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 9.34 units on the left and 9.12 units on the right (set here: width = 65 on 'room').
+  The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 9.84 units on the left and 9.62 units on the right (set here: width = 65 on 'room').
   follows from the G004 at line 8: fix that one

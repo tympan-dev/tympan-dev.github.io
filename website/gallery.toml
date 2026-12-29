@@ -14,6 +14,14 @@
 # Then: python3 scripts/showcase.py ../tympan
 
 [[figure]]
+id = "herbarium"
+name = "Herbarium processing pipeline"
+words = "Surface v2 edges, slots card with row ports, parallelogram, copies, cloud backdrop, callout, legend card and dashed curve"
+kind = "diagram"
+from = "gallery/showcase/herbarium.toml"
+wide = true
+
+[[figure]]
 id = "observatory"
 name = "A night at the observatory"
 words = "Containers, cylinders, a queue and a dashed way back"

@@ -4,7 +4,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <section class="hero">
 <p class="eyebrow">A diagram typesetter for agents</p>
 <h1>You state the arrangement. <em>Tympan sets the figure.</em></h1>
-<p class="lede">Tympan turns a small TOML file into an architecture diagram, a sequence diagram or a chart, with real typography, vivid colour and lines that land on pixels. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
+<p class="lede">Tympan turns a small TOML file into an architecture diagram, a sequence diagram or a chart, with real typography, vivid APCA-checked colour, composable shapes, backdrops, compartment cards, and certified curves. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
 <div class="cta">
 <pre class="install"><code>curl -fsSL https://tympan-dev.github.io/install.sh | sh</code></pre>
 <a class="button" href="https://github.com/tympan-dev/tympan">Source on GitHub <span aria-hidden="true">→</span></a>
@@ -13,9 +13,9 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 </section>
 
 <div class="plate">
-{{shot:gallery/observatory:observatory}}
+{{shot:gallery/herbarium:herbarium}}
 </div>
-<p class="plate-note"><span>A night at the observatory, as Tympan drew it</span><span><a href="gallery.html#observatory">its source</a></span></p>
+<p class="plate-note"><span>Herbarium processing pipeline — slots cards, parametric shapes, cloud backdrop, callout, framed legend and certified curves</span><span><a href="gallery.html#herbarium">its source</a></span></p>
 
 <section id="source">
 <div class="split source">
@@ -23,7 +23,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <p class="kicker">The source</p>
 <h2>Write the grid the way it looks.</h2>
 <p>A figure is boxes on a grid and edges between them. The <code>areas</code> block is the layout: each word is a cell, a word repeated spans, a dot is empty.</p>
-<p>A box with its own <code>areas</code> becomes a container, and its children are ordinary boxes. Edges are a list, routed in the order you wrote them.</p>
+<p>A box with its own <code>areas</code> becomes a container, <code>slots</code> turns a card into addressable compartments, and <code>imports</code> loads hermetic packs of parametric shapes and presets. Write <code>edges</code> one per line — orthogonal, curved (<code>~&gt;</code>), direct, or quiet ties.</p>
 <p>You never type a coordinate unless you want to. When you do want to, gaps, sizes, ports, waypoints and offsets are all yours to set, and all still checked.</p>
 </div>
 <div class="code">
@@ -43,7 +43,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <ol class="steps">
 <li><span class="num">01</span><h3>Measure</h3><p>Every label is shaped with the kit’s own font files. No system fonts, no estimated widths.</p></li>
 <li><span class="num">02</span><h3>Size</h3><p>Columns and rows fit their content. Gaps grow to hold the labels that cross them.</p></li>
-<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, or around in a lane you name. Labels sit beside the line, never on it.</p></li>
+<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, curve smoothly via certified Béziers, or run around in a lane you name. Labels sit beside the line, never on it.</p></li>
 <li><span class="num">04</span><h3>Check</h3><p>Every box, label and line is tested against the others. Overlap, clipping and misfit are errors.</p></li>
 <li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text (or selectable embedded WOFF2), or PNG snapped to the pixel grid of the size you asked for.</p></li>
 </ol>
@@ -96,7 +96,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <div class="split">
 <div>
 <p>The checker sees only rectangles and integers. Text is rounded up and room is rounded down, so a rounding error can cost a false alarm and never a false pass.</p>
-<p>It is a small piece of Rust with no dependencies, proved in Lean against the code that ships: if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
+<p>It is a small piece of Rust with no dependencies, proved in Lean 4 against the code that ships (46 claims across boxes, labels, orthogonal routes, Bézier curves and parametric shape envelopes, backed by Alloy 6 and TLA+ bounded specs): if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
 </div>
 <ul class="agents">
 <li><b>one command</b><span>A file in, a figure and a JSON report out. No server, no browser, no network.</span></li>
@@ -107,7 +107,7 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 </div>
 <div class="facts">
 <div><strong>1/1024</strong><p>of a unit is the grain of all geometry. Halves and quarters are exact.</p></div>
-<div><strong>0</strong><p>dependencies in the kernel, and no floating point.</p></div>
-<div><strong>2</strong><p>themes in one kit, light and dark, with plain boxes as considered as the symbols.</p></div>
+<div><strong>46</strong><p>Lean 4 kernel claims proved with 0 dependencies, 0 floats, and 0 custom axioms — plus Alloy 6 and TLA+ specs.</p></div>
+<div><strong>2</strong><p>themes in one kit, light and dark, APCA-checked on every text, border and route.</p></div>
 </div>
 </section>

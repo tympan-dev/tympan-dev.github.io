@@ -31,7 +31,7 @@
 <section class="hero">
 <p class="eyebrow">A diagram typesetter for agents</p>
 <h1>You state the arrangement. <em>Tympan sets the figure.</em></h1>
-<p class="lede">Tympan turns a small TOML file into an architecture diagram, a sequence diagram or a chart, with real typography, vivid colour and lines that land on pixels. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
+<p class="lede">Tympan turns a small TOML file into an architecture diagram, a sequence diagram or a chart, with real typography, vivid APCA-checked colour, composable shapes, backdrops, compartment cards, and certified curves. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
 <div class="cta">
 <pre class="install"><code>curl -fsSL https://tympan-dev.github.io/install.sh | sh</code></pre>
 <a class="button" href="https://github.com/tympan-dev/tympan">Source on GitHub <span aria-hidden="true">→</span></a>
@@ -40,9 +40,9 @@
 </section>
 
 <div class="plate">
-<div class="shot"><a class="light" href="gallery/observatory/observatory.light.svg"><img src="gallery/observatory/observatory.light.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="776" height="536" style="min-width:640px;--w:776px" loading="lazy"></a><a class="dark" href="gallery/observatory/observatory.dark.svg"><img src="gallery/observatory/observatory.dark.svg" alt="Astronomers ask for targets, which wait in a queue. The scheduler picks one the sky allows and points the telescope; the camera&#x27;s frames are stored, calibrated and measured into a catalogue the astronomers read. A clouded frame goes back to the scheduler for another try." width="776" height="536" style="min-width:640px;--w:776px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="gallery/herbarium/herbarium.light.svg"><img src="gallery/herbarium/herbarium.light.svg" alt="Specimen intake parallelogram feeding a 4-stage Curator Engine slots card, fanning out via dashed curve and direct connectors into Primary Vault (replicated) and Cold Archive enclosed in an Archive Fabric cloud backdrop, with an anchored caption and a framed Legend card." width="883" height="655" style="min-width:640px;--w:883px" loading="lazy"></a><a class="dark" href="gallery/herbarium/herbarium.dark.svg"><img src="gallery/herbarium/herbarium.dark.svg" alt="Specimen intake parallelogram feeding a 4-stage Curator Engine slots card, fanning out via dashed curve and direct connectors into Primary Vault (replicated) and Cold Archive enclosed in an Archive Fabric cloud backdrop, with an anchored caption and a framed Legend card." width="883" height="655" style="min-width:640px;--w:883px" loading="lazy"></a></div>
 </div>
-<p class="plate-note"><span>A night at the observatory, as Tympan drew it</span><span><a href="gallery.html#observatory">its source</a></span></p>
+<p class="plate-note"><span>Herbarium processing pipeline — slots cards, parametric shapes, cloud backdrop, callout, framed legend and certified curves</span><span><a href="gallery.html#herbarium">its source</a></span></p>
 
 <section id="source">
 <div class="split source">
@@ -50,7 +50,7 @@
 <p class="kicker">The source</p>
 <h2>Write the grid the way it looks.</h2>
 <p>A figure is boxes on a grid and edges between them. The <code>areas</code> block is the layout: each word is a cell, a word repeated spans, a dot is empty.</p>
-<p>A box with its own <code>areas</code> becomes a container, and its children are ordinary boxes. Edges are a list, routed in the order you wrote them.</p>
+<p>A box with its own <code>areas</code> becomes a container, <code>slots</code> turns a card into addressable compartments, and <code>imports</code> loads hermetic packs of parametric shapes and presets. Write <code>edges</code> one per line — orthogonal, curved (<code>~&gt;</code>), direct, or quiet ties.</p>
 <p>You never type a coordinate unless you want to. When you do want to, gaps, sizes, ports, waypoints and offsets are all yours to set, and all still checked.</p>
 </div>
 <div class="code">
@@ -82,7 +82,7 @@ color = <span class="s">"orange"</span>
 lane = <span class="s">"below"</span></pre>
 </div>
 <div class="drawn">
-<div class="shot"><a class="light" href="examples/out/readings.light.svg"><img src="examples/out/readings.light.svg" alt="Readings are validated and archived; bad ones go back." width="399" height="145" style="--w:399px" loading="lazy"></a><a class="dark" href="examples/out/readings.dark.svg"><img src="examples/out/readings.dark.svg" alt="Readings are validated and archived; bad ones go back." width="399" height="145" style="--w:399px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="examples/out/readings.light.svg"><img src="examples/out/readings.light.svg" alt="Readings are validated and archived; bad ones go back." width="457" height="145" style="--w:457px" loading="lazy"></a><a class="dark" href="examples/out/readings.dark.svg"><img src="examples/out/readings.dark.svg" alt="Readings are validated and archived; bad ones go back." width="457" height="145" style="--w:457px" loading="lazy"></a></div>
 <p class="plate-note"><span>What the file draws</span></p>
 </div>
 </div>
@@ -94,7 +94,7 @@ lane = <span class="s">"below"</span></pre>
 <ol class="steps">
 <li><span class="num">01</span><h3>Measure</h3><p>Every label is shaped with the kit’s own font files. No system fonts, no estimated widths.</p></li>
 <li><span class="num">02</span><h3>Size</h3><p>Columns and rows fit their content. Gaps grow to hold the labels that cross them.</p></li>
-<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, or around in a lane you name. Labels sit beside the line, never on it.</p></li>
+<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, curve smoothly via certified Béziers, or run around in a lane you name. Labels sit beside the line, never on it.</p></li>
 <li><span class="num">04</span><h3>Check</h3><p>Every box, label and line is tested against the others. Overlap, clipping and misfit are errors.</p></li>
 <li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text (or selectable embedded WOFF2), or PNG snapped to the pixel grid of the size you asked for.</p></li>
 </ol>
@@ -111,28 +111,28 @@ lane = <span class="s">"below"</span></pre>
 </div>
 <div class="stack">
 <div class="case">
-<div class="shot"><a class="light" href="examples/out/refused-drawn.light.svg"><img src="examples/out/refused-drawn.light.svg" alt="A germination room passes seed on to the jar store." width="256" height="172" style="--w:256px" loading="lazy"></a><a class="dark" href="examples/out/refused-drawn.dark.svg"><img src="examples/out/refused-drawn.dark.svg" alt="A germination room passes seed on to the jar store." width="256" height="172" style="--w:256px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="examples/out/refused-drawn.light.svg"><img src="examples/out/refused-drawn.light.svg" alt="A germination room passes seed on to the jar store." width="256" height="173" style="--w:256px" loading="lazy"></a><a class="dark" href="examples/out/refused-drawn.dark.svg"><img src="examples/out/refused-drawn.dark.svg" alt="A germination room passes seed on to the jar store." width="256" height="173" style="--w:256px" loading="lazy"></a></div>
 <footer><span class="tag bad">refused</span><span>drawn here with its findings allowed, to show what was caught</span></footer>
 </div>
 <div class="code">
 <header><span>tympan check refused.toml --format text</span></header>
-<pre class="report">refused.toml: failed, 2 error(s), 0 warning(s), canvas 256 x 172
+<pre class="report">refused.toml: failed, 2 error(s), 0 warning(s), canvas 256 x 173
 reading:
   row 1, left to right: Germination test room, Jar store
   Germination test room -&gt; Jar store "sprouted", round above
   1 of 1 lines run right or down; 0 cross
 
 <span class="x">error G004 label-overflow</span> at refused.toml:8:9
-  The label "Germination test room" of box 'room' is 42.46 units wider than the room reserved for it (81.46 x 29.19 against 39 x 36) and sticks out by 21.34 units on the left and 21.12 units on the right (set here: width = 65 on 'room').
-  fix: Set box.room.width from 65 to 108 (line 8): tried, ok
+  The label "Germination test room" of box 'room' is 48.46 units wider than the room reserved for it (81.46 x 29.19 against 33 x 36) and sticks out by 24.34 units on the left and 24.12 units on the right (set here: width = 65 on 'room').
+  fix: Set box.room.width from 65 to 114 (line 8): tried, ok
   fix: Remove box.room.width = 65 (line 8): tried, ok
 
 <span class="x">error G002 outside-parent</span> at refused.toml:8:9
-  The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 9.34 units on the left and 9.12 units on the right (set here: width = 65 on 'room').
+  The label "Germination test room" of box 'room' reaches onto or past the border of its enclosing box 'room' by 9.84 units on the left and 9.62 units on the right (set here: width = 65 on 'room').
   follows from the G004 at line 8: fix that one</pre>
 </div>
 <div class="case">
-<div class="shot"><a class="light" href="examples/out/fixed.light.svg"><img src="examples/out/fixed.light.svg" alt="A germination room passes seed on to the jar store." width="319" height="137" style="--w:319px" loading="lazy"></a><a class="dark" href="examples/out/fixed.dark.svg"><img src="examples/out/fixed.dark.svg" alt="A germination room passes seed on to the jar store." width="319" height="137" style="--w:319px" loading="lazy"></a></div>
+<div class="shot"><a class="light" href="examples/out/fixed.light.svg"><img src="examples/out/fixed.light.svg" alt="A germination room passes seed on to the jar store." width="343" height="139" style="--w:343px" loading="lazy"></a><a class="dark" href="examples/out/fixed.dark.svg"><img src="examples/out/fixed.dark.svg" alt="A germination room passes seed on to the jar store." width="343" height="139" style="--w:343px" loading="lazy"></a></div>
 <footer><span class="tag ok">ok</span><span>the same figure after the first fix the report offers</span></footer>
 </div>
 </div>
@@ -160,7 +160,7 @@ reading:
 <div class="split">
 <div>
 <p>The checker sees only rectangles and integers. Text is rounded up and room is rounded down, so a rounding error can cost a false alarm and never a false pass.</p>
-<p>It is a small piece of Rust with no dependencies, proved in Lean against the code that ships: if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
+<p>It is a small piece of Rust with no dependencies, proved in Lean 4 against the code that ships (46 claims across boxes, labels, orthogonal routes, Bézier curves and parametric shape envelopes, backed by Alloy 6 and TLA+ bounded specs): if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
 </div>
 <ul class="agents">
 <li><b>one command</b><span>A file in, a figure and a JSON report out. No server, no browser, no network.</span></li>
@@ -171,8 +171,8 @@ reading:
 </div>
 <div class="facts">
 <div><strong>1/1024</strong><p>of a unit is the grain of all geometry. Halves and quarters are exact.</p></div>
-<div><strong>0</strong><p>dependencies in the kernel, and no floating point.</p></div>
-<div><strong>2</strong><p>themes in one kit, light and dark, with plain boxes as considered as the symbols.</p></div>
+<div><strong>46</strong><p>Lean 4 kernel claims proved with 0 dependencies, 0 floats, and 0 custom axioms — plus Alloy 6 and TLA+ specs.</p></div>
+<div><strong>2</strong><p>themes in one kit, light and dark, APCA-checked on every text, border and route.</p></div>
 </div>
 </section>
 

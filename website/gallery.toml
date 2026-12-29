@@ -14,6 +14,13 @@
 # Then: python3 scripts/showcase.py ../tympan
 
 [[figure]]
+id = "toolchain"
+name = "Tympan + Frisket publishing press"
+words = "The full toolchain — Tympan 0.10 (53 Lean 4 claims) and Frisket 0.6 (26 Lean 4 claims) sharing one integer unit law, nine-slice scallop cloud, slots footers and framed legend"
+kind = "diagram"
+wide = true
+
+[[figure]]
 id = "herbarium"
 name = "Herbarium processing pipeline"
 words = "Surface v2 edges, slots card with row ports, parallelogram, copies, cloud backdrop, callout, legend card and dashed curve"

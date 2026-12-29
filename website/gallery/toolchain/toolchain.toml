@@ -1,0 +1,115 @@
+[figure]
+title = "Tympan + Frisket Publishing Press"
+subtitle = "Formally verified diagrams, documents, and 16:9 slide decks sharing one integer unit law"
+alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.10.0 (53 Lean 4 kernel claims) and Frisket 0.6.0 (26 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides inside a certified Verified Outputs cloud backdrop."
+imports = ["editorial"]
+target = "wide"
+flow = "right"
+row_gap = 48
+areas = """
+  toml_src  tympan   pdf_out
+  md_src    frisket  pptx_out
+  .         frisket  gdocs_out
+"""
+edges = '''
+  toml_src -> tympan.layout: "grid"
+  tympan -> frisket: "checked Drawing" [color = "iris"]
+  md_src -> frisket.parse: "prose & slides"
+  frisket.pages ~> pdf_out: "vector PDF" [color = "blue"]
+  frisket.slides -> pptx_out: "1/4 EMU" [route = "direct", color = "cyan"]
+  frisket.diff ~> gdocs_out: "UTF-16 patch" [color = "jade"]
+'''
+
+[box.toml_src]
+label = "Figure TOML"
+note = "areas, edges, slots"
+shape = "folded-note"
+color = "iris"
+surface = "card"
+
+[box.md_src]
+label = "Strict Markdown"
+note = "prose, math, decks"
+shape = "browser-frame"
+color = "blue"
+surface = "card"
+
+[box.tympan]
+label = "Tympan 0.10"
+color = "iris"
+surface = "card"
+heading = "banner"
+footer = "53 Lean 4 claims · 0 panics"
+slots = '''
+  layout: "Arrange & VPSC" [meta = "1/1024 u"]
+  drawing: "Checked Drawing" [meta = "G001–G019", color = "blue", surface = "tint"]
+'''
+
+[box.frisket]
+label = "Frisket 0.6"
+color = "blue"
+surface = "card"
+heading = "banner"
+footer = "26 Lean 4 claims · 0 panics"
+slots = '''
+  parse: "LL(2) EBNF" [meta = "total"]
+  embed: "Vector Tympan" [meta = "in-process", color = "blue", surface = "tint"]
+  pages: "Knuth–Plass PDF" [meta = "1 & 2 col"]
+  slides: "Swiss 16:9 Grid" [meta = "8 templates"]
+  diff: "Comment-safe AST" [meta = "C001–C003", color = "jade", surface = "tint"]
+'''
+
+[box.pdf_out]
+label = "Vector PDF & SVG"
+note = "print-ready & 2-col"
+color = "blue"
+surface = "wash"
+role = "primary"
+
+[box.pptx_out]
+label = "Editable PPTX"
+note = "pure-Rust DrawingML"
+color = "cyan"
+surface = "card"
+copies = 2
+
+[box.gdocs_out]
+label = "Docs & Slides"
+note = "Workbench & Apps Script"
+color = "jade"
+surface = "card"
+
+[zone.outputs]
+over = ["pdf_out", "pptx_out", "gdocs_out"]
+shape = "cloud-backdrop"
+use = "soft_zone"
+color = "iris"
+label = "Verified Outputs"
+footer = "1 in = 3,657,600 sub = 4 EMU"
+
+[callout.unit_law]
+to = "frisket"
+side = "s"
+leader = true
+label = "Zero silent clipping or overlap"
+
+[key]
+title = "Press Roles"
+surface = "card"
+columns = 2
+
+[[key.entry]]
+color = "iris"
+label = "Tympan diagram kernel"
+
+[[key.entry]]
+color = "blue"
+label = "Frisket document & deck engine"
+
+[[key.entry]]
+color = "cyan"
+label = "Pure-Rust 16:9 PPTX"
+
+[[key.entry]]
+color = "jade"
+label = "Comment-safe live sync"

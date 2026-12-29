@@ -1,0 +1,77 @@
+# Frisket documents & 16:9 slide decks gallery (`documents.html`).
+
+[[item]]
+id = "rfc-pipeline"
+name = "Order Pipeline v2 — Architecture RFC"
+words = "Strict Semantic Markdown with a live in-process Tympan 0.10 vector figure, callout badge, latency table, and editorial Source Serif 4 typography."
+kind = "document"
+badge = "2-page PDF · HTML Workbench · Typst"
+preview_height = 540
+downloads = [
+  { label = "PDF (vector Tympan)", ext = "pdf" },
+  { label = "HTML Workbench", ext = "html" },
+  { label = "Typst (.typ)", ext = "typ" },
+]
+files = ["rfc-pipeline.md", "figures/pipeline.toml"]
+commands = [
+  "frisket check rfc-pipeline.md",
+  "frisket render rfc-pipeline.md -o rfc-pipeline.pdf",
+  "frisket render rfc-pipeline.md -o rfc-pipeline.html",
+]
+
+[[item]]
+id = "academic-brief"
+name = "Exact Integer Calculi — 2-Column Paper"
+words = "Two-column academic PDF flow (linearizing cleanly to 1-column HTML), numbered equation @eq:badness, [cite] bibliography, and optical hanging punctuation."
+kind = "document"
+badge = "2-col PDF · Math & Citations · Typst"
+preview_height = 540
+downloads = [
+  { label = "2-Column PDF", ext = "pdf" },
+  { label = "HTML Preview", ext = "html" },
+  { label = "Typst (.typ)", ext = "typ" },
+]
+files = ["academic-brief.md"]
+commands = [
+  "frisket check academic-brief.md",
+  "frisket render academic-brief.md -o academic-brief.pdf",
+  "frisket render academic-brief.md -o academic-brief.typ",
+]
+
+[[item]]
+id = "architecture-review"
+name = "Order Pipeline v2 — 16:9 Slide Deck"
+words = "Swiss 16:9 presentation with title cover, Müller-Brockmann harmonized three-card grid, table slide, speaker notes, checked 16:9 PDF, and pure-Rust editable .pptx."
+kind = "deck"
+badge = "16:9 Light Deck · Editable PPTX · PDF"
+preview_height = 500
+downloads = [
+  { label = "Editable PPTX", ext = "pptx" },
+  { label = "16:9 Vector PDF", ext = "pdf" },
+  { label = "HTML Slides", ext = "html" },
+]
+files = ["architecture-review.md"]
+commands = [
+  "frisket check architecture-review.md",
+  "frisket render architecture-review.md -o architecture-review.pptx",
+  "frisket render architecture-review.md -o architecture-review.pdf",
+]
+
+[[item]]
+id = "dark-exec-pitch"
+name = "Proof-Carrying Toolchain — Dark 16:9 Deck"
+words = "APCA-verified dark-mode 16:9 executive deck with title, bold statement, and 2×2 card grid templates — compiled to PDF, HTML, and pure-Rust DrawingML .pptx."
+kind = "deck"
+badge = "16:9 Dark Deck · Editable PPTX · PDF"
+preview_height = 500
+downloads = [
+  { label = "Editable PPTX", ext = "pptx" },
+  { label = "16:9 Vector PDF", ext = "pdf" },
+  { label = "HTML Slides", ext = "html" },
+]
+files = ["dark-exec-pitch.md"]
+commands = [
+  "frisket check dark-exec-pitch.md",
+  "frisket render dark-exec-pitch.md -o dark-exec-pitch.pptx",
+  "frisket render dark-exec-pitch.md -o dark-exec-pitch.pdf",
+]

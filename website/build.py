@@ -19,9 +19,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "website"
 PUBLIC = ROOT / "public"
 SITE = "https://tympan-dev.github.io"
+ORG = "https://github.com/tympan-dev/"
 REPO = "https://github.com/tympan-dev/tympan"
+FRISKET_REPO = "https://github.com/tympan-dev/frisket"
 HTML_BUDGET = 100_000   # bytes a page
-GALLERY_BUDGET = 280_000   # the gallery holds every figure's files
+DOCUMENTS_BUDGET = 160_000
+GALLERY_BUDGET = 300_000   # the gallery holds every figure's files
 
 
 def read_page(path):
@@ -189,15 +192,88 @@ def text_hl(text):
     return re.sub(r"^(error \S+ \S+)", r'<span class="x">\1</span>', text, flags=re.M)
 
 
+def md_hl(text):
+    """Lightweight syntax highlighting for Frisket Strict Semantic Markdown."""
+    lines = []
+    in_front = False
+    for line in text.strip("\n").splitlines():
+        esc = html.escape(line, quote=False)
+        if line.strip() == "+++":
+            in_front = not in_front
+            lines.append(f'<span class="k">{esc}</span>')
+        elif in_front and "=" in line and not line.lstrip().startswith("#"):
+            k, _, v = line.partition("=")
+            lines.append(f'<span class="k">{html.escape(k, quote=False)}</span>=<span class="s">{html.escape(v, quote=False)}</span>')
+        elif line.startswith("#") or line.startswith(":::") or line.startswith("$$"):
+            lines.append(f'<span class="k">{esc}</span>')
+        elif line.startswith("|"):
+            lines.append(f'<span class="c">{esc}</span>')
+        else:
+            lines.append(esc)
+    return "\n".join(lines)
+
+
+def doc_items():
+    path = SRC / "docs_gallery.toml"
+    return tomllib.loads(path.read_text())["item"] if path.is_file() else []
+
+
+def doc_card(item):
+    did = item["id"]
+    h = item.get("preview_height", 520)
+    links = "".join(
+        f'<a class="doc-dl" href="docs/{did}/{did}.{dl["ext"]}">{html.escape(dl["label"])}</a>'
+        for dl in item["downloads"]
+    )
+    src_panels = "".join(
+        code(
+            f,
+            toml_hl(text) if f.endswith(".toml") else md_hl(text),
+        )
+        for f in item["files"]
+        for text in [(SRC / "docs_gallery" / did / f).read_text()]
+    )
+    cmds = code("Compile it", html.escape("\n".join(item["commands"]), quote=False))
+    return f"""<article class="doc-card" data-doc-kind="{item["kind"]}" id="{did}">
+<header class="doc-head">
+<div><p class="doc-badge">{html.escape(item["badge"])}</p><h2>{html.escape(item["name"])}</h2><p>{html.escape(item["words"])}</p></div>
+<div class="doc-actions">{links}</div>
+</header>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/{did}/{did}.html" title="{html.escape(item["name"], quote=True)}" style="height:{h}px" loading="lazy"></iframe></div>
+<details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
+<div class="doc-src-grid">{src_panels}{cmds}</div>
+</details>
+</article>"""
+
+
+def docs_gallery():
+    items = doc_items()
+    kinds = "".join(
+        f'<label><input type="radio" name="doc-kind" id="df-{key}"{" checked" if key == "all" else ""}>{text}</label>'
+        for key, text in (("all", "All"), ("document", "Documents"), ("deck", "16:9 Slide Decks"))
+    )
+    cards = "\n".join(map(doc_card, items))
+    return f"""<div class="index">
+<fieldset class="filters"><legend>Show</legend>{kinds}</fieldset>
+<div class="doc-cards">
+{cards}
+</div>
+</div>"""
+
+
 def expand(body):
     def sub(m):
         kind, _, arg = m.group(1).partition(":")
         if kind == "gallery":
             return gallery()
+        if kind == "docs_gallery":
+            return docs_gallery()
         if kind == "shot":
             return shot(*arg.split(":"))
         if kind == "toml":
             return toml_hl((SRC / arg).read_text())
+        if kind == "md":
+            return md_hl((SRC / arg).read_text())
         if kind == "text":
             return text_hl((SRC / arg).read_text())
         if kind == "pixels":
@@ -245,16 +321,16 @@ def layout(name, meta, body):
 <body>
 <div class="wrap">
 <header class="top">
-<a class="brand" href="index.html" aria-label="Tympan, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
-<nav aria-label="Sections"><a class="figures" href="gallery.html">Gallery</a><a href="index.html#source">Source</a><a href="index.html#how">How it works</a><a href="index.html#check">The check</a><a href="index.html#pixel">Pixels</a><a class="gh" href="{REPO}">GitHub ↗</a></nav>
+<a class="brand" href="index.html" aria-label="Tympan &amp; Frisket, home"><img class="light" src="assets/brand/tympan-logo.svg" alt="Tympan" width="141" height="34"><img class="dark" src="assets/brand/tympan-logo-dark.svg" alt="Tympan" width="141" height="34"></a>
+<nav aria-label="Sections"><a class="figures" href="gallery.html">Diagrams</a><a class="figures" href="documents.html">Documents &amp; Decks</a><a href="index.html#toolchain">Toolchain</a><a href="index.html#check">The check</a><a href="index.html#kernel">Kernels</a><a class="gh" href="{ORG}">GitHub ↗</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark">{SUN}{MOON}</button>
 </header>
 <main>
 {expand(body)}
 </main>
 <footer class="end">
-<p class="name">A tympan is the frame on a hand press that holds the sheet exactly in place for the impression.</p>
-<div class="row"><span class="grow">Tympan is open source under the MIT licence.</span><a href="{REPO}">Source</a><a href="{REPO}/tree/main/docs/rfcs">Design</a><a href="{REPO}/milestones">Milestones</a><a href="assets/fonts/NOTICE.txt">Fonts</a><span>No analytics.</span></div>
+<p class="name">On a hand press, the tympan holds the sheet in exact register and the frisket folds over it to keep margins clean and stray ink off the page.</p>
+<div class="row"><span class="grow">Tympan &amp; Frisket are open source under the MIT licence.</span><a href="{REPO}">Tympan</a><a href="{FRISKET_REPO}">Frisket</a><a href="gallery.html">Diagrams</a><a href="documents.html">Documents &amp; Decks</a><a href="assets/fonts/NOTICE.txt">Fonts</a><span>No analytics.</span></div>
 </footer>
 </div>
 </body>
@@ -276,6 +352,13 @@ def build(out):
         (out / "gallery" / figure["id"]).mkdir(parents=True)
         for file in outputs(figure):
             shutil.copy(SRC / "gallery" / figure["id"] / file, out / "gallery" / figure["id"] / file)
+    for item in doc_items():
+        did = item["id"]
+        (out / "docs" / did).mkdir(parents=True)
+        for ext in ("html", "pdf", "pptx", "typ"):
+            src_f = SRC / "docs_gallery" / did / f"{did}.{ext}"
+            if src_f.is_file():
+                shutil.copy(src_f, out / "docs" / did / f"{did}.{ext}")
     shutil.copytree(SRC / "examples" / "out", out / "examples" / "out", ignore=shutil.ignore_patterns("*.txt"))
     for page in sorted((SRC / "pages").glob("*.html")):
         meta, body = read_page(page)
@@ -289,7 +372,7 @@ def check(out):
     faults = []
     for page in sorted(out.glob("*.html")):
         text = page.read_text()
-        budget = GALLERY_BUDGET if page.name == "gallery.html" else HTML_BUDGET
+        budget = GALLERY_BUDGET if page.name == "gallery.html" else (DOCUMENTS_BUDGET if page.name == "documents.html" else HTML_BUDGET)
         if len(text.encode()) > budget:
             faults.append(f"{page.name}: {len(text.encode())} bytes is over the {budget} budget")
         if len(re.findall(r"<h1[ >]", text)) != 1:

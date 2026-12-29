@@ -1,0 +1,47 @@
+[figure]
+title = "Order Settlement Pipeline"
+subtitle = "Event-driven ledger replacing polling batch workers"
+imports = ["editorial"]
+flow = "right"
+areas = """
+  gateway  queue   ledger
+  .        retry   audit
+"""
+edges = '''
+  gateway -> queue: "signed order" [color = "blue"]
+  queue -> ledger: "commit batch" [color = "jade"]
+  queue ~> retry: "transient err" [color = "orange"]
+  ledger -- audit [quiet = true]
+'''
+
+[box.gateway]
+label = "Edge Gateway"
+note = "40 ms p99"
+color = "blue"
+surface = "card"
+
+[box.queue]
+label = "Ledger Queue"
+note = "bounded backpressure"
+color = "iris"
+surface = "tint"
+
+[box.ledger]
+label = "Append Ledger"
+note = "185 ms p99"
+shape = "cylinder"
+color = "jade"
+surface = "card"
+role = "primary"
+
+[box.retry]
+label = "Dead-Letter Replay"
+note = "idempotent"
+color = "orange"
+surface = "wash"
+
+[box.audit]
+label = "Digest Log"
+note = "sha256"
+color = "cyan"
+surface = "card"

@@ -1,30 +1,58 @@
-title: Tympan: a diagram typesetter for agents
-description: You write a small TOML file. Tympan measures the text, routes the lines, checks the finished geometry and draws diagrams, sequences and charts as crisp SVG and PNG.
+title: Tympan & Frisket: formally verified typesetting for agents
+description: One press for agents: Tympan sets diagrams, sequences, timelines, and charts; companion Frisket sets checked documents, 2-column papers, and Swiss 16:9 slide decks with native vector Tympan figures.
 
 <section class="hero">
-<p class="eyebrow">A diagram typesetter for agents</p>
-<h1>You state the arrangement. <em>Tympan sets the figure.</em></h1>
-<p class="lede">Tympan turns a small TOML file into an architecture diagram, a sequence diagram or a chart, with real typography, vivid APCA-checked colour, composable shapes, backdrops, compartment cards, and certified curves. It measures every label, checks the finished geometry, and tells your agent exactly what does not fit.</p>
+<p class="eyebrow">A formally verified publishing toolchain for agents</p>
+<h1>One press. <em>Diagrams, documents, and decks.</em></h1>
+<p class="lede">Write clean, git-diffable text and let two Lean-4 verified companions set the page. <strong>Tympan</strong> turns small TOML files into architecture diagrams, sequences, timelines, and charts; <strong>Frisket</strong> turns Strict Semantic Markdown into checked vector PDFs, 2-column papers, pure-Rust 16:9 <code>.pptx</code> slide decks, and comment-safe Google Docs &amp; Slides — with native in-process Tympan figures.</p>
 <div class="cta">
 <pre class="install"><code>curl -fsSL https://tympan-dev.github.io/install.sh | sh</code></pre>
-<a class="button" href="https://github.com/tympan-dev/tympan">Source on GitHub <span aria-hidden="true">→</span></a>
-<p class="early">Linux x86_64, one static binary, no root. The <a href="install.sh">script</a> checks the download’s SHA-256 before it installs.</p>
+<a class="button" href="gallery.html">Diagrams gallery <span aria-hidden="true">→</span></a>
+<a class="button ghost" href="documents.html">Documents &amp; Decks <span aria-hidden="true">→</span></a>
+<p class="early">Tympan 0.10.0 ships as one static Linux x86_64 binary (<a href="install.sh">SHA-256 verified installer</a>); Frisket 0.6.0 ships on <a href="https://github.com/tympan-dev/frisket/releases">GitHub Releases</a>.</p>
 </div>
 </section>
 
 <div class="plate">
-{{shot:gallery/herbarium:herbarium}}
+{{shot:gallery/toolchain:toolchain}}
 </div>
-<p class="plate-note"><span>Herbarium processing pipeline — slots cards, parametric shapes, cloud backdrop, callout, framed legend and certified curves</span><span><a href="gallery.html#herbarium">its source</a></span></p>
+<p class="plate-note"><span>Tympan 0.10 + Frisket 0.6 publishing press — nine-slice adaptive scallop cloud, slots cards, certified curves, and OKLab-docked legend</span><span><a href="gallery.html#toolchain">its source</a></span></p>
+
+<section id="toolchain">
+<p class="kicker">The toolchain</p>
+<h2>Two companions, one exact integer press.</h2>
+<div class="toolchain-grid">
+<article class="tool-card">
+<p class="tool-tag">tympan 0.10.0 · diagrams &amp; charts</p>
+<h3>Tympan</h3>
+<p>Sets grid diagrams, containers, compartment <code>slots</code> cards, sequences, timelines, heatmaps, and charts from short TOML files. Automatically finds crossing-free grids via <code>tympan arrange</code> and serves agents directly over stdio via <code>tympan mcp</code>.</p>
+<ul>
+<li><strong>Outputs:</strong> Outlined &amp; selectable-WOFF2 SVG, pixel-snapped PNG, animated GIF, checked in-process <code>Drawing</code>.</li>
+<li><strong>Proved:</strong> 53 Lean 4 kernel claims (141 mutants killed), 5 Alloy 6 + 4 TLA+ specs, 0 panics, 0 unsafe.</li>
+</ul>
+<div class="tool-links"><a href="gallery.html">Browse diagrams →</a><a href="https://github.com/tympan-dev/tympan">tympan-dev/tympan ↗</a></div>
+</article>
+<article class="tool-card">
+<p class="tool-tag">frisket 0.6.0 · documents &amp; 16:9 decks</p>
+<h3>Frisket</h3>
+<p>Turing-incomplete Strict Semantic Markdown typesetter over Knuth–Plass line breaking, penalty pagination, and Swiss 16:9 grids. Embeds Tympan diagrams directly in-process as exact vector Béziers in PDF and 3× PNG in HTML and <code>.pptx</code>.</p>
+<ul>
+<li><strong>Outputs:</strong> 1- &amp; 2-col vector PDF, pure-Rust editable <code>.pptx</code>, HTML Diff-Hunk Workbench, comment-safe Google Docs &amp; Slides, <code>.typ</code>.</li>
+<li><strong>Proved:</strong> 26 Lean 4 kernel claims (26 mutants killed), 3 Alloy 6 + 3 TLA+ specs, 0 panics, 0 unsafe.</li>
+</ul>
+<div class="tool-links"><a href="documents.html">Browse documents &amp; decks →</a><a href="https://github.com/tympan-dev/frisket">tympan-dev/frisket ↗</a></div>
+</article>
+</div>
+</section>
 
 <section id="source">
 <div class="split source">
 <div>
-<p class="kicker">The source</p>
+<p class="kicker">Tympan source</p>
 <h2>Write the grid the way it looks.</h2>
 <p>A figure is boxes on a grid and edges between them. The <code>areas</code> block is the layout: each word is a cell, a word repeated spans, a dot is empty.</p>
-<p>A box with its own <code>areas</code> becomes a container, <code>slots</code> turns a card into addressable compartments, and <code>imports</code> loads hermetic packs of parametric shapes and presets. Write <code>edges</code> one per line — orthogonal, curved (<code>~&gt;</code>), direct, or quiet ties.</p>
-<p>You never type a coordinate unless you want to — and if you don’t want to lay out the grid by hand, run <code>tympan arrange</code> to search candidates, verify finalists through the kernel, and write clean <code>areas</code> back into your file. Gaps, sizes, ports, waypoints and offsets remain yours to set, and all still checked.</p>
+<p>A box with its own <code>areas</code> becomes a container, <code>slots</code> turns a card into addressable compartments with 1u footer hairlines, and <code>imports</code> loads hermetic packs of parametric shapes and adaptive scallop backdrops. Write <code>edges</code> one per line — orthogonal, aspect-aware curves (<code>~&gt;</code>), direct rays, or quiet ties.</p>
+<p>Or let <code>tympan arrange</code> search candidates, verify finalists through the kernel, and write clean <code>areas</code> back into your file automatically.</p>
 </div>
 <div class="code">
 <header><span>readings.toml</span><span>the whole file</span></header>
@@ -37,15 +65,31 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 </div>
 </section>
 
+<section id="frisket">
+<div class="split">
+<div>
+<p class="kicker">Frisket documents &amp; decks</p>
+<h2>Prose, math, and 16:9 slides — checked like code.</h2>
+<p>Write clean Markdown with TOML frontmatter, typed <code>::: callout</code> / <code>::: figure</code> / <code>::: slide</code> containers, numbered equations (<code>$$ {#eq:id}</code>), and <code>[cite]</code> bibliographies.</p>
+<p>When a document targets Google Docs or Google Slides, Frisket never nukes your reviewers’ comment threads: its Lean-4 proved UTF-16 patch kernel computes minimal sub-paragraph and Object-ID updates delivered via <code>@OnlyCurrentDoc</code> Apps Script sidebars or the local HTML Diff-Hunk Clipboard Workbench.</p>
+<p>Explore live rendered RFCs, 2-column academic papers, and light/dark 16:9 decks in the <a href="documents.html">Documents &amp; Decks Gallery →</a></p>
+</div>
+<div class="code">
+<header><span>rfc.md</span><span>Strict Semantic Markdown + embedded Tympan</span></header>
+<pre>{{md:examples/frisket-rfc.md}}</pre>
+</div>
+</div>
+</section>
+
 <section id="how">
-<p class="kicker">How it works</p>
+<p class="kicker">How the press works</p>
 <h2>Five steps, none of them a guess.</h2>
 <ol class="steps">
-<li><span class="num">01</span><h3>Measure</h3><p>Every label is shaped with the kit’s own font files. No system fonts, no estimated widths.</p></li>
-<li><span class="num">02</span><h3>Size</h3><p>Columns and rows fit their content. Gaps grow to hold the labels that cross them.</p></li>
-<li><span class="num">03</span><h3>Route</h3><p>Edges run square through the gaps, curve smoothly via certified Béziers, or run around in a lane you name. Labels sit beside the line, never on it.</p></li>
-<li><span class="num">04</span><h3>Check</h3><p>Every box, label and line is tested against the others. Overlap, clipping and misfit are errors.</p></li>
-<li><span class="num">05</span><h3>Draw</h3><p>SVG with outlined text (or selectable embedded WOFF2), or PNG snapped to the pixel grid of the size you asked for.</p></li>
+<li><span class="num">01</span><h3>Measure</h3><p>Every glyph is shaped from shared built-in font files (Inter, JetBrains Mono, Source Serif 4). No system fonts, no guessed widths.</p></li>
+<li><span class="num">02</span><h3>Size</h3><p>Tracks, columns, tables, and Swiss 16:9 cards solve in exact integer units (<code>1 in = 3,657,600 sub = 4 EMU</code>).</p></li>
+<li><span class="num">03</span><h3>Route &amp; Flow</h3><p>Edges route cleanly with de Casteljau arc labels; prose breaks via Knuth–Plass DP and penalty pagination.</p></li>
+<li><span class="num">04</span><h3>Check</h3><p>Every box, label, curve, page margin, slide slot, and UTF-16 comment anchor is certified by the proved kernels before writing bytes.</p></li>
+<li><span class="num">05</span><h3>Publish</h3><p>SVG, pixel-snapped PNG, vector PDF, pure-Rust editable <code>.pptx</code>, HTML Workbench, Google Docs/Slides patches, or <code>.typ</code>.</p></li>
 </ol>
 </section>
 
@@ -53,10 +97,10 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 <div class="split">
 <div>
 <p class="kicker">The check</p>
-<h2>It refuses a figure that is wrong.</h2>
-<p>Most tools draw whatever they are given and call it a success. Tympan checks the finished geometry before it writes a file.</p>
-<p>When a label is wider than its room, the report gives the code, the exact measurement and the place in the source. Nothing is written until the figure passes, so a bad diagram cannot slip into a document unnoticed.</p>
-<p>Geometry problems are errors. Matters of taste are warnings. An overlap you really want is declared in the source, with a reason.</p>
+<h2>It refuses a figure or page that is wrong.</h2>
+<p>Most tools draw whatever they are given and call it a success. Both Tympan and Frisket verify the finished geometry before writing a file.</p>
+<p>When a label overflows, a curve grazes a box, a slide clips, or a Google Docs patch would delete a reviewer’s comment anchor, the JSON report gives the exact code, measurement, source span, and tried fixes.</p>
+<p>Nothing broken slips into a document or slide deck unnoticed.</p>
 </div>
 <div class="stack">
 <div class="case">
@@ -91,23 +135,23 @@ description: You write a small TOML file. Tympan measures the text, routes the l
 </section>
 
 <section id="kernel">
-<p class="kicker">The kernel</p>
-<h2>A small core, built to be proved.</h2>
+<p class="kicker">The kernels</p>
+<h2>Small integer cores, proved end to end.</h2>
 <div class="split">
 <div>
-<p>The checker sees only rectangles and integers. Text is rounded up and room is rounded down, so a rounding error can cost a false alarm and never a false pass.</p>
-<p>It is a small piece of Rust with no dependencies, proved in Lean 4 against the code that ships (46 claims across boxes, labels, orthogonal routes, Bézier curves and parametric shape envelopes, backed by Alloy 6 and TLA+ bounded specs): if the report says <code>ok</code>, nothing overlaps that you did not allow, nothing leaves the canvas, and every label is inside its room.</p>
+<p>Both <code>tympan-kernel</code> and <code>frisket-kernel</code> are tiny, zero-dependency, <code>no_std</code> integer Rust crates translated directly to Lean 4 via Charon and Aeneas. Text rounds up and available room rounds down, so rounding can never produce a false pass.</p>
+<p>Across the toolchain, <strong>79 Lean 4 claims</strong> (53 in Tympan, 26 in Frisket) are proved with <strong>167 mutants killed</strong> and zero custom axioms, backed by <strong>8 Alloy 6</strong> and <strong>7 TLA+</strong> calibrated bounded models — and enforced by Tauten <code>v2.1.0</code> with <strong>0 panics</strong> and <strong>0 unsafe</strong> across all 25 crates.</p>
 </div>
 <ul class="agents">
-<li><b>one binary, or MCP</b><span>Run <code>tympan check</code> / <code>render</code> / <code>fix</code> / <code>arrange</code> on the CLI, or <code>tympan mcp</code> as a stateless stdio JSON-RPC 2.0 MCP server — zero browser, zero network.</span></li>
-<li><b>auto-arranged grids</b><span><code>tympan arrange</code> finds a clean, crossing-free grid from pure boxes, <code>holds</code> and edges, checks finalists through the kernel, and writes <code>areas</code> back.</span></li>
-<li><b>tried fixes</b><span>Every suggested edit is applied and re-checked before it is offered, with stable diagnostic codes and exact source spans.</span></li>
-<li><b>same bytes</b><span>The same source, pack and kit give the exact same output bytes on every machine.</span></li>
+<li><b>exact unit law</b><span><code>1 in = 3,657,600 sub = 4 EMU</code> unifies PDF points, A4 mm, Tympan scene units, and PPTX/Slides EMUs with zero float drift.</span></li>
+<li><b>CLI or MCP</b><span>Run <code>tympan</code> / <code>frisket</code> in CI or call <code>tympan mcp</code> over stdio JSON-RPC 2.0 — zero browser, zero network.</span></li>
+<li><b>tried fixes</b><span>Every suggested edit is applied and re-checked before it is offered, with stable codes and exact byte spans.</span></li>
+<li><b>same bytes</b><span>Identical source, pack, and kit produce byte-identical SVG, PNG, PDF, and <code>.pptx</code> output on every machine.</span></li>
 </ul>
 </div>
 <div class="facts">
-<div><strong>1/1024</strong><p>of a unit is the grain of all geometry. Halves and quarters are exact.</p></div>
-<div><strong>46</strong><p>Lean 4 kernel claims proved with 0 dependencies, 0 floats, and 0 custom axioms — plus Alloy 6 and TLA+ specs.</p></div>
-<div><strong>2</strong><p>themes in one kit, light and dark, APCA-checked on every text, border and route.</p></div>
+<div><strong>79</strong><p>Lean 4 kernel claims proved (53 Tympan + 26 Frisket) with 167 mutants killed, 0 floats, and 0 custom axioms.</p></div>
+<div><strong>15</strong><p>Calibrated Alloy 6 &amp; TLA+ bounded formal specs verifying arrangement, alignment, fix loops, slides, and live sync.</p></div>
+<div><strong>0</strong><p>Panics and 0 unsafe blocks across all 25 crates, enforced offline by Tauten v2.1.0.</p></div>
 </div>
 </section>

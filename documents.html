@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documents &amp; 16:9 Decks Gallery — Frisket</title>
-<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.9.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.0.0 with native in-process Tympan 0.10.0 vector figures.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://tympan-dev.github.io/documents.html">
 <link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
 <meta property="og:title" content="Documents &amp; 16:9 Decks Gallery — Frisket">
-<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.9.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.0.0 with native in-process Tympan 0.10.0 vector figures.">
 <meta property="og:url" content="https://tympan-dev.github.io/documents.html">
 <meta property="og:image" content="https://tympan-dev.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,9 @@
 </header>
 <main>
 <section class="page-head">
-<p class="eyebrow">Frisket 0.9.0 · Companion Document &amp; Slide Typesetter</p>
+<p class="eyebrow">Frisket 1.0.0 · Companion Document &amp; Slide Typesetter</p>
 <h1>Documents &amp; 16:9 Decks</h1>
-<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 0.9.0 with native in-process Tympan 0.10.0 figures — verified against 31 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, stateless stdio <code>frisket mcp</code>, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
+<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 1.0.0 with native in-process Tympan 0.10.0 figures — verified against 32 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, KPI <code>metrics</code> slides, side-by-side <code>figure-grid</code> layouts, stateless stdio <code>frisket mcp</code>, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
 </section>
 
 <div class="index">
@@ -209,7 +209,7 @@ frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
 </article>
 <article class="doc-card" data-doc-kind="deck" id="architecture-review">
 <header class="doc-head">
-<div><p class="doc-badge">4-Slide Light Deck · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.10 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
+<div><p class="doc-badge">5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.10 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/architecture-review/architecture-review.pptx">Editable PPTX</a><a class="doc-dl" href="docs/architecture-review/architecture-review.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/architecture-review/architecture-review.html">HTML Slides</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/architecture-review/architecture-review.html" title="Order Pipeline v2 — 16:9 Slide Deck" style="height:500px" loading="lazy"></iframe></div>
@@ -226,6 +226,25 @@ frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
 <span class="k">::: slide cover { template = title, kicker = "Architecture Review", title = "Order Pipeline v2", subtitle = "Event-driven settlement cutting p99 latency by 14x" }</span>
 <span class="k">::: notes</span>
 Open with the latency chart and remind reviewers why polling stalled at peak volume.
+<span class="k">:::</span>
+<span class="k">:::</span>
+
+<span class="k">::: slide impact { template = metrics, title = "Production Impact at a Glance" }</span>
+<span class="k">::: card-grid</span>
+<span class="k">::: card { role = blue, metric = "280 ms", title = "p99 Settlement" }</span>
+Cut from 3.9 s legacy polling baseline under peak load.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = jade, metric = "14x", title = "Faster End-to-End" }</span>
+Sustained throughput across [edge-gateway]{ service = blue } and [append-ledger]{ code = jade }.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = iris, metric = "0", title = "Lost Comments" }</span>
+Every reviewer anchor protected by our Lean-4 patch kernel.
+<span class="k">:::</span>
+<span class="k">:::</span>
+<span class="k">::: notes</span>
+Anchor the room on three verified numbers before diving into design pillars.
 <span class="k">:::</span>
 <span class="k">:::</span>
 
@@ -316,7 +335,7 @@ frisket render architecture-review.md -o architecture-review.pdf</pre></div></di
 </article>
 <article class="doc-card" data-doc-kind="deck" id="dark-exec-pitch">
 <header class="doc-head">
-<div><p class="doc-badge">4-Slide Dark Deck · Dark Tympan · PPTX</p><h2>Proof-Carrying Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
+<div><p class="doc-badge">5-Slide Dark Deck · KPI Metrics · Dark Tympan · PPTX</p><h2>Proof-Carrying Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pptx">Editable PPTX</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.html">HTML Slides</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/dark-exec-pitch/dark-exec-pitch.html" title="Proof-Carrying Toolchain — Dark 16:9 Deck" style="height:500px" loading="lazy"></iframe></div>
@@ -334,6 +353,22 @@ frisket render architecture-review.md -o architecture-review.pdf</pre></div></di
 <span class="k">:::</span>
 
 <span class="k">::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is a Compile Error, Never Silent Clipping" }</span>
+<span class="k">:::</span>
+
+<span class="k">::: slide proof { template = metrics, title = "Verified by Construction" }</span>
+<span class="k">::: card-grid</span>
+<span class="k">::: card { role = blue, metric = "32 / 32", title = "Lean 4 Kernel Claims" }</span>
+Every page bound, figure aspect law, and UTF-16 patch proved over Rust.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = jade, metric = "0", title = "Panics &amp; Unsafe" }</span>
+All 13 library crates locked pure with zero network or runtime dependencies.
+<span class="k">:::</span>
+
+<span class="k">::: card { role = iris, metric = "100%", title = "Deterministic Output" }</span>
+Byte-identical PDF, DOCX, PPTX, and HTML across native and static musl.
+<span class="k">:::</span>
+<span class="k">:::</span>
 <span class="k">:::</span>
 
 <span class="k">::: slide diagram { template = figure, title = "Dark-Theme Tympan Diagram Parity" }</span>

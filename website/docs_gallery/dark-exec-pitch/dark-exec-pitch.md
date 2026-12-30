@@ -15,7 +15,7 @@ slide_size = "gslides"
 
 ::: slide proof { template = metrics, title = "Verified by Construction" }
 ::: card-grid
-::: card { role = blue, metric = "32 / 32", title = "Lean 4 Kernel Claims" }
+::: card { role = blue, metric = "38 / 38", title = "Lean 4 Kernel Claims" }
 Every page bound, figure aspect law, and UTF-16 patch proved over Rust.
 :::
 

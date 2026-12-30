@@ -25,7 +25,7 @@ grammar with a Lean-4 proved page, slide, and UTF-16 patch kernel @cite:knuth198
 # The Shared Integer Unit Law {#units}
 
 Every backend in the Tympan + Frisket press—vector PDF, outlined SVG, OOXML `.pptx`, Google Docs,
-and Google Slides—operates over one exact integer sub-unit (`1 in = 3,657,600 sub = 914,400 EMU`).
+and Google Slides—operates over one exact integer sub-unit: `1 in = 3,657,600 sub = 914,400 EMU`.
 Because every metric, millimeter, point, pixel, and EMU is an exact integer multiple of `sub`,
 layout calculations require zero floating-point arithmetic.
 

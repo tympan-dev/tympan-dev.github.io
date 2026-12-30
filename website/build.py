@@ -401,9 +401,62 @@ def check(out):
         for img in re.findall(r"<img[^>]*>", text):
             if "alt=" not in img:
                 faults.append(f"{page.name}: image without alt")
+    faults.extend(check_toolchain_consistency(out))
     for fault in faults:
         print("CHECK:", fault)
     return not faults
+
+
+def check_toolchain_consistency(out):
+    """Guard against version and Lean 4 claim count drift across index, documents, gallery, and SVGs (#35)."""
+    faults = []
+    index_html = (out / "index.html").read_text()
+    docs_html = (out / "documents.html").read_text()
+    gallery_toml = (SRC / "gallery.toml").read_text()
+    tc_toml = (SRC / "gallery" / "toolchain" / "toolchain.toml").read_text()
+    tc_data = tomllib.loads(tc_toml)
+
+    m_t = re.search(r"tympan (\d+\.\d+\.\d+)", index_html)
+    m_f = re.search(r"frisket (\d+\.\d+\.\d+)", index_html)
+    if not (m_t and m_f):
+        return ["index.html: could not locate tympan/frisket version tags"]
+    t_ver, f_ver = m_t.group(1), m_f.group(1)
+    t_minor = ".".join(t_ver.split(".")[:2])
+    f_minor = ".".join(f_ver.split(".")[:2])
+
+    m_tc = re.search(r"(\d+) Lean 4 kernel claims", index_html.split("id=\"toolchain\"")[1].split("</article>")[0])
+    m_fc = re.search(r"(\d+) Lean 4 kernel claims", index_html.split("id=\"toolchain\"")[1].split("</article>")[1])
+    if not (m_tc and m_fc):
+        return ["index.html: could not locate per-tool Lean 4 claim counts"]
+    t_claims, f_claims = int(m_tc.group(1)), int(m_fc.group(1))
+    total_claims = t_claims + f_claims
+
+    expected_checks = [
+        ("index.html", index_html, [f"Tympan {t_ver}", f"Frisket {f_ver}", f"Tympan {t_minor} + Frisket {f_minor}",
+                                    f"<strong>{total_claims} Lean 4 claims</strong>",
+                                    f"({t_claims} in Tympan, {f_claims} in Frisket)",
+                                    f"({t_claims} Tympan + {f_claims} Frisket)"]),
+        ("documents.html", docs_html, [f"Frisket {f_ver}", f"Tympan {t_ver}", f"{f_claims} Lean 4 kernel claims"]),
+        ("gallery.toml", gallery_toml, [f"Tympan {t_minor} ({t_claims} Lean 4 claims)",
+                                        f"Frisket {f_minor} ({f_claims} Lean 4 claims)"]),
+        ("toolchain.toml", tc_toml, [f"Tympan {t_ver} ({t_claims} Lean 4 kernel claims)",
+                                     f"Frisket {f_ver} ({f_claims} Lean 4 kernel claims)",
+                                     f'label = "Tympan {t_minor}"', f'label = "Frisket {f_minor}"',
+                                     f'footer = "{t_claims} Lean 4 claims', f'footer = "{f_claims} Lean 4 claims']),
+    ]
+    for label, blob, needles in expected_checks:
+        for needle in needles:
+            if needle not in blob:
+                faults.append(f"{label}: missing expected version/claim text `{needle}`")
+
+    # Ensure rendered toolchain SVGs match toolchain.toml alt text (no stale renders).
+    tc_alt = tc_data["figure"]["alt"]
+    for theme in ("light", "dark"):
+        svg = (SRC / "gallery" / "toolchain" / f"toolchain.{theme}.svg").read_text()
+        desc = re.search(r"<desc>(.*?)</desc>", svg, re.S)
+        if not desc or html.unescape(desc.group(1)) != tc_alt:
+            faults.append(f"toolchain.{theme}.svg: <desc> drifted from toolchain.toml alt (re-render toolchain)")
+    return faults
 
 
 def main():

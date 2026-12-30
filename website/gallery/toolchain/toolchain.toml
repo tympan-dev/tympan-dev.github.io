@@ -1,7 +1,7 @@
 [figure]
 title = "Tympan + Frisket Publishing Press"
 subtitle = "Formally verified diagrams, documents, and 16:9 slide decks sharing one integer unit law"
-alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.10.0 (53 Lean 4 kernel claims) and Frisket 0.6.0 (26 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides inside a certified Verified Outputs cloud backdrop."
+alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.11.0 (53 Lean 4 kernel claims) and Frisket 1.1.0 (38 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides via Apps Script v2 inside a certified Verified Outputs cloud backdrop."
 imports = ["editorial"]
 target = "wide"
 flow = "right"
@@ -35,7 +35,7 @@ color = "blue"
 surface = "card"
 
 [box.tympan]
-label = "Tympan 0.10"
+label = "Tympan 0.11"
 color = "iris"
 surface = "card"
 heading = "banner"
@@ -46,17 +46,17 @@ slots = '''
 '''
 
 [box.frisket]
-label = "Frisket 0.6"
+label = "Frisket 1.1"
 color = "blue"
 surface = "card"
 heading = "banner"
-footer = "26 Lean 4 claims · 0 panics"
+footer = "38 Lean 4 claims · 0 panics"
 slots = '''
   parse: "LL(2) EBNF" [meta = "total"]
   embed: "Vector Tympan" [meta = "in-process", color = "blue", surface = "tint"]
   pages: "Knuth–Plass PDF" [meta = "1 & 2 col"]
   slides: "Swiss 16:9 Grid" [meta = "8 templates"]
-  diff: "Comment-safe AST" [meta = "C001–C003", color = "jade", surface = "tint"]
+  diff: "Apps Script v2" [meta = "C001–C007", color = "jade", surface = "tint"]
 '''
 
 [box.pdf_out]

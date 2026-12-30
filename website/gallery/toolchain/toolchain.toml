@@ -1,7 +1,7 @@
 [figure]
 title = "Tympan + Frisket Publishing Press"
 subtitle = "Formally verified diagrams, documents, and 16:9 slide decks sharing one integer unit law"
-alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.11.1 (53 Lean 4 kernel claims) and Frisket 1.1.1 (38 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides via Apps Script v2 inside a certified Verified Outputs cloud backdrop."
+alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.12.0 (53 Lean 4 kernel claims) and Frisket 1.2.0 (38 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides via Apps Script v2 inside a certified Verified Outputs cloud backdrop."
 imports = ["editorial"]
 target = "wide"
 flow = "right"
@@ -35,7 +35,7 @@ color = "blue"
 surface = "card"
 
 [box.tympan]
-label = "Tympan 0.11"
+label = "Tympan 0.12"
 color = "iris"
 surface = "card"
 heading = "banner"
@@ -46,7 +46,7 @@ slots = '''
 '''
 
 [box.frisket]
-label = "Frisket 1.1"
+label = "Frisket 1.2"
 color = "blue"
 surface = "card"
 heading = "banner"
@@ -85,7 +85,7 @@ shape = "cloud-backdrop"
 use = "soft_zone"
 color = "iris"
 label = "Verified Outputs"
-footer = "1 in = 3,657,600 sub = 4 EMU"
+footer = "1 in = 3,657,600 sub = 914,400 EMU"
 
 [callout.unit_law]
 to = "frisket"

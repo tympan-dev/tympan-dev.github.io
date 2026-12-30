@@ -25,10 +25,10 @@ sign-off from storage, payments, and reliability owners.
 
 # System Architecture {#architecture}
 
-The diagram below is compiled directly in-process by Tympan `v0.10.0` and embedded as exact vector
+The diagram below is compiled directly in-process by Tympan `v0.12.0` and embedded as exact vector
 Bézier paths in PDF (and 3x rasterized PNG in HTML and `.pptx`):
 
-::: figure pipeline { src = "figures/pipeline.toml", caption = "End-to-end event-driven order pipeline compiled in-process by Tympan 0.10.0" }
+::: figure pipeline { src = "figures/pipeline.toml", caption = "End-to-end event-driven order pipeline compiled in-process by Tympan 0.12.0" }
 
 Transient write faults route into [dead-letter-replay]{ service = orange }, while every committed
 batch emits a verifiable SHA-256 checkpoint into [digest-log]{ service = slate }. If a diagram

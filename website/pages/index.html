@@ -9,21 +9,21 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <pre class="install"><code>curl -fsSL https://tympan-dev.github.io/install.sh | sh</code></pre>
 <a class="button" href="gallery.html">Diagrams gallery <span aria-hidden="true">→</span></a>
 <a class="button ghost" href="documents.html">Documents &amp; Decks <span aria-hidden="true">→</span></a>
-<p class="early">Tympan 0.11.1 (<a href="install.sh">install.sh</a>) and Frisket 1.1.1 (<a href="install-frisket.sh">install-frisket.sh</a>) each ship as one static Linux x86_64 musl binary with SHA-256 verification and native stdio MCP servers.</p>
+<p class="early">Tympan 0.12.0 (<a href="install.sh">install.sh</a>) and Frisket 1.2.0 (<a href="install-frisket.sh">install-frisket.sh</a>) each ship as one static Linux x86_64 musl binary with SHA-256 verification and native stdio MCP servers.</p>
 </div>
 </section>
 
 <div class="plate">
 {{shot:gallery/toolchain:toolchain}}
 </div>
-<p class="plate-note"><span>Tympan 0.11 + Frisket 1.1 publishing press — nine-slice adaptive scallop cloud, slots cards, certified curves, and OKLab-docked legend</span><span><a href="gallery.html#toolchain">its source</a></span></p>
+<p class="plate-note"><span>Tympan 0.12 + Frisket 1.2 publishing press — nine-slice adaptive scallop cloud, slots cards, certified curves, and OKLab-docked legend</span><span><a href="gallery.html#toolchain">its source</a></span></p>
 
 <section id="toolchain">
 <p class="kicker">The toolchain</p>
 <h2>Two companions, one exact integer press.</h2>
 <div class="toolchain-grid">
 <article class="tool-card">
-<p class="tool-tag">tympan 0.11.1 · diagrams &amp; charts</p>
+<p class="tool-tag">tympan 0.12.0 · diagrams &amp; charts</p>
 <h3>Tympan</h3>
 <p>Sets grid diagrams, containers, compartment <code>slots</code> cards, sequences, timelines, heatmaps, and charts from short TOML files. Finds crossing-free grids via <code>tympan arrange</code>, exposes every drawn string with source spans in <code>report.texts</code>, and serves agents directly over stdio via <code>tympan mcp</code>.</p>
 <ul>
@@ -33,7 +33,7 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <div class="tool-links"><a href="gallery.html">Browse diagrams →</a><a href="https://github.com/tympan-dev/tympan">tympan-dev/tympan ↗</a></div>
 </article>
 <article class="tool-card">
-<p class="tool-tag">frisket 1.1.1 · documents &amp; 16:9 decks</p>
+<p class="tool-tag">frisket 1.2.0 · documents &amp; 16:9 decks</p>
 <h3>Frisket</h3>
 <p>Turing-incomplete Strict Semantic Markdown typesetter over Knuth–Plass line breaking, penalty pagination, side-by-side <code>figure-grid</code> layouts, and Swiss 16:9 grids (including KPI <code>metrics</code> slides). Embeds Tympan diagrams directly in-process and syncs multi-tab Google Docs &amp; Slides via <code>@OnlyCurrentDoc</code> Apps Script v2 (<code>frisket apps-script</code>) and <code>frisket mcp</code>.</p>
 <ul>
@@ -86,7 +86,7 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <h2>Five steps, none of them a guess.</h2>
 <ol class="steps">
 <li><span class="num">01</span><h3>Measure</h3><p>Every glyph is shaped from shared built-in font files (Inter, JetBrains Mono, Source Serif 4). No system fonts, no guessed widths.</p></li>
-<li><span class="num">02</span><h3>Size</h3><p>Tracks, columns, tables, and Swiss 16:9 cards solve in exact integer units (<code>1 in = 3,657,600 sub = 4 EMU</code>).</p></li>
+<li><span class="num">02</span><h3>Size</h3><p>Tracks, columns, tables, and Swiss 16:9 cards solve in exact integer units (<code>1 in = 3,657,600 sub = 914,400 EMU</code>).</p></li>
 <li><span class="num">03</span><h3>Route &amp; Flow</h3><p>Edges route cleanly with de Casteljau arc labels; prose breaks via Knuth–Plass DP and penalty pagination.</p></li>
 <li><span class="num">04</span><h3>Check</h3><p>Every box, label, curve, page margin, slide slot, and UTF-16 comment anchor is certified by the proved kernels before writing bytes.</p></li>
 <li><span class="num">05</span><h3>Publish</h3><p>SVG, pixel-snapped PNG, vector PDF, pure-Rust <code>.docx</code> &amp; editable <code>.pptx</code>, offline HTML Workbench, Google Docs/Slides patches, or <code>.typ</code>.</p></li>
@@ -143,7 +143,7 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <p>Across the toolchain, <strong>91 Lean 4 claims</strong> (53 in Tympan, 38 in Frisket) are proved with <strong>179 mutants killed</strong> and zero custom axioms, backed by <strong>8 Alloy 6</strong> and <strong>7 TLA+</strong> calibrated bounded models — and enforced by Tauten <code>v2.1.0</code> with <strong>0 panics</strong> and <strong>0 unsafe</strong> across all 26 crates.</p>
 </div>
 <ul class="agents">
-<li><b>exact unit law</b><span><code>1 in = 3,657,600 sub = 4 EMU</code> unifies PDF points, A4 mm, Tympan scene units, and PPTX/Slides EMUs with zero float drift.</span></li>
+<li><b>exact unit law</b><span><code>1 in = 3,657,600 sub = 914,400 EMU</code> unifies PDF points, A4 mm, Tympan scene units, and PPTX/Slides EMUs with zero float drift.</span></li>
 <li><b>CLI or MCP</b><span>Run <code>tympan</code> / <code>frisket</code> in CI or call <code>tympan mcp</code> over stdio JSON-RPC 2.0 — zero browser, zero network.</span></li>
 <li><b>tried fixes</b><span>Every suggested edit is applied and re-checked before it is offered, with stable codes and exact byte spans.</span></li>
 <li><b>same bytes</b><span>Identical source, pack, and kit produce byte-identical SVG, PNG, PDF, and <code>.pptx</code> output on every machine.</span></li>
@@ -152,6 +152,6 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <div class="facts">
 <div><strong>91</strong><p>Lean 4 kernel claims proved (53 Tympan + 38 Frisket) with 179 mutants killed, 0 floats, and 0 custom axioms.</p></div>
 <div><strong>15</strong><p>Calibrated Alloy 6 &amp; TLA+ bounded formal specs verifying arrangement, alignment, fix loops, slides, and live sync.</p></div>
-<div><strong>0</strong><p>Panics and 0 unsafe blocks across all 26 crates, enforced offline by Tauten v2.1.0.</p></div>
+<div><strong>0</strong><p>Panics and 0 unsafe blocks across all 26 crates, enforced offline by Tauten v2.4.0.</p></div>
 </div>
 </section>

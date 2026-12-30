@@ -355,7 +355,7 @@ def build(out):
     for item in doc_items():
         did = item["id"]
         (out / "docs" / did).mkdir(parents=True)
-        for ext in ("html", "pdf", "pptx", "typ"):
+        for ext in ("html", "pdf", "docx", "pptx", "typ"):
             src_f = SRC / "docs_gallery" / did / f"{did}.{ext}"
             if src_f.is_file():
                 shutil.copy(src_f, out / "docs" / did / f"{did}.{ext}")

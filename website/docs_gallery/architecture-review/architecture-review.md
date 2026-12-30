@@ -13,6 +13,25 @@ Open with the latency chart and remind reviewers why polling stalled at peak vol
 :::
 :::
 
+::: slide impact { template = metrics, title = "Production Impact at a Glance" }
+::: card-grid
+::: card { role = blue, metric = "280 ms", title = "p99 Settlement" }
+Cut from 3.9 s legacy polling baseline under peak load.
+:::
+
+::: card { role = jade, metric = "14x", title = "Faster End-to-End" }
+Sustained throughput across [edge-gateway]{ service = blue } and [append-ledger]{ code = jade }.
+:::
+
+::: card { role = iris, metric = "0", title = "Lost Comments" }
+Every reviewer anchor protected by our Lean-4 patch kernel.
+:::
+:::
+::: notes
+Anchor the room on three verified numbers before diving into design pillars.
+:::
+:::
+
 ::: slide pillars { template = three-card, title = "Three Design Pillars" }
 ::: card-grid
 ::: card { role = blue, title = "Ingest Isolation" }

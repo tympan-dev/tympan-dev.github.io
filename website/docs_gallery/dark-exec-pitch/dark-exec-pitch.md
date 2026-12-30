@@ -13,6 +13,22 @@ slide_size = "gslides"
 ::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is a Compile Error, Never Silent Clipping" }
 :::
 
+::: slide proof { template = metrics, title = "Verified by Construction" }
+::: card-grid
+::: card { role = blue, metric = "32 / 32", title = "Lean 4 Kernel Claims" }
+Every page bound, figure aspect law, and UTF-16 patch proved over Rust.
+:::
+
+::: card { role = jade, metric = "0", title = "Panics & Unsafe" }
+All 13 library crates locked pure with zero network or runtime dependencies.
+:::
+
+::: card { role = iris, metric = "100%", title = "Deterministic Output" }
+Byte-identical PDF, DOCX, PPTX, and HTML across native and static musl.
+:::
+:::
+:::
+
 ::: slide diagram { template = figure, title = "Dark-Theme Tympan Diagram Parity" }
 ::: figure arch { src = "figures/pipeline.toml", caption = "Automatically compiled in Tympan dark theme to match APCA charcoal slide canvas" }
 :::

@@ -46,7 +46,7 @@ id = "architecture-review"
 name = "Order Pipeline v2 — 16:9 Slide Deck"
 words = "Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.10 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx."
 kind = "deck"
-badge = "4-Slide Light Deck · Live Tympan · PPTX"
+badge = "5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX"
 preview_height = 500
 downloads = [
   { label = "Editable PPTX", ext = "pptx" },
@@ -65,7 +65,7 @@ id = "dark-exec-pitch"
 name = "Proof-Carrying Toolchain — Dark 16:9 Deck"
 words = "APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx."
 kind = "deck"
-badge = "4-Slide Dark Deck · Dark Tympan · PPTX"
+badge = "5-Slide Dark Deck · KPI Metrics · Dark Tympan · PPTX"
 preview_height = 500
 downloads = [
   { label = "Editable PPTX", ext = "pptx" },

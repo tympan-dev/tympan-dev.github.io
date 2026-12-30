@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="872" height="704" viewBox="0 0 872 704" role="img">
 <title>Tympan + Frisket Publishing Press</title>
 <desc>Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.11.1 (53 Lean 4 kernel claims) and Frisket 1.1.1 (38 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides via Apps Script v2 inside a certified Verified Outputs cloud backdrop.</desc>
+<metadata>tympan-digest: fnv1a128:2e6665af5a898e130491aa3365119f2f</metadata>
 <defs>
 <path id="t1988cc50b46a7e5b-g0" d="M71 1264L71 1490L1259 1490L1259 1264L799 1264L799 0L532 0L532 1264Z"/>
 <path id="t1988cc50b46a7e5b-g1" d="M128 -405L169 -202L231 -207Q282 -217 321 -209Q359 -200 386 -170Q412 -139 425 -82L449 -1L32 1097L306 1097L507 509Q541 408 566 307Q590 206 617 102L548 102Q575 206 602 308Q629 409 664 509L869 1097L1140 1097L663 -154Q630 -241 581 -301Q531 -361 462 -392Q393 -423 299 -423Q249 -423 204 -418Q159 -413 128 -405Z"/>

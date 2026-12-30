@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documents &amp; 16:9 Decks Gallery — Frisket</title>
-<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.7.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.8.0 with native in-process Tympan 0.10.0 vector figures.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://tympan-dev.github.io/documents.html">
 <link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
 <meta property="og:title" content="Documents &amp; 16:9 Decks Gallery — Frisket">
-<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.7.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.8.0 with native in-process Tympan 0.10.0 vector figures.">
 <meta property="og:url" content="https://tympan-dev.github.io/documents.html">
 <meta property="og:image" content="https://tympan-dev.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,9 @@
 </header>
 <main>
 <section class="page-head">
-<p class="eyebrow">Frisket 0.7.0 · Companion Document &amp; Slide Typesetter</p>
+<p class="eyebrow">Frisket 0.8.0 · Companion Document &amp; Slide Typesetter</p>
 <h1>Documents &amp; 16:9 Decks</h1>
-<p class="lede">Every document and presentation below was compiled from Strict Semantic Markdown by Frisket 0.7.0 with native in-process Tympan 0.10.0 figures — verified against 26 Lean 4 kernel claims with zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Looking for standalone figures? See <a href="gallery.html">Diagrams Gallery →</a></p>
+<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 0.8.0 with native in-process Tympan 0.10.0 figures — verified against 31 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Looking for standalone figures? See <a href="gallery.html">Diagrams Gallery →</a></p>
 </section>
 
 <div class="index">
@@ -40,8 +40,8 @@
 <div class="doc-cards">
 <article class="doc-card" data-doc-kind="document" id="rfc-pipeline">
 <header class="doc-head">
-<div><p class="doc-badge">2-page PDF · HTML Workbench · Typst</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan 0.10 vector figure, callout badge, latency table, and editorial Source Serif 4 typography.</p></div>
-<div class="doc-actions"><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.pdf">PDF (vector Tympan)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.html">HTML Workbench</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.typ">Typst (.typ)</a></div>
+<div><p class="doc-badge">Pageless DOCX · 2-page PDF · HTML Workbench</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan 0.10 vector figure (288 DPI exact parity), colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.docx">Google Docs (.docx)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.pdf">PDF (vector Tympan)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.html">HTML Workbench</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.typ">Typst (.typ)</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/rfc-pipeline/rfc-pipeline.html" title="Order Pipeline v2 — Architecture RFC" style="height:540px" loading="lazy"></iframe></div>
 <details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
@@ -141,14 +141,15 @@ label = <span class="s">"Digest Log"</span>
 note = <span class="s">"sha256"</span>
 color = <span class="s">"cyan"</span>
 surface = <span class="s">"card"</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check rfc-pipeline.md
+frisket render rfc-pipeline.md -o rfc-pipeline.docx
 frisket render rfc-pipeline.md -o rfc-pipeline.pdf
 frisket render rfc-pipeline.md -o rfc-pipeline.html</pre></div></div>
 </details>
 </article>
 <article class="doc-card" data-doc-kind="document" id="academic-brief">
 <header class="doc-head">
-<div><p class="doc-badge">2-col PDF · Math &amp; Citations · Typst</p><h2>Exact Integer Calculi — 2-Column Paper</h2><p>Two-column academic PDF flow (linearizing cleanly to 1-column HTML), numbered equation @eq:badness, [cite] bibliography, and optical hanging punctuation.</p></div>
-<div class="doc-actions"><a class="doc-dl" href="docs/academic-brief/academic-brief.pdf">2-Column PDF</a><a class="doc-dl" href="docs/academic-brief/academic-brief.html">HTML Preview</a><a class="doc-dl" href="docs/academic-brief/academic-brief.typ">Typst (.typ)</a></div>
+<div><p class="doc-badge">2-col PDF · DOCX · Math &amp; Citations</p><h2>Exact Integer Calculi — 2-Column Paper</h2><p>Two-column academic PDF flow (linearizing cleanly to 1-column HTML), numbered equation @eq:badness, [cite] bibliography, and optical hanging punctuation.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/academic-brief/academic-brief.pdf">2-Column PDF</a><a class="doc-dl" href="docs/academic-brief/academic-brief.docx">Google Docs (.docx)</a><a class="doc-dl" href="docs/academic-brief/academic-brief.html">HTML Preview</a><a class="doc-dl" href="docs/academic-brief/academic-brief.typ">Typst (.typ)</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/academic-brief/academic-brief.html" title="Exact Integer Calculi — 2-Column Paper" style="height:540px" loading="lazy"></iframe></div>
 <details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>

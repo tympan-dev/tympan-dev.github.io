@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documents &amp; 16:9 Decks Gallery — Frisket</title>
-<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.8.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.9.0 with native in-process Tympan 0.10.0 vector figures.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://tympan-dev.github.io/documents.html">
 <link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
 <meta property="og:title" content="Documents &amp; 16:9 Decks Gallery — Frisket">
-<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.8.0 with native in-process Tympan 0.10.0 vector figures.">
+<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 0.9.0 with native in-process Tympan 0.10.0 vector figures.">
 <meta property="og:url" content="https://tympan-dev.github.io/documents.html">
 <meta property="og:image" content="https://tympan-dev.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,9 @@
 </header>
 <main>
 <section class="page-head">
-<p class="eyebrow">Frisket 0.8.0 · Companion Document &amp; Slide Typesetter</p>
+<p class="eyebrow">Frisket 0.9.0 · Companion Document &amp; Slide Typesetter</p>
 <h1>Documents &amp; 16:9 Decks</h1>
-<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 0.8.0 with native in-process Tympan 0.10.0 figures — verified against 31 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Looking for standalone figures? See <a href="gallery.html">Diagrams Gallery →</a></p>
+<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 0.9.0 with native in-process Tympan 0.10.0 figures — verified against 31 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, stateless stdio <code>frisket mcp</code>, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
 </section>
 
 <div class="index">
@@ -209,7 +209,7 @@ frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
 </article>
 <article class="doc-card" data-doc-kind="deck" id="architecture-review">
 <header class="doc-head">
-<div><p class="doc-badge">16:9 Light Deck · Editable PPTX · PDF</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Swiss 16:9 presentation with title cover, Müller-Brockmann harmonized three-card grid, table slide, speaker notes, checked 16:9 PDF, and pure-Rust editable .pptx.</p></div>
+<div><p class="doc-badge">4-Slide Light Deck · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.10 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/architecture-review/architecture-review.pptx">Editable PPTX</a><a class="doc-dl" href="docs/architecture-review/architecture-review.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/architecture-review/architecture-review.html">HTML Slides</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/architecture-review/architecture-review.html" title="Order Pipeline v2 — 16:9 Slide Deck" style="height:500px" loading="lazy"></iframe></div>
@@ -217,7 +217,7 @@ frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
 <div class="doc-src-grid"><div class="code"><header><span>architecture-review.md</span></header><pre tabindex="0"><span class="k">+++</span>
 <span class="k">title </span>=<span class="s"> "Order Pipeline v2 Architecture Review"</span>
 <span class="k">subtitle </span>=<span class="s"> "Event-driven settlement cutting p99 latency from 3.9 s to 280 ms"</span>
-<span class="k">kit </span>=<span class="s"> "frisket"</span>
+<span class="k">kit </span>=<span class="s"> "executive"</span>
 <span class="k">kind </span>=<span class="s"> "deck"</span>
 <span class="k">theme </span>=<span class="s"> "light"</span>
 <span class="k">slide_size </span>=<span class="s"> "gslides"</span>
@@ -232,15 +232,15 @@ Open with the latency chart and remind reviewers why polling stalled at peak vol
 <span class="k">::: slide pillars { template = three-card, title = "Three Design Pillars" }</span>
 <span class="k">::: card-grid</span>
 <span class="k">::: card { role = blue, title = "Ingest Isolation" }</span>
-Validate payloads at the edge with bounded backpressure queues.
+Validate signed orders in [edge-gateway]{ service = blue } with bounded backpressure queues.
 <span class="k">:::</span>
 
 <span class="k">::: card { role = iris, title = "Deterministic Ledger" }</span>
-Single-writer append log guarantees idempotent settlement replay.
+Single-writer [ledger-queue]{ chip = iris } guarantees idempotent settlement replay.
 <span class="k">:::</span>
 
 <span class="k">::: card { role = jade, title = "Zero-Drift Audits" }</span>
-Every batch emits cryptographic checksums verified offline.
+Every batch in [append-ledger]{ code = jade } emits cryptographic SHA-256 checkpoints.
 <span class="k">:::</span>
 <span class="k">:::</span>
 
@@ -249,20 +249,74 @@ Highlight how all three cards share exact Muller-Brockmann harmonized height.
 <span class="k">:::</span>
 <span class="k">:::</span>
 
+<span class="k">::: slide topology { template = figure, title = "Event-Driven Settlement Topology" }</span>
+<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Compiled in-process by Tympan 0.10.0 (exact 1:1 parity in PDF &amp; 3x PNG in PPTX)" }</span>
+<span class="k">::: notes</span>
+Walk through the hot path from Edge Gateway through Ledger Queue to Append Ledger.
+<span class="k">:::</span>
+<span class="k">:::</span>
+
 <span class="k">::: slide metrics { template = table, title = "Latency &amp; Throughput Targets" }</span>
-<span class="c">| Stage | Baseline | Target | Improvement |</span>
-<span class="c">| --- | ---: | ---: | ---: |</span>
-<span class="c">| Edge Ingest | 180~ms | 40~ms | 4.5x |</span>
-<span class="c">| Queue Dispatch | 620~ms | 55~ms | 11.3x |</span>
-<span class="c">| Ledger Commit | 3100~ms | 185~ms | 16.8x |</span>
-<span class="k">:::</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check architecture-review.md
+<span class="c">| Service | Stage | Baseline | Target | Speedup | Status |</span>
+<span class="c">| --- | --- | ---: | ---: | ---: | --- |</span>
+<span class="c">| [edge-gateway]{ service = blue } | Edge Ingest | 180~ms | 40~ms | 4.5x | [Verified]{ badge = jade } |</span>
+<span class="c">| [ledger-queue]{ chip = iris } | Queue Dispatch | 620~ms | 55~ms | 11.3x | [Verified]{ badge = jade } |</span>
+<span class="c">| [append-ledger]{ code = jade } | Ledger Commit | 3100~ms | 185~ms | 16.8x | [Canary]{ badge = blue } |</span>
+<span class="c">| `digest-log` | End-to-End Total | 3900~ms | 280~ms | 13.9x | [On track]{ badge = jade } |</span>
+<span class="k">:::</span></pre></div><div class="code"><header><span>figures/pipeline.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"Order Settlement Pipeline"</span>
+subtitle = <span class="s">"Event-driven ledger replacing polling batch workers"</span>
+imports = [<span class="s">"editorial"</span>]
+flow = <span class="s">"right"</span>
+areas = <span class="s">"""
+  gateway  queue   ledger
+  .        retry   audit
+"""</span>
+edges = <span class="s">'''
+  gateway -&gt; queue: "signed order" [color = "blue"]
+  queue -&gt; ledger: "commit batch" [color = "jade"]
+  queue ~&gt; retry: "transient err" [color = "orange"]
+  ledger -- audit [quiet = true]
+'''</span>
+
+<span class="k">[box.gateway]</span>
+label = <span class="s">"Edge Gateway"</span>
+note = <span class="s">"40 ms p99"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"card"</span>
+
+<span class="k">[box.queue]</span>
+label = <span class="s">"Ledger Queue"</span>
+note = <span class="s">"bounded backpressure"</span>
+color = <span class="s">"iris"</span>
+surface = <span class="s">"tint"</span>
+
+<span class="k">[box.ledger]</span>
+label = <span class="s">"Append Ledger"</span>
+note = <span class="s">"185 ms p99"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+surface = <span class="s">"card"</span>
+role = <span class="s">"primary"</span>
+
+<span class="k">[box.retry]</span>
+label = <span class="s">"Dead-Letter Replay"</span>
+note = <span class="s">"idempotent"</span>
+color = <span class="s">"orange"</span>
+surface = <span class="s">"wash"</span>
+
+<span class="k">[box.audit]</span>
+label = <span class="s">"Digest Log"</span>
+note = <span class="s">"sha256"</span>
+color = <span class="s">"cyan"</span>
+surface = <span class="s">"card"</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check architecture-review.md
 frisket render architecture-review.md -o architecture-review.pptx
 frisket render architecture-review.md -o architecture-review.pdf</pre></div></div>
 </details>
 </article>
 <article class="doc-card" data-doc-kind="deck" id="dark-exec-pitch">
 <header class="doc-head">
-<div><p class="doc-badge">16:9 Dark Deck · Editable PPTX · PDF</p><h2>Proof-Carrying Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, bold statement, and 2×2 card grid templates — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
+<div><p class="doc-badge">4-Slide Dark Deck · Dark Tympan · PPTX</p><h2>Proof-Carrying Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pptx">Editable PPTX</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.html">HTML Slides</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/dark-exec-pitch/dark-exec-pitch.html" title="Proof-Carrying Toolchain — Dark 16:9 Deck" style="height:500px" loading="lazy"></iframe></div>
@@ -270,7 +324,7 @@ frisket render architecture-review.md -o architecture-review.pdf</pre></div></di
 <div class="doc-src-grid"><div class="code"><header><span>dark-exec-pitch.md</span></header><pre tabindex="0"><span class="k">+++</span>
 <span class="k">title </span>=<span class="s"> "Formally Verified Documents &amp; Slides"</span>
 <span class="k">subtitle </span>=<span class="s"> "Executive dark-mode showcase deck"</span>
-<span class="k">kit </span>=<span class="s"> "frisket"</span>
+<span class="k">kit </span>=<span class="s"> "executive"</span>
 <span class="k">kind </span>=<span class="s"> "deck"</span>
 <span class="k">theme </span>=<span class="s"> "dark"</span>
 <span class="k">slide_size </span>=<span class="s"> "gslides"</span>
@@ -282,25 +336,75 @@ frisket render architecture-review.md -o architecture-review.pdf</pre></div></di
 <span class="k">::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is a Compile Error, Never Silent Clipping" }</span>
 <span class="k">:::</span>
 
+<span class="k">::: slide diagram { template = figure, title = "Dark-Theme Tympan Diagram Parity" }</span>
+<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Automatically compiled in Tympan dark theme to match APCA charcoal slide canvas" }</span>
+<span class="k">:::</span>
+
 <span class="k">::: slide matrix { template = grid-2x2, title = "Four Verified Backends" }</span>
 <span class="k">::: card-grid</span>
 <span class="k">::: card { role = blue, title = "Native Vector PDF" }</span>
-Subsetted OpenType fonts and exact vector Bezier diagrams.
+Subsetted OpenType fonts and exact vector Bezier diagrams via `frisket-export-pdf`.
 <span class="k">:::</span>
 
-<span class="k">::: card { role = jade, title = "Editable PPTX" }</span>
-Pure-Rust DrawingML in exact 1/4 EMU coordinates for Slides import.
+<span class="k">::: card { role = jade, title = "Google Docs DOCX" }</span>
+Explicit kit fonts on every run in `frisket-export-docx` with zero Arial fallback.
 <span class="k">:::</span>
 
-<span class="k">::: card { role = iris, title = "Comment-Safe Docs" }</span>
-Sub-paragraph UTF-16 diffs preserve every reviewer thread.
+<span class="k">::: card { role = iris, title = "Editable PPTX" }</span>
+Pure-Rust DrawingML in exact 1/4 EMU coordinates for Google Slides import.
 <span class="k">:::</span>
 
-<span class="k">::: card { role = cyan, title = "HTML Diff Workbench" }</span>
-Per-hunk rich clipboard copy calibrated for enterprise Docs.
+<span class="k">::: card { role = cyan, title = "Offline MCP Server" }</span>
+Stateless JSON-RPC stdio `frisket mcp` lets agents check, fix, and render in-memory.
 <span class="k">:::</span>
 <span class="k">:::</span>
-<span class="k">:::</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check dark-exec-pitch.md
+<span class="k">:::</span></pre></div><div class="code"><header><span>figures/pipeline.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"Order Settlement Pipeline"</span>
+subtitle = <span class="s">"Event-driven ledger replacing polling batch workers"</span>
+imports = [<span class="s">"editorial"</span>]
+flow = <span class="s">"right"</span>
+areas = <span class="s">"""
+  gateway  queue   ledger
+  .        retry   audit
+"""</span>
+edges = <span class="s">'''
+  gateway -&gt; queue: "signed order" [color = "blue"]
+  queue -&gt; ledger: "commit batch" [color = "jade"]
+  queue ~&gt; retry: "transient err" [color = "orange"]
+  ledger -- audit [quiet = true]
+'''</span>
+
+<span class="k">[box.gateway]</span>
+label = <span class="s">"Edge Gateway"</span>
+note = <span class="s">"40 ms p99"</span>
+color = <span class="s">"blue"</span>
+surface = <span class="s">"card"</span>
+
+<span class="k">[box.queue]</span>
+label = <span class="s">"Ledger Queue"</span>
+note = <span class="s">"bounded backpressure"</span>
+color = <span class="s">"iris"</span>
+surface = <span class="s">"tint"</span>
+
+<span class="k">[box.ledger]</span>
+label = <span class="s">"Append Ledger"</span>
+note = <span class="s">"185 ms p99"</span>
+shape = <span class="s">"cylinder"</span>
+color = <span class="s">"jade"</span>
+surface = <span class="s">"card"</span>
+role = <span class="s">"primary"</span>
+
+<span class="k">[box.retry]</span>
+label = <span class="s">"Dead-Letter Replay"</span>
+note = <span class="s">"idempotent"</span>
+color = <span class="s">"orange"</span>
+surface = <span class="s">"wash"</span>
+
+<span class="k">[box.audit]</span>
+label = <span class="s">"Digest Log"</span>
+note = <span class="s">"sha256"</span>
+color = <span class="s">"cyan"</span>
+surface = <span class="s">"card"</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check dark-exec-pitch.md
 frisket render dark-exec-pitch.md -o dark-exec-pitch.pptx
 frisket render dark-exec-pitch.md -o dark-exec-pitch.pdf</pre></div></div>
 </details>

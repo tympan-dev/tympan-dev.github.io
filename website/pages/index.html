@@ -9,7 +9,7 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <pre class="install"><code>curl -fsSL https://tympan-dev.github.io/install.sh | sh</code></pre>
 <a class="button" href="gallery.html">Diagrams gallery <span aria-hidden="true">→</span></a>
 <a class="button ghost" href="documents.html">Documents &amp; Decks <span aria-hidden="true">→</span></a>
-<p class="early">Tympan 0.10.0 ships as one static Linux x86_64 binary (<a href="install.sh">SHA-256 verified installer</a>); Frisket 0.8.0 ships on <a href="https://github.com/tympan-dev/frisket/releases">GitHub Releases</a>.</p>
+<p class="early">Tympan 0.10.0 (<a href="install.sh">install.sh</a>) and Frisket 0.9.0 (<a href="install-frisket.sh">install-frisket.sh</a>) each ship as one static Linux x86_64 musl binary with SHA-256 verification and native stdio MCP servers.</p>
 </div>
 </section>
 
@@ -33,9 +33,9 @@ description: One press for agents: Tympan sets diagrams, sequences, timelines, a
 <div class="tool-links"><a href="gallery.html">Browse diagrams →</a><a href="https://github.com/tympan-dev/tympan">tympan-dev/tympan ↗</a></div>
 </article>
 <article class="tool-card">
-<p class="tool-tag">frisket 0.8.0 · documents &amp; 16:9 decks</p>
+<p class="tool-tag">frisket 0.9.0 · documents &amp; 16:9 decks</p>
 <h3>Frisket</h3>
-<p>Turing-incomplete Strict Semantic Markdown typesetter over Knuth–Plass line breaking, penalty pagination, and Swiss 16:9 grids. Embeds Tympan diagrams directly in-process as exact vector Béziers in PDF and 288 DPI 3× PNG in <code>.docx</code>, HTML, and <code>.pptx</code>.</p>
+<p>Turing-incomplete Strict Semantic Markdown typesetter over Knuth–Plass line breaking, penalty pagination, and Swiss 16:9 grids. Embeds Tympan diagrams directly in-process (auto light/dark matched) and serves agents offline over stdio via <code>frisket mcp</code>.</p>
 <ul>
 <li><strong>Outputs:</strong> Pure-Rust Google-Docs <code>.docx</code> &amp; 16:9 <code>.pptx</code>, 1- &amp; 2-col vector PDF, offline HTML Diff-Hunk Workbench, comment-safe Google Docs &amp; Slides patches, <code>.typ</code>.</li>
 <li><strong>Proved:</strong> 31 Lean 4 kernel claims (31 mutants killed), 3 Alloy 6 + 3 TLA+ specs, 0 panics, 0 unsafe.</li>

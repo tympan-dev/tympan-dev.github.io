@@ -364,8 +364,10 @@ def build(out):
         meta, body = read_page(page)
         (out / page.name).write_text(layout(page.name, meta, body))
     (out / ".nojekyll").touch()
-    # The installer of the latest release, served from the root; byte for byte the release's own.
+    # The installers of the latest releases, served from the root; byte for byte the releases' own.
     shutil.copy(SRC / "install.sh", out / "install.sh")
+    if (SRC / "install-frisket.sh").is_file():
+        shutil.copy(SRC / "install-frisket.sh", out / "install-frisket.sh")
 
 
 def check(out):

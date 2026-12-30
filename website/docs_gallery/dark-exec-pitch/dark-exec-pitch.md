@@ -1,7 +1,7 @@
 +++
 title = "Formally Verified Documents & Slides"
 subtitle = "Executive dark-mode showcase deck"
-kit = "frisket"
+kit = "executive"
 kind = "deck"
 theme = "dark"
 slide_size = "gslides"
@@ -13,22 +13,26 @@ slide_size = "gslides"
 ::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is a Compile Error, Never Silent Clipping" }
 :::
 
+::: slide diagram { template = figure, title = "Dark-Theme Tympan Diagram Parity" }
+::: figure arch { src = "figures/pipeline.toml", caption = "Automatically compiled in Tympan dark theme to match APCA charcoal slide canvas" }
+:::
+
 ::: slide matrix { template = grid-2x2, title = "Four Verified Backends" }
 ::: card-grid
 ::: card { role = blue, title = "Native Vector PDF" }
-Subsetted OpenType fonts and exact vector Bezier diagrams.
+Subsetted OpenType fonts and exact vector Bezier diagrams via `frisket-export-pdf`.
 :::
 
-::: card { role = jade, title = "Editable PPTX" }
-Pure-Rust DrawingML in exact 1/4 EMU coordinates for Slides import.
+::: card { role = jade, title = "Google Docs DOCX" }
+Explicit kit fonts on every run in `frisket-export-docx` with zero Arial fallback.
 :::
 
-::: card { role = iris, title = "Comment-Safe Docs" }
-Sub-paragraph UTF-16 diffs preserve every reviewer thread.
+::: card { role = iris, title = "Editable PPTX" }
+Pure-Rust DrawingML in exact 1/4 EMU coordinates for Google Slides import.
 :::
 
-::: card { role = cyan, title = "HTML Diff Workbench" }
-Per-hunk rich clipboard copy calibrated for enterprise Docs.
+::: card { role = cyan, title = "Offline MCP Server" }
+Stateless JSON-RPC stdio `frisket mcp` lets agents check, fix, and render in-memory.
 :::
 :::
 :::

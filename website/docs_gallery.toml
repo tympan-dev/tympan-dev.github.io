@@ -44,16 +44,16 @@ commands = [
 [[item]]
 id = "architecture-review"
 name = "Order Pipeline v2 — 16:9 Slide Deck"
-words = "Swiss 16:9 presentation with title cover, Müller-Brockmann harmonized three-card grid, table slide, speaker notes, checked 16:9 PDF, and pure-Rust editable .pptx."
+words = "Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.10 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx."
 kind = "deck"
-badge = "16:9 Light Deck · Editable PPTX · PDF"
+badge = "4-Slide Light Deck · Live Tympan · PPTX"
 preview_height = 500
 downloads = [
   { label = "Editable PPTX", ext = "pptx" },
   { label = "16:9 Vector PDF", ext = "pdf" },
   { label = "HTML Slides", ext = "html" },
 ]
-files = ["architecture-review.md"]
+files = ["architecture-review.md", "figures/pipeline.toml"]
 commands = [
   "frisket check architecture-review.md",
   "frisket render architecture-review.md -o architecture-review.pptx",
@@ -63,16 +63,16 @@ commands = [
 [[item]]
 id = "dark-exec-pitch"
 name = "Proof-Carrying Toolchain — Dark 16:9 Deck"
-words = "APCA-verified dark-mode 16:9 executive deck with title, bold statement, and 2×2 card grid templates — compiled to PDF, HTML, and pure-Rust DrawingML .pptx."
+words = "APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx."
 kind = "deck"
-badge = "16:9 Dark Deck · Editable PPTX · PDF"
+badge = "4-Slide Dark Deck · Dark Tympan · PPTX"
 preview_height = 500
 downloads = [
   { label = "Editable PPTX", ext = "pptx" },
   { label = "16:9 Vector PDF", ext = "pdf" },
   { label = "HTML Slides", ext = "html" },
 ]
-files = ["dark-exec-pitch.md"]
+files = ["dark-exec-pitch.md", "figures/pipeline.toml"]
 commands = [
   "frisket check dark-exec-pitch.md",
   "frisket render dark-exec-pitch.md -o dark-exec-pitch.pptx",

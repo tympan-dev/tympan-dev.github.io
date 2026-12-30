@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documents &amp; 16:9 Decks Gallery — Frisket</title>
-<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.1.1 with native in-process Tympan 0.11.1 vector figures.">
+<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.2.0 with native in-process Tympan 0.12.0 vector figures.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://tympan-dev.github.io/documents.html">
 <link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
 <meta property="og:title" content="Documents &amp; 16:9 Decks Gallery — Frisket">
-<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.1.1 with native in-process Tympan 0.11.1 vector figures.">
+<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.2.0 with native in-process Tympan 0.12.0 vector figures.">
 <meta property="og:url" content="https://tympan-dev.github.io/documents.html">
 <meta property="og:image" content="https://tympan-dev.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,9 @@
 </header>
 <main>
 <section class="page-head">
-<p class="eyebrow">Frisket 1.1.1 · Companion Document &amp; Slide Typesetter</p>
+<p class="eyebrow">Frisket 1.2.0 · Companion Document &amp; Slide Typesetter</p>
 <h1>Documents &amp; 16:9 Decks</h1>
-<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 1.1.1 with native in-process Tympan 0.11.1 figures — verified against 38 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, KPI <code>metrics</code> slides, side-by-side <code>figure-grid</code> layouts, multi-tab <code>@OnlyCurrentDoc</code> Apps Script v2 sync (<code>frisket apps-script</code> &amp; <code>frisket reconcile --empty</code>), stateless stdio <code>frisket mcp</code>, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
+<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 1.2.0 with native in-process Tympan 0.12.0 figures — verified against 38 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, KPI <code>metrics</code> slides, side-by-side <code>figure-grid</code> layouts, multi-tab <code>@OnlyCurrentDoc</code> Apps Script v2 sync (<code>frisket apps-script</code> &amp; <code>frisket reconcile --empty</code>), stateless stdio <code>frisket mcp</code>, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
 </section>
 
 <div class="index">
@@ -40,7 +40,7 @@
 <div class="doc-cards">
 <article class="doc-card" data-doc-kind="document" id="rfc-pipeline">
 <header class="doc-head">
-<div><p class="doc-badge">Pageless DOCX · 2-page PDF · HTML Workbench</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan 0.10 vector figure (288 DPI exact parity), colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography.</p></div>
+<div><p class="doc-badge">Pageless DOCX · 2-page PDF · HTML Workbench</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan 0.12 vector figure (288 DPI exact parity), colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.docx">Google Docs (.docx)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.pdf">PDF (vector Tympan)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.html">HTML Workbench</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.typ">Typst (.typ)</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/rfc-pipeline/rfc-pipeline.html" title="Order Pipeline v2 — Architecture RFC" style="height:540px" loading="lazy"></iframe></div>
@@ -72,10 +72,10 @@ sign-off from storage, payments, and reliability owners.
 
 <span class="k"># System Architecture {#architecture}</span>
 
-The diagram below is compiled directly in-process by Tympan `v0.10.0` and embedded as exact vector
+The diagram below is compiled directly in-process by Tympan `v0.12.0` and embedded as exact vector
 Bézier paths in PDF (and 3x rasterized PNG in HTML and `.pptx`):
 
-<span class="k">::: figure pipeline { src = "figures/pipeline.toml", caption = "End-to-end event-driven order pipeline compiled in-process by Tympan 0.10.0" }</span>
+<span class="k">::: figure pipeline { src = "figures/pipeline.toml", caption = "End-to-end event-driven order pipeline compiled in-process by Tympan 0.12.0" }</span>
 
 Transient write faults route into [dead-letter-replay]{ service = orange }, while every committed
 batch emits a verifiable SHA-256 checkpoint into [digest-log]{ service = slate }. If a diagram
@@ -180,7 +180,7 @@ grammar with a Lean-4 proved page, slide, and UTF-16 patch kernel @cite:knuth198
 <span class="k"># The Shared Integer Unit Law {#units}</span>
 
 Every backend in the Tympan + Frisket press—vector PDF, outlined SVG, OOXML `.pptx`, Google Docs,
-and Google Slides—operates over one exact integer sub-unit (`1 in = 3,657,600 sub = 4 EMU`).
+and Google Slides—operates over one exact integer sub-unit (`1 in = 3,657,600 sub = 914,400 EMU`).
 Because every metric, millimeter, point, pixel, and EMU is an exact integer multiple of `sub`,
 layout calculations require zero floating-point arithmetic.
 
@@ -209,7 +209,7 @@ frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
 </article>
 <article class="doc-card" data-doc-kind="deck" id="architecture-review">
 <header class="doc-head">
-<div><p class="doc-badge">5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.10 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
+<div><p class="doc-badge">5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.12 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/architecture-review/architecture-review.pptx">Editable PPTX</a><a class="doc-dl" href="docs/architecture-review/architecture-review.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/architecture-review/architecture-review.html">HTML Slides</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/architecture-review/architecture-review.html" title="Order Pipeline v2 — 16:9 Slide Deck" style="height:500px" loading="lazy"></iframe></div>
@@ -269,7 +269,7 @@ Highlight how all three cards share exact Muller-Brockmann harmonized height.
 <span class="k">:::</span>
 
 <span class="k">::: slide topology { template = figure, title = "Event-Driven Settlement Topology" }</span>
-<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Compiled in-process by Tympan 0.10.0 (exact 1:1 parity in PDF &amp; 3x PNG in PPTX)" }</span>
+<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Compiled in-process by Tympan 0.12.0 (exact 1:1 parity in PDF &amp; 3x PNG in PPTX)" }</span>
 <span class="k">::: notes</span>
 Walk through the hot path from Edge Gateway through Ledger Queue to Append Ledger.
 <span class="k">:::</span>

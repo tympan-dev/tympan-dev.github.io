@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "website"
 PUBLIC = ROOT / "public"
-SITE = "https://tympan-dev.github.io"
+SITE = "https://tympan.dev"
 ORG = "https://github.com/tympan-dev/"
 REPO = "https://github.com/tympan-dev/tympan"
 FRISKET_REPO = "https://github.com/tympan-dev/frisket"
@@ -343,6 +343,8 @@ def build(out):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(SRC / "assets", out / "assets")
+    # GitHub Pages reads its custom domain from this file in the published branch.
+    (out / "CNAME").write_text(SITE.removeprefix("https://") + "\n")
     missing = [str(path.relative_to(ROOT)) for figure in figures()
                for file in figure["files"] + outputs(figure)
                if not (path := SRC / "gallery" / figure["id"] / file).is_file()]

@@ -1,7 +1,7 @@
 # tympan-dev.github.io
 
 Source of the website for [Tympan](https://github.com/tympan-dev/tympan), a diagram typesetter
-for agents. Live at <https://tympan-dev.github.io>.
+for agents. Live at <https://tympan.dev>.
 
 ## Build and preview
 

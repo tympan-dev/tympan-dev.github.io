@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documents &amp; 16:9 Decks Gallery — Frisket</title>
-<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.2.1 with native in-process Tympan 0.12.1 vector figures.">
+<meta name="description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.3.1 with native in-process Tympan 0.12.2 vector figures.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://tympan.dev/documents.html">
 <link rel="icon" href="assets/brand/tympan-mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tympan">
 <meta property="og:title" content="Documents &amp; 16:9 Decks Gallery — Frisket">
-<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.2.1 with native in-process Tympan 0.12.1 vector figures.">
+<meta property="og:description" content="Checked engineering RFCs, two-column academic briefs, and Swiss 16:9 slide decks compiled by Frisket 1.3.1 with native in-process Tympan 0.12.2 vector figures.">
 <meta property="og:url" content="https://tympan.dev/documents.html">
 <meta property="og:image" content="https://tympan.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,17 +30,246 @@
 </header>
 <main>
 <section class="page-head">
-<p class="eyebrow">Frisket 1.2.1 · Companion Document &amp; Slide Typesetter</p>
+<p class="eyebrow">Frisket 1.3.1 · Companion Document &amp; Slide Typesetter</p>
 <h1>Documents &amp; 16:9 Decks</h1>
-<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 1.2.1 with native in-process Tympan 0.12.1 figures — verified against 38 Lean 4 kernel claims with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, KPI <code>metrics</code> slides, side-by-side <code>figure-grid</code> layouts, multi-tab <code>@OnlyCurrentDoc</code> Apps Script v2 sync (<code>frisket apps-script</code> &amp; <code>frisket reconcile --empty</code>), stateless stdio <code>frisket mcp</code>, zero overfull lines, zero clipped slides, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan.dev/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
+<p class="lede">Every document and presentation below was compiled offline from Strict Semantic Markdown by Frisket 1.3.1 with native in-process Tympan 0.12.2 figures — checked by code that rests on 38 Lean 4 kernel claims, with pure-Rust <code>.docx</code> / <code>.pptx</code> exporters, KPI <code>metrics</code> slides, side-by-side <code>figure-grid</code> layouts, multi-tab <code>@OnlyCurrentDoc</code> Apps Script v2 sync (<code>frisket apps-script</code> &amp; <code>frisket reconcile --empty</code>), stateless stdio <code>frisket mcp</code>, typeset formulas, charts read from data files, and comment-safe Google Docs / Slides diffs. Install with <code>curl -fsSL https://tympan.dev/install-frisket.sh | sh</code> or browse <a href="gallery.html">Diagrams Gallery →</a></p>
 </section>
 
 <div class="index">
 <fieldset class="filters"><legend>Show</legend><label><input type="radio" name="doc-kind" id="df-all" checked>All</label><label><input type="radio" name="doc-kind" id="df-document">Documents</label><label><input type="radio" name="doc-kind" id="df-deck">16:9 Slide Decks</label></fieldset>
 <div class="doc-cards">
+<article class="doc-card" data-doc-kind="document" id="glacier-report">
+<header class="doc-head">
+<div><p class="doc-badge">3-page PDF · DOCX · Formulas &amp; Live Charts</p><h2>Skarn Glacier Since 1990 — Field Report</h2><p>A chart drawn from its CSV file with a widening forecast, typeset numbered formulas, a named table, nested lists, a decision box and a list of references, all in one page of Markdown.</p></div>
+<div class="doc-actions"><a class="doc-dl" href="docs/glacier-report/glacier-report.pdf">PDF</a><a class="doc-dl" href="docs/glacier-report/glacier-report.docx">Google Docs (.docx)</a><a class="doc-dl" href="docs/glacier-report/glacier-report.html">HTML Preview</a><a class="doc-dl" href="docs/glacier-report/glacier-report.typ">Typst (.typ)</a></div>
+</header>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/glacier-report/glacier-report.html" title="Skarn Glacier Since 1990 — Field Report" style="height:540px" loading="lazy"></iframe></div>
+<details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
+<div class="doc-src-grid"><div class="code"><header><span>glacier-report.md</span></header><pre tabindex="0"><span class="k">+++</span>
+<span class="k">title </span>=<span class="s"> "Skarn Glacier Since 1990"</span>
+<span class="k">subtitle </span>=<span class="s"> "What the stakes say, and how long the old hut has left"</span>
+<span class="k">kit </span>=<span class="s"> "editorial"</span>
+<span class="k">page </span>=<span class="s"> "letter"</span>
+<span class="k">numbering </span>=<span class="s"> true</span>
+
+[meta]
+<span class="k">author </span>=<span class="s"> "The Skarn field station"</span>
+<span class="k">date </span>=<span class="s"> "2026-12-12"</span>
+
+[cite]
+<span class="k">flow </span>=<span class="s"> "Handbook of Valley Ice, chapter 4: how ice flows under its own weight."</span>
+<span class="k">stakes </span>=<span class="s"> "Skarn Station, Stake Readings 1990 to 2026, station archive."</span>
+<span class="k">+++</span>
+
+<span class="k"># In short {#short}</span>
+
+The front has gone back 677 metres since 1990 @cite:stakes. At the rate we expect, it passes the
+old hut in about 2048, as @fig:front shows.
+
+<span class="k">::: callout { title = "What we ask for", role = decision }</span>
+Move the hut's stores and records by the summer of 2040. Until then the front stays short of the
+hut across our whole 8 in 10 range. From 2041 it does not.
+<span class="k">:::</span>
+
+<span class="k"># What the front has done {#front-sec}</span>
+
+<span class="k">::: figure front { src = "figures/glacier.toml", caption = "The front, measured to 2026 and expected to 2060. Drawn from the station's own table." }</span>
+
+The loss is quickening: 100 metres in the first ten years, 187 in the next ten and 209 in the ten
+after that. The ranges in @fig:front hold the front in 5 cases of 10 and in 8 of 10.
+
+<span class="k"># How we get from stakes to a forecast {#method}</span>
+
+<span class="k">::: figure survey { src = "figures/survey.toml", caption = "Each year's survey sets the model, and the next year's checks it" }</span>
+
+Ice deforms faster than in step with the load on it @cite:flow. With shear stress τ and a
+softness *A* that grows with warmth, the rate is
+
+<span class="k">$$ {#glen}</span>
+\dot{\varepsilon} = A\,\tau^{3}, \qquad \tau = \rho\, g\, h \sin\alpha
+<span class="k">$$</span>
+
+and the front moves by what the ice brings less what the summer takes:
+
+<span class="k">$$ {#front-law}</span>
+\frac{dL}{dt} = \frac{1}{h}\left( \int_{0}^{L} b(x)\, dx - m\, T_{s} \right)
+<span class="k">$$</span>
+
+Only the softness *A* in @eq:glen and the melt *m* in @eq:front-law are fitted. The rest is measured:
+
+- On the ice, by hand
+  - forty stakes, read each month
+  - snow depth at twelve of them
+- From the air and the mast
+  - the front and the surface height, once a year
+  - the summer warmth, every hour
+
+<span class="k"># How far it may be {#ranges}</span>
+
+@tbl:years gives the same forecast as numbers.
+
+<span class="k">::: table years { caption = "Metres from the front of 1990" }</span>
+
+<span class="c">| Year | Expected | 5 in 10 | 8 in 10 |</span>
+<span class="c">| ---: | ---: | :---: | :---: |</span>
+<span class="c">| 2027 | −707 | −714 to −700 | −720 to −694 |</span>
+<span class="c">| 2041 | −1,154 | −1,278 to −1,038 | −1,405 to −932 |</span>
+<span class="c">| 2048 | −1,395 | −1,596 to −1,213 | −1,802 to −1,051 |</span>
+<span class="c">| 2060 | −1,836 | −2,195 to −1,522 | −2,567 to −1,255 |</span>
+
+<span class="k">:::</span>
+
+The hut stands at −1,400 metres. The front may reach it as early as 2041, and in the mildest cases
+not before 2060.</pre></div><div class="code"><header><span>figures/glacier.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"How far the Skarn glacier has gone, and may go"</span>
+<span class="long">alt = <span class="s">"The glacier's front has gone back about 700 metres since 1990. The forecast to 2060 takes it past the old hut in about 2048, with a widening range."</span></span>
+
+<span class="k">[chart.front]</span>
+subtitle = <span class="s">"Metres from the front of 1990"</span>
+size = [<span class="n">830</span>, <span class="n">440</span>]
+data = <span class="s">"glacier.csv"</span>
+x = <span class="s">"year"</span>
+y = { to = <span class="n">0</span>, unit = <span class="s">"m"</span> }
+series = [
+  { column = <span class="s">"measured"</span>, label = <span class="s">"Measured"</span>, color = <span class="s">"blue"</span>, end_label = <span class="n">false</span> },
+  { column = <span class="s">"expected"</span>, label = <span class="s">"Expected"</span>, color = <span class="s">"orange"</span> },
+]
+bands = [
+  { y = [<span class="s">"lo8"</span>, <span class="s">"hi8"</span>], label = <span class="s">"8 in 10"</span>, color = <span class="s">"orange"</span> },
+  { y = [<span class="s">"lo5"</span>, <span class="s">"hi5"</span>], label = <span class="s">"5 in 10"</span>, color = <span class="s">"orange"</span> },
+]
+lines = [{ y = <span class="n">-1400</span>, label = <span class="s">"The old hut"</span>, color = <span class="s">"red"</span> }]</pre></div><div class="code"><header><span>figures/glacier.csv</span></header><pre tabindex="0">year,measured,expected,lo5,hi5,lo8,hi8
+1990,0,,,,,
+1991,0,,,,,
+1992,-10,,,,,
+1993,-13,,,,,
+1994,-23,,,,,
+1995,-34,,,,,
+1996,-47,,,,,
+1997,-55,,,,,
+1998,-77,,,,,
+1999,-86,,,,,
+2000,-100,,,,,
+2001,-118,,,,,
+2002,-134,,,,,
+2003,-160,,,,,
+2004,-175,,,,,
+2005,-189,,,,,
+2006,-215,,,,,
+2007,-237,,,,,
+2008,-250,,,,,
+2009,-266,,,,,
+2010,-287,,,,,
+2011,-317,,,,,
+2012,-344,,,,,
+2013,-366,,,,,
+2014,-371,,,,,
+2015,-398,,,,,
+2016,-413,,,,,
+2017,-425,,,,,
+2018,-444,,,,,
+2019,-470,,,,,
+2020,-496,,,,,
+2021,-540,,,,,
+2022,-565,,,,,
+2023,-586,,,,,
+2024,-622,,,,,
+2025,-651,,,,,
+2026,-677,-677,-677,-677,-677,-677
+2027,,-707,-714,-700,-720,-694
+2028,,-737,-751,-724,-764,-711
+2029,,-768,-789,-748,-809,-728
+2030,,-799,-827,-772,-855,-745
+2031,,-830,-865,-795,-901,-762
+2032,,-861,-905,-819,-948,-779
+2033,,-893,-944,-843,-996,-796
+2034,,-925,-984,-867,-1045,-813
+2035,,-957,-1025,-892,-1094,-830
+2036,,-989,-1066,-916,-1144,-847
+2037,,-1021,-1107,-940,-1195,-864
+2038,,-1054,-1149,-965,-1246,-881
+2039,,-1087,-1192,-989,-1298,-898
+2040,,-1120,-1235,-1014,-1351,-915
+2041,,-1154,-1278,-1038,-1405,-932
+2042,,-1188,-1322,-1063,-1460,-949
+2043,,-1222,-1367,-1088,-1515,-966
+2044,,-1256,-1412,-1113,-1571,-983
+2045,,-1290,-1457,-1138,-1627,-1000
+2046,,-1325,-1503,-1163,-1685,-1017
+2047,,-1360,-1549,-1188,-1743,-1034
+2048,,-1395,-1596,-1213,-1802,-1051
+2049,,-1430,-1643,-1239,-1862,-1068
+2050,,-1466,-1691,-1264,-1922,-1085
+2051,,-1502,-1739,-1289,-1983,-1102
+2052,,-1538,-1788,-1315,-2045,-1119
+2053,,-1574,-1837,-1341,-2108,-1136
+2054,,-1611,-1887,-1366,-2171,-1153
+2055,,-1648,-1937,-1392,-2235,-1170
+2056,,-1685,-1988,-1418,-2300,-1187
+2057,,-1722,-2039,-1444,-2365,-1204
+2058,,-1760,-2091,-1470,-2432,-1221
+2059,,-1798,-2143,-1496,-2499,-1238
+2060,,-1836,-2195,-1522,-2567,-1255</pre></div><div class="code"><header><span>figures/survey.toml</span></header><pre tabindex="0"><span class="k">[figure]</span>
+title = <span class="s">"From stake to forecast"</span>
+<span class="long">alt = <span class="s">"Stakes, a drone and a weather mast feed the yearly survey; the survey sets the melt model, which gives the forecast, and next year's survey checks it."</span></span>
+areas = <span class="s">"""
+stakes . .
+drone survey model
+mast . forecast
+"""</span>
+<span class="k">[box.stakes]</span>
+label = <span class="s">"Forty stakes"</span>
+note = <span class="s">"read each month"</span>
+color = <span class="s">"blue"</span>
+<span class="k">[box.drone]</span>
+label = <span class="s">"Drone"</span>
+note = <span class="s">"one flight in August"</span>
+color = <span class="s">"blue"</span>
+<span class="k">[box.mast]</span>
+label = <span class="s">"Weather mast"</span>
+note = <span class="s">"warmth by the hour"</span>
+color = <span class="s">"blue"</span>
+<span class="k">[box.survey]</span>
+label = <span class="s">"Yearly survey"</span>
+note = <span class="s">"front, height, melt"</span>
+color = <span class="s">"iris"</span>
+<span class="k">[box.model]</span>
+label = <span class="s">"Melt model"</span>
+note = <span class="s">"two constants"</span>
+color = <span class="s">"green"</span>
+<span class="k">[box.forecast]</span>
+label = <span class="s">"Forecast"</span>
+note = <span class="s">"to 2060"</span>
+color = <span class="s">"green"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"stakes"</span>
+to = <span class="s">"survey"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"drone"</span>
+to = <span class="s">"survey"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"mast"</span>
+to = <span class="s">"survey"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"survey"</span>
+to = <span class="s">"model"</span>
+label = <span class="s">"fit"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"model"</span>
+to = <span class="s">"forecast"</span>
+label = <span class="s">"run"</span>
+<span class="k">[[edge]]</span>
+from = <span class="s">"forecast"</span>
+to = <span class="s">"survey"</span>
+label = <span class="s">"check"</span>
+style = <span class="s">"dashed"</span></pre></div><div class="code"><header><span>Compile it</span></header><pre tabindex="0">frisket check glacier-report.md
+frisket render glacier-report.md -o glacier-report.pdf
+frisket render glacier-report.md -o glacier-report.docx</pre></div></div>
+</details>
+</article>
 <article class="doc-card" data-doc-kind="document" id="rfc-pipeline">
 <header class="doc-head">
-<div><p class="doc-badge">Pageless DOCX · 2-page PDF · HTML Workbench</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan 0.12 vector figure (288 DPI exact parity), colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography.</p></div>
+<div><p class="doc-badge">Pageless DOCX · 2-page PDF · HTML Workbench</p><h2>Order Pipeline v2 — Architecture RFC</h2><p>Strict Semantic Markdown with a live in-process Tympan vector figure, colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.docx">Google Docs (.docx)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.pdf">PDF (vector Tympan)</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.html">HTML Workbench</a><a class="doc-dl" href="docs/rfc-pipeline/rfc-pipeline.typ">Typst (.typ)</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/rfc-pipeline/rfc-pipeline.html" title="Order Pipeline v2 — Architecture RFC" style="height:540px" loading="lazy"></iframe></div>
@@ -148,7 +377,7 @@ frisket render rfc-pipeline.md -o rfc-pipeline.html</pre></div></div>
 </article>
 <article class="doc-card" data-doc-kind="document" id="academic-brief">
 <header class="doc-head">
-<div><p class="doc-badge">2-col PDF · DOCX · Math &amp; Citations</p><h2>Exact Integer Calculi — 2-Column Paper</h2><p>Two-column academic PDF flow (linearizing cleanly to 1-column HTML), numbered equation @eq:badness, [cite] bibliography, and optical hanging punctuation.</p></div>
+<div><p class="doc-badge">2-col PDF · DOCX · Math &amp; Citations</p><h2>Exact Integer Calculi — 2-Column Paper</h2><p>Two-column academic PDF flow (linearizing cleanly to 1-column HTML), typeset numbered equation, and a list of references.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/academic-brief/academic-brief.pdf">2-Column PDF</a><a class="doc-dl" href="docs/academic-brief/academic-brief.docx">Google Docs (.docx)</a><a class="doc-dl" href="docs/academic-brief/academic-brief.html">HTML Preview</a><a class="doc-dl" href="docs/academic-brief/academic-brief.typ">Typst (.typ)</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/academic-brief/academic-brief.html" title="Exact Integer Calculi — 2-Column Paper" style="height:540px" loading="lazy"></iframe></div>
@@ -175,7 +404,7 @@ frisket render rfc-pipeline.md -o rfc-pipeline.html</pre></div></div>
 Modern agent-generated technical documents routinely fail silently: labels clip inside narrow
 columns, tables overrun margins, and re-importing a revised document destroys reviewer comment
 anchors. Frisket resolves these failures by pairing a Turing-incomplete Strict Semantic Markdown
-grammar with a Lean-4 proved page, slide, and UTF-16 patch kernel @cite:knuth1981.
+grammar with a small kernel of page, slide and patch checks proved in Lean 4 @cite:knuth1981.
 
 <span class="k"># The Shared Integer Unit Law {#units}</span>
 
@@ -209,7 +438,7 @@ frisket render academic-brief.md -o academic-brief.typ</pre></div></div>
 </article>
 <article class="doc-card" data-doc-kind="deck" id="architecture-review">
 <header class="doc-head">
-<div><p class="doc-badge">5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.12 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
+<div><p class="doc-badge">5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX</p><h2>Order Pipeline v2 — 16:9 Slide Deck</h2><p>Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/architecture-review/architecture-review.pptx">Editable PPTX</a><a class="doc-dl" href="docs/architecture-review/architecture-review.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/architecture-review/architecture-review.html">HTML Slides</a></div>
 </header>
 <div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/architecture-review/architecture-review.html" title="Order Pipeline v2 — 16:9 Slide Deck" style="height:500px" loading="lazy"></iframe></div>
@@ -269,7 +498,7 @@ Highlight how all three cards share exact Muller-Brockmann harmonized height.
 <span class="k">:::</span>
 
 <span class="k">::: slide topology { template = figure, title = "Event-Driven Settlement Topology" }</span>
-<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Compiled in-process by Tympan 0.12.1 (exact 1:1 parity in PDF &amp; 3x PNG in PPTX)" }</span>
+<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Drawn in process by Tympan: vectors in the PDF, a 3x PNG in the PPTX" }</span>
 <span class="k">::: notes</span>
 Walk through the hot path from Edge Gateway through Ledger Queue to Append Ledger.
 <span class="k">:::</span>
@@ -335,13 +564,13 @@ frisket render architecture-review.md -o architecture-review.pdf</pre></div></di
 </article>
 <article class="doc-card" data-doc-kind="deck" id="dark-exec-pitch">
 <header class="doc-head">
-<div><p class="doc-badge">5-Slide Dark Deck · KPI Metrics · Dark Tympan · PPTX</p><h2>Proof-Carrying Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
+<div><p class="doc-badge">5-Slide Dark Deck · KPI Metrics · Dark Tympan · PPTX</p><h2>The Toolchain — Dark 16:9 Deck</h2><p>APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx.</p></div>
 <div class="doc-actions"><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pptx">Editable PPTX</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.pdf">16:9 Vector PDF</a><a class="doc-dl" href="docs/dark-exec-pitch/dark-exec-pitch.html">HTML Slides</a></div>
 </header>
-<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/dark-exec-pitch/dark-exec-pitch.html" title="Proof-Carrying Toolchain — Dark 16:9 Deck" style="height:500px" loading="lazy"></iframe></div>
+<div class="doc-frame-wrap"><iframe class="doc-frame" src="docs/dark-exec-pitch/dark-exec-pitch.html" title="The Toolchain — Dark 16:9 Deck" style="height:500px" loading="lazy"></iframe></div>
 <details class="doc-src"><summary>Inspect Strict Semantic Markdown source &amp; commands</summary>
 <div class="doc-src-grid"><div class="code"><header><span>dark-exec-pitch.md</span></header><pre tabindex="0"><span class="k">+++</span>
-<span class="k">title </span>=<span class="s"> "Formally Verified Documents &amp; Slides"</span>
+<span class="k">title </span>=<span class="s"> "Checked Documents &amp; Slides"</span>
 <span class="k">subtitle </span>=<span class="s"> "Executive dark-mode showcase deck"</span>
 <span class="k">kit </span>=<span class="s"> "executive"</span>
 <span class="k">kind </span>=<span class="s"> "deck"</span>
@@ -349,16 +578,16 @@ frisket render architecture-review.md -o architecture-review.pdf</pre></div></di
 <span class="k">slide_size </span>=<span class="s"> "gslides"</span>
 <span class="k">+++</span>
 
-<span class="k">::: slide hero { template = title, kicker = "Tympan + Frisket", title = "Proof-Carrying Editorial Toolchain", subtitle = "Zero-clipping 16:9 decks with APCA-verified dark contrast" }</span>
+<span class="k">::: slide hero { template = title, kicker = "Tympan + Frisket", title = "A Toolchain That Says No", subtitle = "Diagrams, documents and decks, checked before they are written" }</span>
 <span class="k">:::</span>
 
-<span class="k">::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is a Compile Error, Never Silent Clipping" }</span>
+<span class="k">::: slide thesis { template = statement, kicker = "Core Principle", title = "Overflow Is an Error, Not a Clipped Slide" }</span>
 <span class="k">:::</span>
 
-<span class="k">::: slide proof { template = metrics, title = "Verified by Construction" }</span>
+<span class="k">::: slide proof { template = metrics, title = "What Stands Behind It" }</span>
 <span class="k">::: card-grid</span>
-<span class="k">::: card { role = blue, metric = "38 / 38", title = "Lean 4 Kernel Claims" }</span>
-Every page bound, figure aspect law, and UTF-16 patch proved over Rust.
+<span class="k">::: card { role = blue, metric = "38", title = "Lean 4 Kernel Claims" }</span>
+Small yes or no checks and unit laws, proved in Lean over the Rust. The rest is tested.
 <span class="k">:::</span>
 
 <span class="k">::: card { role = jade, metric = "0", title = "Panics &amp; Unsafe" }</span>
@@ -371,18 +600,18 @@ Byte-identical PDF, DOCX, PPTX, and HTML across native and static musl.
 <span class="k">:::</span>
 <span class="k">:::</span>
 
-<span class="k">::: slide diagram { template = figure, title = "Dark-Theme Tympan Diagram Parity" }</span>
-<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "Automatically compiled in Tympan dark theme to match APCA charcoal slide canvas" }</span>
+<span class="k">::: slide diagram { template = figure, title = "One Figure, Light or Dark" }</span>
+<span class="k">::: figure arch { src = "figures/pipeline.toml", caption = "The same source as the light deck, drawn for a dark slide" }</span>
 <span class="k">:::</span>
 
-<span class="k">::: slide matrix { template = grid-2x2, title = "Four Verified Backends" }</span>
+<span class="k">::: slide matrix { template = grid-2x2, title = "Four Ways Out" }</span>
 <span class="k">::: card-grid</span>
 <span class="k">::: card { role = blue, title = "Native Vector PDF" }</span>
 Subsetted OpenType fonts and exact vector Bezier diagrams via `frisket-export-pdf`.
 <span class="k">:::</span>
 
 <span class="k">::: card { role = jade, title = "Google Docs DOCX" }</span>
-Explicit kit fonts on every run in `frisket-export-docx` with zero Arial fallback.
+Explicit kit fonts on every run in `frisket-export-docx` so no other face steps in.
 <span class="k">:::</span>
 
 <span class="k">::: card { role = iris, title = "Editable PPTX" }</span>

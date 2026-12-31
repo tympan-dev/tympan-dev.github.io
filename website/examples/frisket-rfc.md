@@ -14,7 +14,7 @@ Replaces polling settlement with a bounded ledger queue. See @fig:pipeline.
 Reversible per-tenant rollout with [Accepted]{ badge = jade } sign-off.
 :::
 
-::: figure pipeline { src = "figures/pipeline.toml", caption = "Vector Tympan 0.12 figure" }
+::: figure pipeline { src = "figures/pipeline.toml", caption = "Vector Tympan figure" }
 
 | Stage | Baseline | Target |
 | --- | ---: | ---: |

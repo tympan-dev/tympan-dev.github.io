@@ -12,7 +12,7 @@
 
 = Executive Summary <sec-summary>
 
-This RFC replaces the legacy polling settlement worker with an event-driven pipeline linking #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[edge-gateway], #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[ledger-queue], and #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[append-ledger]. See @sec-architecture and @fig-pipeline for the 40~ms edge ingest budget.
+This RFC replaces the legacy polling settlement worker with an event-driven pipeline linking #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[edge-gateway], #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[ledger-queue], and #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[append-ledger]. See #link(<sec-architecture>)[System Architecture] and @fig-pipeline for the 40~ms edge ingest budget.
 
 #block(fill: rgb("#f5f7fa"), inset: 10pt, stroke: (left: 3pt + rgb("#3b6fb6")))[
   *Architecture Decision*

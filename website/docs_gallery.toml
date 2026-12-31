@@ -1,9 +1,29 @@
 # Frisket documents & 16:9 slide decks gallery (`documents.html`).
 
 [[item]]
+id = "glacier-report"
+name = "Skarn Glacier Since 1990 — Field Report"
+words = "A chart drawn from its CSV file with a widening forecast, typeset numbered formulas, a named table, nested lists, a decision box and a list of references, all in one page of Markdown."
+kind = "document"
+badge = "3-page PDF · DOCX · Formulas & Live Charts"
+preview_height = 540
+downloads = [
+  { label = "PDF", ext = "pdf" },
+  { label = "Google Docs (.docx)", ext = "docx" },
+  { label = "HTML Preview", ext = "html" },
+  { label = "Typst (.typ)", ext = "typ" },
+]
+files = ["glacier-report.md", "figures/glacier.toml", "figures/glacier.csv", "figures/survey.toml"]
+commands = [
+  "frisket check glacier-report.md",
+  "frisket render glacier-report.md -o glacier-report.pdf",
+  "frisket render glacier-report.md -o glacier-report.docx",
+]
+
+[[item]]
 id = "rfc-pipeline"
 name = "Order Pipeline v2 — Architecture RFC"
-words = "Strict Semantic Markdown with a live in-process Tympan 0.12 vector figure (288 DPI exact parity), colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography."
+words = "Strict Semantic Markdown with a live in-process Tympan vector figure, colored service chips, Pageless tables, and Plus Jakarta Sans + Inter + JetBrains Mono typography."
 kind = "document"
 badge = "Pageless DOCX · 2-page PDF · HTML Workbench"
 preview_height = 540
@@ -24,7 +44,7 @@ commands = [
 [[item]]
 id = "academic-brief"
 name = "Exact Integer Calculi — 2-Column Paper"
-words = "Two-column academic PDF flow (linearizing cleanly to 1-column HTML), numbered equation @eq:badness, [cite] bibliography, and optical hanging punctuation."
+words = "Two-column academic PDF flow (linearizing cleanly to 1-column HTML), typeset numbered equation, and a list of references."
 kind = "document"
 badge = "2-col PDF · DOCX · Math & Citations"
 preview_height = 540
@@ -44,7 +64,7 @@ commands = [
 [[item]]
 id = "architecture-review"
 name = "Order Pipeline v2 — 16:9 Slide Deck"
-words = "Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan 0.12 diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx."
+words = "Executive Plus Jakarta Sans 16:9 presentation with Müller-Brockmann cards, colored service chips, live light-theme Tympan diagram slide, zebra metrics table, speaker notes, PDF, and pure-Rust editable .pptx."
 kind = "deck"
 badge = "5-Slide Light Deck · KPI Metrics · Live Tympan · PPTX"
 preview_height = 500
@@ -62,7 +82,7 @@ commands = [
 
 [[item]]
 id = "dark-exec-pitch"
-name = "Proof-Carrying Toolchain — Dark 16:9 Deck"
+name = "The Toolchain — Dark 16:9 Deck"
 words = "APCA-verified dark-mode 16:9 executive deck with title, statement, auto-dark Tympan diagram slide, and 2×2 card grid — compiled to PDF, HTML, and pure-Rust DrawingML .pptx."
 kind = "deck"
 badge = "5-Slide Dark Deck · KPI Metrics · Dark Tympan · PPTX"

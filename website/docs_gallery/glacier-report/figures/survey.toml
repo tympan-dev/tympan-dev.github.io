@@ -1,0 +1,54 @@
+[figure]
+title = "From stake to forecast"
+alt = "Stakes, a drone and a weather mast feed the yearly survey; the survey sets the melt model, which gives the forecast, and next year's survey checks it."
+areas = """
+stakes . .
+drone survey model
+mast . forecast
+"""
+[box.stakes]
+label = "Forty stakes"
+note = "read each month"
+color = "blue"
+[box.drone]
+label = "Drone"
+note = "one flight in August"
+color = "blue"
+[box.mast]
+label = "Weather mast"
+note = "warmth by the hour"
+color = "blue"
+[box.survey]
+label = "Yearly survey"
+note = "front, height, melt"
+color = "iris"
+[box.model]
+label = "Melt model"
+note = "two constants"
+color = "green"
+[box.forecast]
+label = "Forecast"
+note = "to 2060"
+color = "green"
+[[edge]]
+from = "stakes"
+to = "survey"
+[[edge]]
+from = "drone"
+to = "survey"
+[[edge]]
+from = "mast"
+to = "survey"
+[[edge]]
+from = "survey"
+to = "model"
+label = "fit"
+[[edge]]
+from = "model"
+to = "forecast"
+label = "run"
+[[edge]]
+from = "forecast"
+to = "survey"
+label = "check"
+style = "dashed"

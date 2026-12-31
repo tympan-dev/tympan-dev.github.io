@@ -1,7 +1,7 @@
 [figure]
 title = "Tympan + Frisket Publishing Press"
 subtitle = "Checked diagrams, documents, and 16:9 slide decks sharing one integer unit law"
-alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.12.2 (53 Lean 4 kernel claims) and Frisket 1.3.0 (38 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides via Apps Script v2 inside a cloud of checked outputs."
+alt = "Authoring sources in TOML and Strict Semantic Markdown feed Tympan 0.12.2 (53 Lean 4 kernel claims) and Frisket 1.3.1 (38 Lean 4 kernel claims), emitting checked SVG/PNG, native vector PDF, pure-Rust PPTX decks, and comment-safe Google Docs and Slides via Apps Script v2 inside a cloud of checked outputs."
 imports = ["editorial"]
 target = "wide"
 flow = "right"

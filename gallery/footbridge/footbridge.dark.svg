@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="870" height="582" viewBox="0 0 870 582" role="img">
 <title>A footbridge and the pace of its walkers</title>
 <desc>How much a footbridge magnifies a step, by walking pace. As built, it rings at 2 hertz, in the middle of the walking pace, at 25 times a standing load; braced to ring at 3.2 hertz, it stays under 3 while people walk.</desc>
-<metadata>tympan-digest: fnv1a128:1f57c3074105c91b6b3682e808b0b04c</metadata>
+<metadata>tympan-digest: fnv1a128:64e8142b089f2a5b520c1777163e1dff</metadata>
 <defs>
 <path id="t475498fc4519f3a8-g0" d="M30 0L550 1490L909 1490L1437 0L1128 0L874 757Q833 885 790 1038Q747 1190 695 1383L761 1383Q710 1189 668 1036Q626 883 586 757L335 0ZM343 356L343 581L1124 581L1124 356Z"/>
 <path id="t475498fc4519f3a8-g2" d="M715 1097L715 885L14 885L14 1097ZM212 0L212 1213Q212 1321 256 1393Q300 1464 378 1501Q456 1537 557 1537Q620 1537 671 1530Q722 1522 745 1516L710 1305Q694 1308 667 1312Q639 1315 611 1315Q542 1315 513 1283Q484 1251 484 1187L484 0Z"/>
@@ -144,17 +144,29 @@
 <g transform="translate(344.4853515625 107) scale(0.005859375 -0.005859375)" fill="#d9e6f9"><use href="#t475498fc4519f3a8-g55" x="571"/><use href="#t475498fc4519f3a8-g56" x="1148"/><use href="#t475498fc4519f3a8-g64" x="3015"/><use href="#t475498fc4519f3a8-g61" x="4312"/><use href="#t475498fc4519f3a8-g65" x="5553"/><use href="#t475498fc4519f3a8-g66" x="6448"/><use href="#t475498fc4519f3a8-g67" x="7220"/></g>
 <path d="M46.5 534.5L685.5 534.5" fill="none" stroke="#888d9e" stroke-width="1"/>
 <g transform="translate(29 539) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g68" x="0"/></g>
-<path d="M46.5 464.5L685.5 464.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M46.5 464.5L247.328125 464.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M247.328125 464.5L393.3857421875 464.5" fill="none" stroke="#32405d" stroke-width="1"/>
+<path d="M393.3857421875 464.5L685.5 464.5" fill="none" stroke="#232a3e" stroke-width="1"/>
 <g transform="translate(29 469) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g69" x="0"/></g>
-<path d="M46.5 394.5L685.5 394.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M46.5 394.5L247.328125 394.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M247.328125 394.5L393.3857421875 394.5" fill="none" stroke="#32405d" stroke-width="1"/>
+<path d="M393.3857421875 394.5L685.5 394.5" fill="none" stroke="#232a3e" stroke-width="1"/>
 <g transform="translate(21 399) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g70" x="0"/><use href="#t475498fc4519f3a8-g68" x="1349"/></g>
-<path d="M46.5 324.5L685.5 324.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M46.5 324.5L247.328125 324.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M247.328125 324.5L393.3857421875 324.5" fill="none" stroke="#32405d" stroke-width="1"/>
+<path d="M393.3857421875 324.5L685.5 324.5" fill="none" stroke="#232a3e" stroke-width="1"/>
 <g transform="translate(21 329) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g70" x="0"/><use href="#t475498fc4519f3a8-g69" x="1349"/></g>
-<path d="M46.5 254.5L685.5 254.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M46.5 254.5L247.328125 254.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M247.328125 254.5L393.3857421875 254.5" fill="none" stroke="#32405d" stroke-width="1"/>
+<path d="M393.3857421875 254.5L685.5 254.5" fill="none" stroke="#232a3e" stroke-width="1"/>
 <g transform="translate(21 259) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g71" x="0"/><use href="#t475498fc4519f3a8-g68" x="1349"/></g>
-<path d="M46.5 184.5L685.5 184.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M46.5 184.5L247.328125 184.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M247.328125 184.5L393.3857421875 184.5" fill="none" stroke="#32405d" stroke-width="1"/>
+<path d="M393.3857421875 184.5L685.5 184.5" fill="none" stroke="#232a3e" stroke-width="1"/>
 <g transform="translate(21 189) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g71" x="0"/><use href="#t475498fc4519f3a8-g69" x="1349"/></g>
-<path d="M46.5 114.5L685.5 114.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M46.5 114.5L247.328125 114.5" fill="none" stroke="#232a3e" stroke-width="1"/>
+<path d="M247.328125 114.5L393.3857421875 114.5" fill="none" stroke="#32405d" stroke-width="1"/>
+<path d="M393.3857421875 114.5L685.5 114.5" fill="none" stroke="#232a3e" stroke-width="1"/>
 <g transform="translate(21 119) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g72" x="0"/><use href="#t475498fc4519f3a8-g68" x="1349"/></g>
 <path d="M46.5 534.5L46.5 539.5" fill="none" stroke="#888d9e" stroke-width="1"/>
 <g transform="translate(37 557) scale(0.005859375 -0.005859375)" fill="#d9dff1"><use href="#t475498fc4519f3a8-g68" x="0"/><use href="#t475498fc4519f3a8-g73" x="1349"/><use href="#t475498fc4519f3a8-g69" x="1921"/></g>

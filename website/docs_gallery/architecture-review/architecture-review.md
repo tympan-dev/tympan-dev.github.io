@@ -53,7 +53,7 @@ Highlight how all three cards share exact Muller-Brockmann harmonized height.
 :::
 
 ::: slide topology { template = figure, title = "Event-Driven Settlement Topology" }
-::: figure arch { src = "figures/pipeline.toml", caption = "Compiled in-process by Tympan 0.12.0 (exact 1:1 parity in PDF & 3x PNG in PPTX)" }
+::: figure arch { src = "figures/pipeline.toml", caption = "Compiled in-process by Tympan 0.12.1 (exact 1:1 parity in PDF & 3x PNG in PPTX)" }
 ::: notes
 Walk through the hot path from Edge Gateway through Ledger Queue to Append Ledger.
 :::

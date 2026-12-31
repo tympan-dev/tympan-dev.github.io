@@ -22,9 +22,9 @@ Rollout is reversible per tenant with zero schema-breaking changes and #box(fill
 
 = System Architecture <sec-architecture>
 
-The diagram below is compiled directly in-process by Tympan `v0.12.0` and embedded as exact vector Bézier paths in PDF (and 3x rasterized PNG in HTML and `.pptx`):
+The diagram below is compiled directly in-process by Tympan `v0.12.1` and embedded as exact vector Bézier paths in PDF (and 3x rasterized PNG in HTML and `.pptx`):
 
-#figure(image("figures/pipeline.toml", width: 100%), caption: [End-to-end event-driven order pipeline compiled in-process by Tympan 0.12.0]) <fig-pipeline>
+#figure(image("figures/pipeline.toml", width: 100%), caption: [End-to-end event-driven order pipeline compiled in-process by Tympan 0.12.1]) <fig-pipeline>
 
 Transient write faults route into #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[dead-letter-replay], while every committed batch emits a verifiable SHA-256 checkpoint into #box(fill: rgb("#e8f4ee"), inset: (x: 4pt, y: 1pt), radius: 2pt)[digest-log]. If a diagram fails a geometry check, Frisket surfaces the exact Tympan diagnostic under `F003`.
 

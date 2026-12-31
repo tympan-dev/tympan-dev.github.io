@@ -20,7 +20,7 @@ muller1981 = "Josef Müller-Brockmann, Grid Systems in Graphic Design, Niggli Ve
 Modern agent-generated technical documents routinely fail silently: labels clip inside narrow
 columns, tables overrun margins, and re-importing a revised document destroys reviewer comment
 anchors. Frisket resolves these failures by pairing a Turing-incomplete Strict Semantic Markdown
-grammar with a Lean-4 proved page, slide, and UTF-16 patch kernel @cite:knuth1981.
+grammar with a small kernel of page, slide and patch checks proved in Lean 4 @cite:knuth1981.
 
 # The Shared Integer Unit Law {#units}
 

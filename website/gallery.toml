@@ -14,26 +14,58 @@
 # Then: python3 scripts/showcase.py ../tympan
 
 [[figure]]
+id = "storm-desk"
+name = "The storm desk"
+words = "Three kinds of source, two cards with a port for each row, a fan of curves into a cloud, and a legend: every line checked against every box and word"
+kind = "diagram"
+from = "gallery/showcase/storm-desk.toml"
+wide = true
+
+[[figure]]
 id = "toolchain"
 name = "Tympan + Frisket publishing press"
-words = "The full toolchain — Tympan 0.12 (53 Lean 4 claims) and Frisket 1.2 (38 Lean 4 claims) sharing one integer unit law, nine-slice scallop cloud, slots footers and framed legend"
+words = "The full toolchain — Tympan 0.12 (53 Lean 4 claims) and Frisket 1.3 (38 Lean 4 claims) sharing one integer unit law, nine-slice scallop cloud, slots footers and framed legend"
 kind = "diagram"
 wide = true
 
 [[figure]]
-id = "herbarium"
-name = "Herbarium processing pipeline"
-words = "Surface v2 edges, slots card with row ports, parallelogram, copies, cloud backdrop, callout, legend card and dashed curve"
-kind = "diagram"
-from = "gallery/showcase/herbarium.toml"
-wide = true
+id = "reef-station"
+name = "A reef station’s morning sheet"
+words = "A dashboard in one file: a line with its limit and a calm spell, a scatter, bars and a hundred squares"
+kind = "chart"
+from = "gallery/showcase/reef-station.toml"
+with = ["reef-water.csv", "reef-cover.csv"]
 
 [[figure]]
-id = "foundry"
-name = "Botanical atlas publishing foundry"
-words = "Arranged automatically by tympan arrange — browser frame, folded note, slots card, copies, cloud backdrop and certified curve"
+id = "echo"
+name = "How an echo sounder hears"
+words = "Formulas in the boxes and live charts between them: noise goes in, two peaks come out"
 kind = "diagram"
-from = "gallery/showcase/foundry.toml"
+from = "gallery/showcase/echo.toml"
+with = ["echo-raw.csv", "echo-out.csv"]
+
+[[figure]]
+id = "island-grid"
+name = "The island makes its own light"
+words = "Built up in four steps for a talk: sources, control, the last resort, and who is cut first"
+kind = "diagram"
+from = "gallery/showcase/island-grid.toml"
+steps = true
+
+[[figure]]
+id = "canal-lock"
+name = "A boat goes up through the lock"
+words = "A state machine whose guards are mathematics, with its failure paths dashed"
+kind = "diagram"
+from = "gallery/showcase/canal-lock.toml"
+
+[[figure]]
+id = "sound-archive"
+name = "The sound archive"
+words = "Eleven tables, crow’s feet from key to key, and no two lines that cross"
+kind = "diagram"
+from = "gallery/showcase/sound-archive.toml"
+wide = true
 
 [[figure]]
 id = "signalbox"
@@ -50,13 +82,6 @@ kind = "diagram"
 from = "gallery/showcase/observatory.toml"
 
 [[figure]]
-id = "orchard"
-name = "A year in the orchard"
-words = "A cycle, eight hues, lines that leave from the side you name"
-kind = "diagram"
-from = "gallery/showcase/orchard.toml"
-
-[[figure]]
 id = "waterworks"
 name = "How the spring reaches the village"
 words = "Remarks and a footnote without a box, and a planned part in dashes"
@@ -69,13 +94,6 @@ name = "Water for the roof garden"
 words = "Dashed is planned, dotted is now and then, thick matters most, with a key"
 kind = "diagram"
 from = "gallery/showcase/roofgarden.toml"
-
-[[figure]]
-id = "gauge-flow"
-name = "Mill Bridge gauge pipeline"
-words = "A river-level chart inside a diagram, with lines into its border"
-kind = "diagram"
-from = "gallery/showcase/gauge-flow.toml"
 
 [[figure]]
 id = "signal-probe"
@@ -94,6 +112,51 @@ with = ["sky-hours.csv"]
 wide = true
 
 [[figure]]
+id = "harbour-warming"
+name = "The harbour is warming"
+words = "A two-sided heat map: 120 cells, each value readable on its own colour"
+kind = "chart"
+from = "gallery/showcase/harbour-warming.toml"
+with = ["harbour-warming.csv"]
+
+[[figure]]
+id = "glacier"
+name = "How far the glacier may go"
+words = "What was measured, what is expected, and two ranges that widen to 2060"
+kind = "chart"
+from = "gallery/showcase/glacier.toml"
+with = ["glacier.csv"]
+
+[[figure]]
+id = "expedition"
+name = "A summer on the ice"
+words = "Seven lanes, what waits for what, midsummer as a line and a storm week as a band"
+kind = "timeline"
+from = "gallery/showcase/expedition.toml"
+
+[[figure]]
+id = "relief-train"
+name = "A tree across the line"
+words = "Six desks in forty minutes: a long bar opened and closed by hand, two branches, a loop and a gap"
+kind = "sequence"
+from = "gallery/showcase/relief-train.toml"
+
+[[figure]]
+id = "lights"
+name = "Twelve lighthouses"
+words = "Small multiples from one long table, one of them set apart, one with months missing"
+kind = "chart"
+from = "gallery/showcase/lights.toml"
+with = ["lights.csv"]
+
+[[figure]]
+id = "fungus-key"
+name = "What is growing on that log?"
+words = "A key of six questions, each fork on one stem"
+kind = "diagram"
+from = "gallery/showcase/fungus-key.toml"
+
+[[figure]]
 id = "oven-load"
 name = "Bakehouse oven load"
 words = "A heat map by day and shift, values centred in each cell, one closed slot"
@@ -108,27 +171,11 @@ kind = "chart"
 from = "gallery/showcase/library-budget.toml"
 
 [[figure]]
-id = "twin-tides"
-name = "Harbour conditions at North Pier"
-words = "A line chart and a bar chart laid out side by side on one grid"
-kind = "chart"
-from = "gallery/showcase/twin-tides.toml"
-wide = true
-
-[[figure]]
 id = "boathouse"
 name = "Opening the community boathouse"
 words = "A plan in five lanes: what waits for what, today, and a holiday week"
 kind = "timeline"
 from = "gallery/showcase/boathouse.toml"
-
-[[figure]]
-id = "kiln"
-name = "A week at the pottery"
-words = "Built up in eight steps: nothing moves, only what is new fades in"
-kind = "diagram"
-steps = true
-from = "gallery/showcase/kiln.toml"
 
 [[figure]]
 id = "festival"
@@ -150,13 +197,6 @@ name = "Borrowing a cello"
 words = "A sequence over two days, with a loop and two outcomes"
 kind = "sequence"
 from = "gallery/showcase/lending.toml"
-
-[[figure]]
-id = "tool-library"
-name = "A tool library"
-words = "Tables joined row to row, the lines drawn from the references"
-kind = "diagram"
-from = "crates/tympan-engine/tests/fixtures/rows-library.toml"
 
 [[figure]]
 id = "islands"
@@ -222,13 +262,6 @@ from = "gallery/showcase/birds.toml"
 wide = true
 
 [[figure]]
-id = "beehive"
-name = "Two hives through a summer"
-words = "A line chart from a CSV file, with a reference line and a mark"
-kind = "chart"
-with = ["hives.csv"]
-
-[[figure]]
 id = "rain"
 name = "Rain at six stations"
 words = "One small plot for each station, on shared scales"
@@ -282,20 +315,6 @@ kind = "diagram"
 from = "gallery/showcase/lighthouse.toml"
 
 [[figure]]
-id = "snow"
-name = "Snow at the hut"
-words = "One area over a winter, its deepest week named"
-kind = "chart"
-from = "gallery/showcase/snow.toml"
-with = ["snow.csv"]
-
-[[figure]]
-id = "branch-loans"
-name = "Two library branches"
-words = "Grouped bars, each with its value"
-kind = "chart"
-
-[[figure]]
 id = "tea"
 name = "A cup of tea cools"
 words = "Measurements beside a fitted curve, with math"
@@ -304,61 +323,10 @@ from = "gallery/showcase/tea.toml"
 with = ["tea.csv"]
 
 [[figure]]
-id = "school-timetable"
-name = "Building a school timetable"
-words = "Two containers and a way back over the top"
-kind = "diagram"
-from = "gallery/tympan/05-school-timetable.toml"
-wide = true
-
-[[figure]]
-id = "hens"
-name = "Eggs from the henhouse"
-words = "Bars with a named band over two months"
-kind = "chart"
-
-[[figure]]
-id = "saturday"
-name = "Saturday at the bakery"
-words = "Three lines, each named where it ends"
-kind = "chart"
-from = "gallery/showcase/saturday.toml"
-with = ["saturday.csv"]
-
-[[figure]]
 id = "allotment-crops"
 name = "What the allotments grew"
 words = "Horizontal bars, for long names"
 kind = "chart"
-
-[[figure]]
-id = "dye-works"
-name = "Three dyes"
-words = "Three colours stated in the file, in light and in dark"
-kind = "diagram"
-
-[[figure]]
-id = "pottery-colours"
-name = "A pot of tea"
-words = "Your own colours, from a small kit file"
-kind = "diagram"
-with = ["kit.toml"]
-args = ["--kit", "."]
-
-[[figure]]
-id = "sourdough"
-name = "A sourdough starter"
-words = "A decision, its three answers and the loops back"
-kind = "diagram"
-from = "gallery/showcase/sourdough.toml"
-wide = true
-
-[[figure]]
-id = "greenhouse"
-name = "Watering the greenhouse"
-words = "Containers inside containers"
-kind = "diagram"
-from = "gallery/tympan/06-greenhouse.toml"
 
 [[figure]]
 id = "library-visits"
@@ -366,42 +334,3 @@ name = "How people reached the library"
 words = "Stacked bars with their totals"
 kind = "chart"
 from = "examples/bars.toml"
-
-[[figure]]
-id = "loan-states"
-name = "The life of a loan"
-words = "States, a self-loop and lanes underneath"
-kind = "diagram"
-from = "gallery/tympan/07-book-loan-states.toml"
-
-[[figure]]
-id = "garden-visitors"
-name = "Visitors at two gardens"
-words = "Lines over dates, with a gap where there is no data"
-kind = "chart"
-from = "examples/chart.toml"
-
-[[figure]]
-id = "duckweed"
-name = "Duckweed taking the pond"
-words = "A logarithmic scale"
-kind = "chart"
-
-[[figure]]
-id = "pottery-shapes"
-name = "Orders at the pottery"
-words = "Hexagon, queue, cylinder and document"
-kind = "diagram"
-from = "examples/vocabulary/shapes.toml"
-
-[[figure]]
-id = "post"
-name = "A letter through the post"
-words = "Thick, dotted, dashed and two-way lines"
-kind = "diagram"
-
-[[figure]]
-id = "noticeboard"
-name = "One notice, three boards"
-words = "One trunk that branches"
-kind = "diagram"

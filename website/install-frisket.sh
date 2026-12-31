@@ -1,8 +1,8 @@
 #!/bin/sh
-# Installs Frisket, a formally verified document & slide typesetter for agents, from a GitHub release.
+# Installs Frisket, a checked document & slide typesetter for agents, from a GitHub release.
 #
-#   curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh
-#   curl -fsSL https://tympan-dev.github.io/install-frisket.sh | sh -s -- --version 0.9.0
+#   curl -fsSL https://tympan.dev/install-frisket.sh | sh
+#   curl -fsSL https://tympan.dev/install-frisket.sh | sh -s -- --version 0.9.0
 #
 # Downloads the static musl archive and its SHA-256, checks one against the other, and only then
 # writes one file, ~/.local/bin/frisket. No root, no network at runtime, no shell startup edits.
